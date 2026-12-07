@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="Br7VnghKC6-CBbhsgQ8cn-li3BNAw1-85OcdxaerS60" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mystique – a free daily mystery game</title>
+<meta name="description" content="Mystique is a free daily mystery game. One new case every day, the same for everyone: read the clues, question four suspects and catch the culprit.">
+<meta property="og:title" content="Mystique – a free daily mystery game">
+<meta property="og:description" content="One new case every day. Read the clues, question the suspects, catch the culprit.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f7f1e6">
+<meta property="og:url" content="https://mystique-daily.netlify.app/">
+<meta property="og:image" content="https://mystique-daily.netlify.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Mystique">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔎</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a calm daily puzzle, soft and friendly, one case a day
+   IDEA a cosy detective's notebook: cream paper, soft cards, mugshot line-up
+   PICTURE the four-suspect line-up drawn as illustrated mugshots
+   COLOUR cream ground, warm ink, berry for accusing, sage for solved, butter for new clues
+   TYPE Fraunces titles + Nunito for everything else
+   LAYOUT one centred column like a daily game: case, evidence, line-up, sticky accuse bar */
+:root{color-scheme:light dark;--bg:light-dark(#f7f1e6,#1d1a16);--card:light-dark(#fffaf2,#272320);--ink:light-dark(#2b2520,#f3ece2);--soft:light-dark(#7d7268,#a99e92);--line:light-dark(#e8dfd0,#3a342e);--berry:light-dark(#b23a48,#e0697a);--sage:light-dark(#4f8a63,#7cc492);--butter:light-dark(#f6df94,#5c4c1c);--mug:light-dark(#efe6d6,#2f2a25)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+.gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.col{max-width:680px;margin:0 auto}
+header{padding-top:calc(env(safe-area-inset-top,0px) + 16px);padding-bottom:12px;border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font:700 clamp(30px,6vw,40px)/1 "Fraunces",serif;letter-spacing:-.02em;margin:0;display:flex;align-items:center;gap:10px}
+.logo svg{width:34px;height:34px}
+.icons{display:flex;gap:8px}
+.ib{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:800 17px "Nunito";cursor:pointer;display:grid;place-items:center;transition:transform .15s,background .15s}
+.ib:hover{transform:scale(1.06)}
+.ib svg{width:20px;height:20px}
+.ib.endless{width:auto;border-radius:999px;padding:0 14px 0 11px;gap:6px;display:inline-flex;align-items:center;background:var(--butter);border-color:transparent;font:800 15px "Nunito"}
+.ib.endless svg{width:22px;height:22px}
+.ib.endless.on{background:var(--ink);color:var(--bg)}
+@media(max-width:480px){.ib.endless span{display:none}.ib.endless{width:44px;padding:0;justify-content:center}}
+@media(max-width:400px){.icons{gap:5px}.ib{width:40px;height:40px}.ib.endless{width:40px}.logo{font-size:28px;gap:7px}.logo svg{width:28px;height:28px}}
+.sub{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;color:var(--soft);font-weight:700;font-size:14px;margin-top:10px}
+main{padding-block:22px 10px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+h2{font:700 clamp(28px,5vw,36px)/1.08 "Fraunces",serif;letter-spacing:-.02em;margin:0 0 4px}
+.where{color:var(--soft);font-weight:700;margin:0 0 12px;font-size:15px}
+.story{margin:0 0 14px}
+.crime{background:var(--bg);border-radius:14px;padding:10px 14px;font-weight:700;display:flex;gap:10px;align-items:flex-start}
+.crime svg{flex:none;width:22px;height:22px;margin-top:1px;color:var(--berry)}
+h3{font:800 18px "Nunito";margin:28px 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+h3 span{font-size:14px;color:var(--soft);font-weight:700}
+.clues{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.clue{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 16px 13px 52px;position:relative;transition:background .6s}
+.clue b{position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font:800 13px/26px "Nunito";text-align:center}
+.clue.new{background:var(--butter);animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+.clue.locked{background:transparent;border-style:dashed;color:var(--soft)}
+.clue.locked b{background:var(--line);color:var(--soft)}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.pill{font:800 15px "Nunito";border:0;border-radius:999px;padding:11px 18px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:transform .15s,filter .15s}
+.pill:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.05)}
+.pill:active:not(:disabled){transform:scale(.97)}
+.pill:disabled{opacity:.4;cursor:not-allowed}
+.pill svg{width:18px;height:18px}
+.p-ink{background:var(--ink);color:var(--bg)}
+.p-soft{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.p-butter{background:var(--butter);color:var(--ink)}
+.p-berry{background:var(--berry);color:#fff}
+.p-sage{background:var(--sage);color:#fff}
+.pill:focus-visible,.ib:focus-visible,.sus:focus-visible,.mini:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+.lineup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sus{border:2px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card);cursor:pointer;transition:border-color .2s,transform .2s,box-shadow .2s;display:flex;flex-direction:column}
+.sus:hover{transform:translateY(-2px)}
+.sus.sel{border-color:var(--berry);box-shadow:0 0 0 3px color-mix(in srgb,var(--berry) 25%,transparent)}
+.sus svg{display:block;width:100%;height:auto;aspect-ratio:5/4}
+@media(min-width:600px){.sus svg{aspect-ratio:2/1}}
+.sus .tx{padding:10px 12px 12px;display:flex;flex-direction:column;flex:1}
+.nm{font-weight:800;font-size:16px;line-height:1.2}
+.rl{font-size:13px;color:var(--soft);font-weight:700;margin-bottom:6px}
+.q{font-size:14px;line-height:1.45;font-style:italic}
+.fu{font-size:14px;line-height:1.45;font-style:italic;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);animation:pop .4s ease-out}
+.minis{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:10px}
+.mini{font:800 13px "Nunito";border:0;border-radius:999px;padding:7px 12px;min-height:38px;cursor:pointer;background:var(--bg);color:var(--ink)}
+.mini:hover{filter:brightness(.96)}
+.mini.on{background:var(--ink);color:var(--bg)}
+.minis{gap:5px}
+.mini{padding:7px 10px;font-size:12.5px}
+.sus.out .mini{opacity:1}
+.mini.flagon{background:var(--butter);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--berry)}
+.sus{position:relative}
+.sus.flag{border-color:var(--berry);border-style:dashed}
+.sus.flag::after{content:"Suspicious";position:absolute;top:10px;right:10px;background:var(--berry);color:#fff;font:800 12px "Nunito";padding:3px 9px;border-radius:999px;animation:pop .35s cubic-bezier(.2,1.5,.4,1)}
+.sus.out::after{content:"Ruled out";position:absolute;top:10px;right:10px;background:var(--ink);color:var(--bg);font:800 12px "Nunito";padding:3px 9px;border-radius:999px}
+.subr{display:inline-flex;align-items:center;gap:8px}
+.snd{position:relative;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
+.snd svg{width:17px;height:17px}
+.snd::after{content:"";position:absolute;inset:-6px}
+.snd:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 12px;text-align:center}
+.card .ct{font:700 22px/1.1 "Fraunces",serif;margin:0}
+.card .cs{color:var(--soft);font-weight:700;font-size:14px;margin:4px 0 8px}
+.card .cst{color:var(--berry);font-size:30px;letter-spacing:3px;line-height:1.1}
+.card .cr{font-weight:800;margin:4px 0}
+.card .cj{font-size:22px;letter-spacing:2px}
+.card .cl{color:var(--soft);font-size:13px;font-weight:700;margin-top:8px;overflow-wrap:anywhere}
+.sus.out{opacity:.5}
+.sus.out .nm{text-decoration:line-through}
+.sus.wrong{cursor:default;opacity:.55}
+.sus.right{border-color:var(--sage);box-shadow:0 0 0 3px color-mix(in srgb,var(--sage) 30%,transparent)}
+.tag{display:inline-block;font:800 12px "Nunito";padding:3px 10px;border-radius:999px;margin-top:8px;align-self:flex-start}
+.wrong .tag{background:var(--line)}
+.right .tag{background:var(--sage);color:#fff}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.bar{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding-top:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:3}
+.barin{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.bartx{font-weight:800;line-height:1.25}
+.bartx small{display:block;font-weight:700;color:var(--soft);font-size:13px}
+.dots{display:flex;gap:5px;margin-top:4px}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--ink)}
+.dot.used{background:var(--berry)}
+.dot.gone{background:var(--line)}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:800;padding:10px 18px;border-radius:999px;z-index:6;animation:pop .3s ease-out;width:max-content;max-width:calc(100vw - 32px);text-align:center}
+.modal{position:fixed;inset:0;background:rgba(30,24,18,.45);display:grid;place-items:center;padding:16px;z-index:5;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.panel{background:var(--bg);color:var(--ink);border-radius:24px;max-width:480px;width:100%;max-height:calc(100svh - 32px);overflow:auto;padding:24px;animation:pop .3s ease-out}
+.panel h2{margin-bottom:8px}
+.how{background:var(--card);border-radius:14px;padding:12px 14px;margin:12px 0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0;text-align:center}
+.stats b{display:block;font:700 28px/1.1 "Fraunces",serif}
+.stats span{font-size:13px;color:var(--soft);font-weight:700}
+pre.share{font:15px/1.5 "Nunito";background:var(--card);border-radius:14px;padding:12px;white-space:pre-wrap;margin:0 0 12px}
+.steps{padding-left:20px;margin:8px 0 16px}
+.steps li{margin-bottom:6px}
+.cd{color:var(--soft);font-weight:700;font-size:14px;margin:14px 0 0}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:7;overflow:hidden}
+.confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:3px;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.stars{color:var(--berry);letter-spacing:2px;font-size:16px}
+.stars .off{color:var(--line)}
+.stars.drop{animation:drop .6s ease-out}
+@keyframes drop{30%{transform:scale(1.25);color:var(--ink)}}
+.kbd{display:none}
+@media(hover:hover) and (pointer:fine){.kbd{display:inline}}
+.cost{font-weight:700;opacity:.7}
+.practice{margin-top:10px;background:var(--butter);border-radius:14px;padding:8px 12px;font-weight:700;font-size:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.clue.key{box-shadow:0 0 0 2px var(--sage)}
+.clue.key::after{content:"Cracked it";position:absolute;right:10px;top:-10px;background:var(--sage);color:#fff;font:800 11px "Nunito";padding:2px 8px;border-radius:999px}
+.journey{font-size:26px;letter-spacing:2px;margin:6px 0 2px}
+.arch{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
+.arch button{width:100%;text-align:left;display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px;font:700 15px "Nunito";cursor:pointer;min-height:48px}
+.arch button:hover{border-color:var(--ink)}
+.arch small{color:var(--soft)}
+.sus{transition:border-color .2s,transform .25s cubic-bezier(.2,1.4,.4,1),box-shadow .2s,opacity .3s}
+.sus.sel{transform:translateY(-4px) scale(1.02)}
+.sus.sel svg{animation:nod .5s ease-out}
+@keyframes nod{40%{transform:translateY(-3px)}}
+#accuseBtn:not(:disabled){animation:ready 1.6s ease-in-out infinite}
+@keyframes ready{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--berry) 22%,transparent)}}
+.sus.wrong.flash{animation:shake .45s,red .9s}
+@keyframes red{0%,40%{background:color-mix(in srgb,var(--berry) 22%,var(--card))}}
+.sus.right.win{animation:winpop .6s cubic-bezier(.2,1.5,.4,1)}
+@keyframes winpop{40%{transform:scale(1.05)}}
+.stamp{display:inline-block;border:3px solid currentColor;border-radius:10px;padding:3px 12px;font:800 14px "Nunito";letter-spacing:.5px;transform:rotate(-5deg);margin-bottom:10px;animation:stamp .45s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stamp{from{transform:rotate(-5deg) scale(2.2);opacity:0}}
+.clue.locked{transition:opacity .2s}
+.tools .pill:active:not(:disabled){transform:scale(.94)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.lg{display:flex;align-items:center;gap:10px;min-width:0}
+#menuBtn{position:relative}
+#menuBtn .badge{position:absolute;right:-4px;bottom:-4px;min-width:20px;height:20px;border-radius:999px;background:var(--berry);color:#fff;font:800 11px/20px "Nunito";padding:0 5px;border:2px solid var(--bg)}
+@media(max-width:520px){#archBtn,#helpBtn{display:none}}
+.drawer{position:fixed;inset:0;z-index:8;background:rgba(30,24,18,.45);animation:fade .2s}
+.dpanel{position:absolute;left:0;top:0;bottom:0;width:min(330px,88vw);background:var(--bg);color:var(--ink);overflow:auto;padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(18px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));box-shadow:4px 0 30px rgba(0,0,0,.15);animation:slide .28s cubic-bezier(.2,1,.3,1);display:flex;flex-direction:column;gap:8px}
+@keyframes slide{from{transform:translateX(-100%)}}
+.dhead{display:flex;gap:12px;align-items:center;padding:4px 4px 12px;border-bottom:1px solid var(--line);margin-bottom:4px;cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;color:var(--ink);text-align:left;font:inherit}
+.lvl{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:700 22px "Fraunces",serif;background:conic-gradient(var(--berry) var(--p,0%),var(--line) 0);position:relative;flex:none}
+.lvl::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--bg)}
+.lvl span{position:relative}
+.dhead b{display:block;font-size:17px}
+.dhead small{color:var(--soft);font-weight:700}
+.ditem{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:11px 12px;font:800 16px "Nunito";cursor:pointer;min-height:56px;transition:transform .15s}
+.ditem:hover{transform:translateX(3px)}
+.ditem small{display:block;font-weight:600;font-size:13px;color:var(--soft)}
+.ditem svg{width:24px;height:24px}
+.ditem.xi{background:#1f1a17;color:#f7f1e6;border-color:#1f1a17}
+.ditem.xi small{color:#cbbfb0}
+.dtag{font:800 11px "Nunito";padding:3px 8px;border-radius:999px;background:var(--berry);color:#fff;white-space:nowrap}
+.ditem:focus-visible,.dhead:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+.practice.xbar{background:#1f1a17;color:#f7f1e6}
+.practice.xbar .mini{background:#f7f1e6;color:#1f1a17}
+.xmode .case{border:2px solid #1f1a17}
+.xmode h2#title::before{content:"EXTREME";display:block;font:800 12px "Nunito";letter-spacing:1px;color:var(--berry);margin-bottom:6px}
+.xpline{display:flex;justify-content:space-between;gap:10px;font-weight:800;margin:12px 0 6px}
+.xpbar{height:10px;border-radius:999px;background:var(--line);overflow:hidden;margin-bottom:14px}
+.xpbar i{display:block;height:100%;background:var(--berry);border-radius:999px;transition:width .8s ease-out}
+.prof{text-align:center}
+.prof .lvl{width:92px;height:92px;font-size:38px;margin:4px auto 8px}
+.prof .lvl::before{inset:8px}
+.field{display:block;text-align:left;font-weight:800;font-size:14px;margin:12px 0}
+.field input,.field textarea{display:block;width:100%;margin-top:6px;font:600 16px "Nunito";padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.field textarea{font-size:13px;min-height:70px}
+.ladder{list-style:none;padding:0;margin:8px 0;display:grid;gap:4px;text-align:left;font-size:14px}
+.ladder li{display:flex;justify-content:space-between;padding:6px 10px;border-radius:10px;background:var(--card);font-weight:700}
+.ladder li.me{background:var(--butter)}
+.ladder li.done{color:var(--soft)}
+.season{margin-top:10px;border-radius:14px;padding:9px 14px;font-weight:800;font-size:14px;display:flex;gap:10px;align-items:center}
+.season svg{width:22px;height:22px;flex:none}
+:root[data-season=xmas]{--berry:light-dark(#b3202e,#f0646a);--sage:light-dark(#1d6b43,#62c48d);--butter:light-dark(#f4dc93,#6a5519)}
+[data-season=xmas] header{position:relative}
+[data-season=xmas] header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:6px;background:repeating-linear-gradient(-45deg,#b3202e 0 9px,#fffaf2 9px 18px)}
+[data-season=xmas] .season{background:#1d6b43;color:#fff}
+:root[data-season=ny]{--berry:light-dark(#9a6a00,#f2c14e);--butter:light-dark(#f6dd8e,#6b5418)}
+[data-season=ny] header{position:relative;background:linear-gradient(180deg,color-mix(in srgb,#f2c14e 16%,var(--bg)),var(--bg))}
+[data-season=ny] .season{background:#1f1a17;color:#f2c14e}
+[data-season=ny] .p-berry{color:#1f1a17}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.snow i{position:absolute;top:-10px;border-radius:50%;background:light-dark(#c9d6e4,#fff);opacity:.85;animation:snowfall linear infinite}
+@keyframes snowfall{to{transform:translate3d(var(--dx,20px),105vh,0)}}
+.spark{position:absolute;width:10px;height:10px;pointer-events:none;background:#f2c14e;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:twinkle 2.4s ease-in-out infinite}
+header>.col{position:relative;z-index:1}
+.spark{z-index:0}
+@media(prefers-reduced-motion:reduce){.snow,.spark{display:none}}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.1)}}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:8px 0 14px}
+.bdg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;font-size:12px;font-weight:700;color:var(--soft);line-height:1.25}
+.bdg b{display:block;color:var(--ink);font-size:13px;margin:5px 0 2px}
+.bdg .bi{width:38px;height:38px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:var(--line);color:var(--soft);font:800 15px "Nunito"}
+.bdg.got .bi{background:var(--butter);color:#1f1a17;box-shadow:0 0 0 2px var(--berry)}
+.bdg:not(.got){opacity:.65}
+.newb{background:var(--butter);color:#1f1a17;border-radius:14px;padding:10px 12px;margin:0 0 12px;font-weight:800;animation:pop .4s cubic-bezier(.2,1.5,.4,1)}
+.promo{margin-top:22px;border-radius:20px;background:#1f1a17;color:#f7f1e6;padding:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.promo b{font:700 22px/1.1 "Fraunces",serif;display:block;margin-bottom:4px}
+.promo span{color:#cbbfb0;font-size:14px;font-weight:600}
+.promo{border:1px solid var(--line)}
+.promo .pill{background:#f7f1e6;color:#1f1a17}
+.tabs{display:flex;gap:6px;margin:12px 0 10px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px}
+.tabs button{flex:1;border:0;border-radius:999px;padding:9px;font:800 14px "Nunito";background:transparent;color:var(--ink);cursor:pointer;min-height:40px}
+.tabs button.on{background:var(--ink);color:var(--bg)}
+.imgprev{display:block;width:100%;max-width:300px;margin:0 auto 10px;border-radius:14px;border:1px solid var(--line)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:8px 0 14px}
+.cal i{aspect-ratio:1;border-radius:8px;background:var(--line);display:grid;place-items:center;font:800 12px "Nunito";font-style:normal;color:var(--soft)}
+.cal i.w{background:var(--sage);color:#fff}.cal i.l{background:var(--berry);color:#fff}.cal i.p{box-shadow:inset 0 0 0 2px var(--sage)}.cal i.t{outline:2px solid var(--ink);outline-offset:1px}.cal i.e{visibility:hidden}
+.calk{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;font-weight:700;color:var(--soft);margin-top:-6px}.calk i{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+footer{color:var(--soft);font-size:13px;text-align:center;padding-block:24px}
+</style>
+
+<header class="gut"><div class="col">
+  <div class="hrow">
+    <div class="lg"><button class="ib" id="menuBtn" aria-label="Open menu"><svg viewBox="0 0 20 20" fill="currentColor"><rect x="3" y="4.5" width="14" height="2.2" rx="1.1"/><rect x="3" y="9" width="14" height="2.2" rx="1.1"/><rect x="3" y="13.5" width="14" height="2.2" rx="1.1"/></svg><span class="badge" id="menuLvl">1</span></button><h1 class="logo"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="14" cy="14" r="10" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M21.5 21.5l9 9" stroke="var(--berry)" stroke-width="4.5" stroke-linecap="round"/></svg>Mystique</h1></div>
+    <div class="icons"><button class="ib endless" id="endTop" aria-label="Endless mode: play a new case"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 12c-2-2.6-3.6-4-5.5-4a4 4 0 0 0 0 8c1.9 0 3.5-1.4 5.5-4zm0 0c2 2.6 3.6 4 5.5 4a4 4 0 0 0 0-8c-1.9 0-3.5 1.4-5.5 4z"/></svg><span>Endless</span></button><button class="ib" id="archBtn" aria-label="Past cases"><svg viewBox="0 0 20 20" fill="currentColor"><rect x="2" y="4" width="16" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="2" y="4" width="16" height="4" rx="1.5"/><rect x="5" y="1.5" width="2" height="4" rx="1"/><rect x="13" y="1.5" width="2" height="4" rx="1"/></svg></button><button class="ib" id="helpBtn" aria-label="How to play">?</button><button class="ib" id="statsBtn" aria-label="Your stats"><svg viewBox="0 0 20 20" fill="currentColor"><rect x="2" y="10" width="4" height="8" rx="1.5"/><rect x="8" y="5" width="4" height="13" rx="1.5"/><rect x="14" y="2" width="4" height="16" rx="1.5"/></svg></button></div>
+  </div>
+  <div class="sub"><span id="caseNo">Case #1</span><span class="stars" id="stars" title="Your rating for this case">★★★★★</span><span class="subr"><span id="clock">0:00</span><button class="snd" id="sndBtn" aria-label="Turn sound off"></button></span></div>
+  <div class="season" id="seasonBar" hidden></div>
+  <div class="practice" id="practice" hidden><span id="practiceTx">Practice case</span><span><button class="mini" id="newBtn">New case</button> <button class="mini" id="backBtn">Back to today</button></span></div>
+</div></header>
+
+<main class="gut"><div class="col">
+  <section class="case">
+    <h2 id="title">Opening today's case</h2>
+    <p class="where" id="where"></p>
+    <p class="story" id="story"></p>
+    <div class="crime"><svg viewBox="0 0 22 22" fill="currentColor" aria-hidden="true"><path d="M11 1.5 21 19.5H1z"/><rect x="10" y="8" width="2" height="6" rx="1" fill="var(--card)"/><circle cx="11" cy="16.3" r="1.2" fill="var(--card)"/></svg><span id="crime"></span></div>
+  </section>
+
+  <h3>Evidence <span id="clueCount"></span></h3>
+  <ol class="clues" id="clues"></ol>
+  <div class="tools" id="helpTools">
+    <button class="pill p-butter" id="moreBtn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.5 12.5l5 5" stroke-linecap="round"/></svg>Reveal a clue <small class="cost">−1★</small></button>
+    <button class="pill p-soft" id="nudgeBtn"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a6 6 0 0 0-3.5 10.9V15h7v-2.1A6 6 0 0 0 10 2z"/><rect x="7" y="16" width="6" height="2" rx="1"/></svg>Get a nudge <small class="cost">−1★</small></button>
+  </div>
+
+  <h3>The line-up <span id="noteTx">Tap someone to pick them</span></h3>
+  <div class="lineup" id="lineup"></div>
+  <div class="promo" id="promo" hidden><div><b>Fancy a real challenge?</b><span>Today's Extreme case: 6 suspects, 10 clues, 2 guesses, no help.</span></div><button class="pill" id="promoBtn">Try Extreme</button></div>
+</div></main>
+<footer class="gut">All cases and people are made up. Free to play: a new case every day, plus endless mode.<br>No sign-up needed. Your progress is saved on this device.</footer>
+
+<div class="bar gut"><div class="col barin">
+  <div class="bartx" id="barTx">Pick a suspect<small>3 guesses left</small></div>
+  <div><button class="pill p-berry" id="accuseBtn" disabled>Accuse</button><button class="pill p-sage" id="resultBtn" hidden>See result</button></div>
+</div></div>
+
+<div class="drawer" id="drawer" hidden><nav class="dpanel" aria-label="Menu">
+  <button class="dhead" data-go="profile"><div class="lvl" id="dLvl"><span>1</span></div><div><b id="dName">Detective</b><small id="dTitle">Rookie</small></div></button>
+  <button class="ditem" data-go="daily"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6" stroke-linecap="round"/></svg><span>Today's case<small>One new mystery every day</small></span><span class="dtag" id="dTag" hidden></span></button>
+  <button class="ditem xi" data-go="extreme"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Extreme case<small>6 suspects, 10 clues, 2 guesses, no help</small></span><span class="dtag" id="xTag">NEW</span></button>
+  <button class="ditem" data-go="endless"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 12c-2-2.6-3.6-4-5.5-4a4 4 0 0 0 0 8c1.9 0 3.5-1.4 5.5-4zm0 0c2 2.6 3.6 4 5.5 4a4 4 0 0 0 0-8c-1.9 0-3.5 1.4-5.5 4z"/></svg><span>Endless mode<small>As many cases as you like</small></span><span></span></button>
+  <button class="ditem" data-go="arch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4" stroke-linecap="round"/></svg><span>Past cases<small>Catch up on days you missed</small></span><span></span></button>
+  <button class="ditem" data-go="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" stroke-linecap="round"/></svg><span>My profile and level<small>Your rank, XP and records</small></span><span></span></button>
+  <button class="ditem" data-go="stats"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="12" width="4.5" height="9" rx="1.5"/><rect x="9.75" y="7" width="4.5" height="14" rx="1.5"/><rect x="16.5" y="3" width="4.5" height="18" rx="1.5"/></svg><span>Stats<small>Streaks and star history</small></span><span></span></button>
+  <button class="ditem" data-go="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.6" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.1" fill="currentColor" stroke="none"/></svg><span>How to play<small>Rules, stars and XP</small></span><span></span></button>
+  <button class="ditem" data-go="theme"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span>Light or dark<small>Tap to switch the look</small></span><span class="dtag" id="themeTag">Auto</span></button>
+  <button class="ditem" data-go="app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3" stroke-linecap="round"/></svg><span>Get the app<small>Add Mystique to your home screen</small></span><span></span></button>
+</nav></div>
+<div class="modal" id="modal" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div id="mBody"></div>
+  <div class="tools" id="mBtns"><button class="pill p-berry" id="shareBtn" hidden>Share</button><button class="pill p-ink" id="copyBtn">Copy result</button><button class="pill p-soft" id="imgBtn" hidden>Make image</button><button class="pill p-ink" id="xBtn" hidden>Try today's Extreme case</button><button class="pill p-butter" id="endlessBtn">Play an endless case</button><button class="pill p-soft" id="closeBtn">Close</button></div>
+  <p class="cd">Next case in <span id="cd2">--:--:--</span></p>
+  <p class="cd" id="teaser" hidden></p>
+</div></div>
+
+<script>
+{
+const S=(skin,hair,hairC,shirt,acc)=>({skin,hair,hairC,shirt,acc});
+/* LIVE = how many hand-written cases are switched on. Days 1..LIVE use them in order;
+   every day after that gets a generated case (same for everyone that day), so it never runs out.
+   To add hand-written cases, append them to CASES and raise LIVE. */
+const LIVE=48;
+const CASES=[
+{title:"The Missing Sapphire",where:"Hartwell Manor, during the winter gala",story:"Halfway through the Hartwell gala, Lady Edith's sapphire brooch vanished from the display case in the study. The case was opened with its tiny key, which hangs on a hook in the hallway.",crime:"The brooch was taken between 9:00 and 9:30 pm.",
+sus:[{n:"Edith Hartwell",r:"The hostess",s:"I was in the ballroom giving my toast. Ask any of the guests.",f:"The toast ran long. I thanked everyone, even the gardener!",l:S("#f1c9a5",1,"#c9c4c0","#3d2a6b","none")},
+{n:"Marcus Vane",r:"Art dealer",s:"I stepped into the garden for a cigar. I needed some air.",f:"I've smoked the same brand of cigar for twenty years. Creature of habit.",l:S("#d9a77c",0,"#2b2420","#24435a","glasses")},
+{n:"Lily Chen",r:"Hired pianist",s:"I played all evening without stopping. My hands are still aching.",f:"Someone asked for the same song three times. Three!",l:S("#f3d2b0",1,"#141014","#8a1730","none")},
+{n:"Tom Briggs",r:"The butler",s:"I was down in the cellar fetching more wine for the guests.",f:"The cellar door? Quiet as a mouse, that one. Never makes a sound.",l:S("#c98d63",3,"#000","#2b2520","bow")}],
+clues:["Guests never go into the hallway by the study. Only the family and the staff knew where the little key was kept.","The piano was heard without a single pause from 8:45 until 9:45 pm. Guests kept requesting songs the whole time.","A folded wine cloth, the kind the staff carry, was left on the study desk next to the empty case.","The cellar door has a loud iron latch. The cook, working right beside it, says nobody opened it between 8:30 and 10 pm.","A guest filmed Lady Edith's toast. She is on camera in the ballroom from 9:05 to 9:35 pm."],
+culprit:3,key:3,how:"Tom never went to the cellar, because the cook would have heard that loud latch. He took the key from the hallway hook, opened the case and left his wine cloth behind. Everyone else was seen or heard the whole time."},
+
+{title:"Sabotage at the Bake-Off",where:"Little Fernley village fete, Saturday afternoon",story:"Rosa's lemon sponge was the favourite to win, until the judge took a bite and spat it out. Somebody had swapped her sugar for salt while the baking tent stood empty.",crime:"The sugar was swapped for salt inside the baking tent.",
+sus:[{n:"Rosa Pellegrini",r:"The baker",s:"Why would I ruin my own cake? I was up on the stage for the raffle.",f:"I won a hamper in the raffle. Second prize!",l:S("#e8b98f",1,"#5a2d1a","#e07a2f","none")},
+{n:"Mabel Thorne",r:"Last year's champion",s:"I was having a quiet cup of tea. At my age you need one.",f:"I help out at the tea stall most years. Someone has to keep the jars topped up.",l:S("#f4d3bb",2,"#e6e2df","#6b8f3a","glasses")},
+{n:"Dev Kapoor",r:"Fete steward",s:"I was on the gate selling tickets all afternoon.",f:"Busiest afternoon I've ever had. I barely had time to blink.",l:S("#b5825a",0,"#1a1412","#2a5db0","none")},
+{n:"Kit Pellegrini",r:"Rosa's teenage son",s:"I got stung by a wasp and went to first aid. It really hurt!",f:"Look, my hand's still swollen. The nurse was really nice though.",l:S("#e8b98f",0,"#5a2d1a","#2b9a7a","none")}],
+clues:["The swap happened at 2 pm, during the raffle, when the baking tent was completely empty.","The gate till printed ticket sales every few minutes from 1 pm to 3 pm, each one signed off by Dev.","The salt in Rosa's sugar tin came from the tea stall's blue jar. It's the only salt at the fete, and only stall helpers go behind that counter.","The nurse confirms Kit sat in the first aid tent with an ice pack from 1:30 to 2:30 pm.","Rosa won second prize in the raffle and was photographed on stage collecting it at exactly 2 pm."],
+culprit:1,key:2,how:"Mabel was volunteering at the tea stall, right next to that blue salt jar. When the tent emptied for the raffle, she slipped in and swapped the sugar to protect her title. Everyone else was busy and seen at 2 pm."},
+
+{title:"The Stolen Trophy",where:"Oakfield High School, sports day",story:"Oakfield's sports day trophy was meant to be presented at lunch. When the head teacher opened the cabinet, it was empty. The glass wasn't broken: the cabinet had been unlocked with a key.",crime:"The trophy went missing at about 11 am.",
+sus:[{n:"Coach Dana Price",r:"PE teacher",s:"I was refereeing races all morning. Where else would I be?",f:"The 100 m final was so close we needed a photo finish.",l:S("#c98d63",0,"#2b2420","#c8102e","none")},
+{n:"Imran Qureshi",r:"Head pupil",s:"I was setting up the stage for lunch. I'm the one handing the trophy over!",f:"The spare key? It's in my office. Well, it should be.",l:S("#b5825a",0,"#0f0b0a","#2a5db0","none")},
+{n:"Ms Kowalski",r:"Art teacher",s:"I was supervising the art exam in the hall all morning.",f:"Thirty students, a silent hall, and me signing the sheet every quarter hour.",l:S("#f3d2b0",2,"#a33b1e","#2b9a7a","glasses")},
+{n:"Leo Hart",r:"Rival school captain",s:"I only arrived on the coach for the afternoon events!",f:"Our coach got stuck in traffic. We nearly missed lunch!",l:S("#f1c9a5",0,"#d8b25a","#3d2a6b","none")}],
+clues:["The trophy was last seen at 10:45 am and was gone when checked at 11:15 am.","The rival school's coach arrived at 12:30 pm, and Leo was on it the whole way.","The cabinet was opened with a key, and only two keys exist: Coach Price has one, and the other hangs in the head pupil's office.","Coach Price was refereeing the 100 m final at 11 am, in front of 300 people.","The exam sheet is signed by Ms Kowalski every 15 minutes from 9 am to 12 pm."],
+culprit:1,key:2,how:"Imran used the spare key from his own office. He had secretly dropped the trophy and dented it, so he hid it to avoid the blame. Coach Price, Ms Kowalski and Leo were all somewhere else when it vanished."},
+{title:"The Midnight Deletion",where:"Lumen Labs, a small tech startup",story:"The night before Lumen's big app launch, all of the launch code was deleted. The files were wiped from the laptop in the locked server room, and the launch had to be called off.",crime:"The code was deleted at 11:52 pm.",
+sus:[{n:"Priya Nair",r:"Lead developer",s:"I was at home on a call with our client in Tokyo.",f:"Tokyo is nine hours ahead, so our calls are always late at night.",l:S("#a8744f",1,"#0f0b0a","#7b3fa0","glasses")},
+{n:"Jonah Reyes",r:"Intern",s:"I left at 6 like always. I don't even go in the server room.",f:"I left my keycard in my desk again. I always forget it.",l:S("#d9a77c",0,"#3b2416","#e07a2f","none")},
+{n:"Sam Whitlock",r:"Company boss",s:"I went home early to rest before the launch. Big day ahead.",f:"The app was ready. Totally ready. Well, nearly ready.",l:S("#f1c9a5",0,"#b07a3c","#2b2520","none")},
+{n:"Alex Moreau",r:"Night cleaner",s:"I just clean. I was doing the second floor offices that night.",f:"I emptied the server room bins early on, like every night.",l:S("#c98d63",3,"#000","#2b9a7a","none")}],
+clues:["The deletion was typed on the server room laptop itself, not done over the internet.","Jonah's keycard was found in his desk drawer the next morning. The front door log shows him leaving at 6:02 pm.","Priya's client recorded the video call. Priya is on screen at home from 11:30 pm to 12:30 am.","The keycard log shows only two cards opened the server room after 10 pm: Alex's and Sam's.","CCTV shows Alex on the second floor from 11:30 pm until midnight. Alex's only visit to the server room was at 10:15 pm, to empty the bins."],
+culprit:2,key:3,how:"Sam's keycard opened the server room late that night. The app still had serious bugs, and Sam deleted the code to hide them from investors. Alex, the only other person who went in, was on camera upstairs at 11:52."},
+
+{title:"The Vanishing Violin",where:"Ravensworth Music School",story:"A 200-year-old violin, on loan to the school, disappeared from Practice Room 4. Its case was still there, closed and locked with its four-digit code.",crime:"The violin was taken between 4:00 and 4:20 pm.",
+sus:[{n:"Ines Duarte",r:"Violin teacher",s:"I was teaching a masterclass. I'd never let anything happen to that violin.",f:"Only my best student is allowed to practise on it this term.",l:S("#d9a77c",2,"#1a1412","#8a1730","glasses")},
+{n:"Felix Ortmann",r:"Final-year student",s:"I finished practising at 4 and went straight to the library.",f:"Practice Room 4 is my favourite. The sound in there is amazing.",l:S("#f3d2b0",0,"#d8b25a","#2a5db0","none")},
+{n:"Ruth Oyelaran",r:"Caretaker",s:"I was mopping the corridors. I don't touch the instruments.",f:"I saw a student hurrying down the back stairs with a big bag. Didn't see their face.",l:S("#7a4b2e",1,"#0f0b0a","#6b8f3a","none")},
+{n:"Bernard Kloss",r:"Visiting music critic",s:"I was being interviewed live on the radio. Lovely chat.",f:"Ask the radio station. They'll tell you exactly when I was on air.",l:S("#f1c9a5",3,"#000","#3d2a6b","bow")}],
+clues:["The radio station confirms Bernard was live in their studio across town from 3:45 to 4:30 pm.","Ms Duarte taught a masterclass of 20 students from 3:30 to 5 pm and never left the hall.","Whoever took the violin knew the case's code. Only Ms Duarte and the one student practising on it this term knew it.","The library entry gate shows Felix arriving at 4:24 pm, not 4:00 pm like he said.","Ruth's mop bucket stayed on the ground floor all afternoon, and the cleaning rota shows she never had a key to Practice Room 4."],
+culprit:1,key:2,how:"Felix was the student practising on the violin, so he knew the code. He took it at about 4:10, hid it in his bag and only reached the library at 4:24. Ms Duarte was in front of 20 students the whole time."},
+
+{title:"Trouble on the Night Train",where:"The sleeper train from Paris to Vienna",story:"Somewhere in the Alps, a passenger in Compartment 7 woke up to find her passport gone. The train's lights had failed for a while in a long tunnel, and someone used the dark.",crime:"The passport was stolen in the tunnel, between 1:10 and 1:25 am.",
+sus:[{n:"Mira Solberg",r:"Newlywed passenger",s:"My husband and I were asleep. We're far too happy to steal anything.",f:"We got married yesterday! There's still confetti in my hair.",l:S("#f4d3bb",1,"#e0b860","#c8102e","none")},
+{n:"Olek Nowak",r:"Train conductor",s:"I was up front, on the radio to the signal box. Tunnels are busy.",f:"In a tunnel I have to report in every few minutes. It's the rules.",l:S("#e8b98f",0,"#4a3426","#24435a","none")},
+{n:"Juno Adeyemi",r:"Backpacker",s:"I couldn't sleep, so I was playing cards in the dining car.",f:"I won three games in a row. Ask the others, they were furious.",l:S("#7a4b2e",2,"#0f0b0a","#e07a2f","none")},
+{n:"Raymond Fisk",r:"Businessman",s:"I was stuck in my own compartment! The door jammed.",f:"I banged on that door for ages. Nobody came until half past one.",l:S("#f1c9a5",3,"#000","#2b2520","glasses")}],
+clues:["Three other passengers say Juno was playing cards with them in the dining car until 1:40 am.","Raymond's door really was jammed. Olek had to force it open for him at 1:30 am.","The signal box radio log has Olek's voice every few minutes from 1:05 to 1:30 am, all from the driver's cab at the front.","Gold wedding confetti was found on the corridor carpet, right outside Compartment 7.","The passport turned up the next morning, tucked inside a brochure for a Vienna honeymoon hotel."],
+culprit:0,key:3,how:"Mira was still covered in wedding confetti, and it fell on the carpet as she slipped into Compartment 7 in the dark. She hid the passport in her own honeymoon brochure. Olek, Juno and Raymond were all stuck somewhere else."},
+
+{title:"The Night Swap",where:"The Greyford Museum of Art",story:"A famous painting, 'Harbour at Dawn', was found to be a fake. Someone swapped the real one for a near-perfect copy during the night, while the gallery alarm was switched off.",crime:"The swap happened on Tuesday night at 2 am, during a 9-minute alarm cut.",
+sus:[{n:"Hector Ruiz",r:"Night guard",s:"I was in the guard room watching the screens, same as every night.",f:"The screens went dark for a few minutes. I phoned it in straight away.",l:S("#b5825a",0,"#1a1412","#24435a","none")},
+{n:"Dr Aiyana Brooks",r:"Head curator",s:"I wasn't even in the city on Tuesday.",f:"I was giving a talk in Edinburgh. It went very well, thank you.",l:S("#8a5a3a",1,"#0f0b0a","#7b3fa0","glasses")},
+{n:"Celeste Wynn",r:"Rich art collector",s:"I've been abroad all month. I only heard the news today.",f:"I've always wanted that painting. But I'd buy it, not steal it.",l:S("#f4d3bb",2,"#c9a35a","#e07a2f","none")},
+{n:"Paolo Ferri",r:"Painting restorer",s:"I spent weeks cleaning that painting. I love it. Why would I steal it?",f:"Every crack, every brushstroke. I know that painting better than anyone.",l:S("#e8b98f",0,"#6a6a6a","#6b8f3a","glasses")}],
+clues:["Passport records show Celeste was abroad for the whole of the past month.","The fake copies tiny cracks you can only see with a magnifying glass. Whoever painted it studied the real one up close for weeks.","Dr Brooks gave a talk in Edinburgh on Tuesday evening, and her hotel there says she stayed the night.","The guard room camera runs on its own power. It shows Hector at his desk for all 9 minutes of the alarm cut.","Fresh paint in the same colours as the fake was found in the restoration studio, next to a timer wired to the alarm."],
+culprit:3,key:4,how:"Paolo had weeks alone with the painting while restoring it, long enough to copy every crack. He set a timer to cut the alarm and swapped the paintings at 2 am. Everyone else was away or on camera."},
+{title:"Blackout at the Gaming Final",where:"Northgate School gaming tournament",story:"Team Nova were one point from winning the school's gaming cup when the power to the stage suddenly cut out. Somebody had flipped the switch in the fuse box backstage, and the final had to be replayed.",crime:"The power was cut at exactly 3:40 pm.",
+sus:[{n:"Zoe Hart",r:"Rival player",s:"I was in the crowd watching. Sore loser? Me? Never.",f:"Fine, I wanted Team Nova to lose. But I'd never cheat to make it happen.",l:S("#e8b98f",1,"#a33b1e","#7b3fa0","none")},
+{n:"Marcus Webb",r:"Tournament host",s:"I was on stage with the microphone the whole time.",f:"I talked for an hour straight. My voice is completely gone.",l:S("#7a4b2e",0,"#0f0b0a","#e07a2f","none")},
+{n:"Ollie Grant",r:"Tech volunteer",s:"I was in the canteen fixing the Wi-Fi. It kept dropping out.",f:"My best mate is on the other team. Not that it matters. At all.",l:S("#f1c9a5",0,"#d8b25a","#2a5db0","glasses")},
+{n:"Ms Patel",r:"Teacher in charge",s:"I was at the front desk handing out wristbands.",f:"Hundreds of wristbands, and everyone had to sign for one. My hand still hurts.",l:S("#b5825a",2,"#1a1412","#2b9a7a","glasses")}],
+clues:["The livestream shows Marcus on stage, talking into the microphone, at 3:40 pm.","Zoe can be seen in the crowd on the livestream at 3:40 pm, waving a big homemade sign.","The fuse box backstage is kept locked. Only the tech team carry the key.","The wristband sign-up sheet has a new name signed every minute or two from 3:30 to 3:50 pm, all handed out by Ms Patel.","The canteen Wi-Fi box keeps a log. Nobody touched it after 3 pm."],
+culprit:2,key:2,how:"Ollie was on the tech team, so he had the fuse box key. He said he was fixing the canteen Wi-Fi, but its log shows nobody touched it. He cut the power at 3:40 because his best mate's team was about to lose."},
+
+{title:"The Great Panda Escape",where:"Whitby Wildlife Park, a sunny Sunday",story:"At lunchtime, Mei the red panda was found sitting at the top of an oak tree outside her enclosure. She was safe, but someone had opened her gate on purpose between 11:00 and 11:30 am.",crime:"The panda's gate was opened between 11:00 and 11:30 am.",
+sus:[{n:"Hannah Lowe",r:"Penguin keeper",s:"I was doing the 11 o'clock penguin show.",f:"The penguins were naughty today, but the crowd loved it.",l:S("#f4d3bb",1,"#d8b25a","#24435a","none")},
+{n:"Sid Varma",r:"Ice cream seller",s:"I was at my van all morning. It was a hot day!",f:"I sold 200 ice creams today. A new record!",l:S("#b5825a",0,"#1a1412","#c8102e","bow")},
+{n:"Grace Okafor",r:"Wildlife photographer",s:"I was in the bird hide, waiting to photograph an owl.",f:"Red pandas are so hard to photograph. They hide in their box all day.",l:S("#8a5a3a",2,"#0f0b0a","#6b8f3a","glasses")},
+{n:"Theo Banks",r:"Trainee keeper",s:"I was cleaning out the goat pen with a school group.",f:"Thirty children and twelve goats. Never again.",l:S("#e8b98f",0,"#5a2d1a","#2b9a7a","none")}],
+clues:["Hannah was on stage at the penguin show from 11:00 to 11:30 am, in front of a big crowd.","The school's teacher says Theo was in the goat pen with the children from 11:00 to 11:45 am.","A black camera lens cap was found in the grass right next to the panda's gate.","The ice cream van's till printed a sale every few minutes all morning, each one served by Sid.","The bird hide's sign-in book shows Grace left at 11:05 am and only came back at 11:35 am."],
+culprit:2,key:4,how:"Grace slipped out of the bird hide at 11:05 and opened Mei's gate, hoping the panda would climb a tree for the perfect photo. She dropped her lens cap by the gate. Everyone else was busy in front of other people."},
+
+{title:"The Missing Wedding Rings",where:"Larkfield Barn, on a summer wedding day",story:"An hour before the wedding, the best man reached into his jacket for the rings and found the box empty. The jacket had been hanging in the dressing room.",crime:"The rings were taken from the dressing room between 1:00 and 1:20 pm.",
+sus:[{n:"Ellie Shaw",r:"Bridesmaid",s:"I was having my hair done. It took forever.",f:"Seventy hairpins. I counted.",l:S("#f3d2b0",1,"#d8b25a","#c8102e","none")},
+{n:"Danny Price",r:"Best man",s:"They were in my jacket! I'd never lose them.",f:"I was posing by the lake for ages. My face hurts from smiling.",l:S("#d9a77c",0,"#3b2416","#2b2520","bow")},
+{n:"Carlos Mendes",r:"Wedding DJ",s:"I was setting up the speakers in the barn.",f:"Setting up takes ages. Cables everywhere. Very busy.",l:S("#c98d63",3,"#000","#2a5db0","glasses")},
+{n:"Aunt Judy",r:"The bride's aunt",s:"I was in the garden, arranging the flowers.",f:"I could see the dressing room window from the flower beds, you know.",l:S("#f4d3bb",2,"#c9c4c0","#7b3fa0","glasses")}],
+clues:["The hairdresser says Ellie sat in her chair from 12:45 until 1:30 pm.","The wedding planner filmed Aunt Judy arranging flowers in the garden from 1:00 to 1:20 pm.","The photographer took over 80 photos of Danny at the lake between 12:50 and 1:30 pm.","The wedding planner says the speakers in the barn were all set up and tested by 12:30 pm.","Aunt Judy says she saw only one person go into the dressing room: \"the music man\", at about 1:10 pm."],
+culprit:2,key:4,how:"Carlos finished setting up by 12:30, so he had nothing to do. At about 1:10 he slipped into the dressing room and took the rings from Danny's jacket. Aunt Judy saw him through the window. The rings turned up in his speaker case."},
+
+{title:"The Ghost of Blackwood Castle",where:"Blackwood Castle, on a spooky ghost tour night",story:"At 8 pm, a glowing white ghost floated along the top of the castle tower. Visitors screamed, and the video went viral. But ghosts aren't real, so who was under the sheet?",crime:"The ghost walked the tower from 8:00 to 8:10 pm.",
+sus:[{n:"Lord Fenwick",r:"Castle owner",s:"Ghosts are good for business, but I'd never fake one.",f:"I was at the village dinner all evening. The soup was cold.",l:S("#f1c9a5",3,"#000","#3d2a6b","bow")},
+{n:"Nina Cole",r:"Tour guide",s:"I was leading the 8 o'clock tour down in the dungeon.",f:"The dungeon tour is the best one. People love the rats. The fake ones.",l:S("#e8b98f",1,"#5a2d1a","#2b9a7a","none")},
+{n:"Rob Steele",r:"Gift shop manager",s:"I was counting the money in the gift shop till.",f:"We've just had 500 'I saw the ghost' mugs made. Lucky timing, really.",l:S("#d9a77c",0,"#4a3426","#e07a2f","glasses")},
+{n:"Ivy Marsh",r:"TV ghost hunter",s:"I was filming in the great hall, waiting for the ghost to appear.",f:"I've hunted ghosts for 15 years. I've never actually seen one.",l:S("#f4d3bb",2,"#0f0b0a","#2b2520","none")}],
+clues:["Nina's tour group of 15 people all say she was with them in the dungeon from 7:45 to 8:30 pm.","Lord Fenwick was at a dinner in the village with 40 other guests until 10 pm.","A white sheet covered in glow-in-the-dark paint was found stuffed behind the gift shop's back door.","Ivy's TV camera filmed her in the great hall without a break from 7:30 to 9 pm.","The gift shop till keeps a record. It wasn't opened at all between 7:50 and 8:20 pm."],
+culprit:2,key:4,how:"Rob was never counting the till. He threw on a glowing sheet, walked the tower at 8 pm, then hid the sheet behind his shop. A famous ghost means his 500 ghost mugs would sell out."},
+
+{title:"The Stolen Christmas Star",where:"Hollybrook town square, during the winter market",story:"On Thursday morning, the town woke up to find the big golden star missing from the top of the Christmas tree. The tree is 12 metres tall, so whoever took it needed help to get up there.",crime:"The star was taken between 9:00 and 10:00 pm.",
+sus:[{n:"Mayor Pippa Lane",r:"Town mayor",s:"I switched the lights on at 6, then went home.",f:"The switch-on was lovely. The choir sang beautifully.",l:S("#f1c9a5",1,"#a33b1e","#8a1730","glasses")},
+{n:"Gus Hale",r:"Decorations stall holder",s:"I packed up my stall at 8 and went to the pub.",f:"Business is slow this year. Nobody wants plain old baubles.",l:S("#e8b98f",3,"#000","#6b8f3a","none")},
+{n:"Freya North",r:"Council electrician",s:"I haven't been up that tree since I put the lights on Monday.",f:"I'm the only one who's supposed to use the lift. Supposed to.",l:S("#c98d63",1,"#1a1412","#e07a2f","none")},
+{n:"Kai Robson",r:"Ice rink helper",s:"I was driving the ice-cleaning machine until 10.",f:"Driving that machine is the best part of the job.",l:S("#7a4b2e",0,"#0f0b0a","#2a5db0","none")}],
+clues:["The town hall camera shows the mayor's car leaving at 6:15 pm, and her neighbour saw her at home all evening.","The ice-cleaning machine records who drives it. Kai drove it from 9:00 to 10:00 pm.","Reaching the star needs the cherry-picker lift. Its key hangs in the market office, and only stall holders and the electrician can get in there.","Freya's van tracker shows she was fixing lights in another town, 50 miles away, all evening.","The pub landlord says Gus didn't arrive at 8. He came in at 10:15 pm, with frost on his hat and a big bag."],
+culprit:1,key:4,how:"Gus took the lift key from the market office, rode the cherry-picker up at about 9:30 and took the star. He was hoping to sell copies of 'the famous missing star'. He only reached the pub at 10:15, covered in frost."},
+{title:"The Advent Calendar Raid",where:"Greenhill Primary School staffroom",story:"The staff's giant chocolate advent calendar had every single door ripped open and every chocolate eaten. It happened at lunchtime, while the staffroom was empty.",crime:"The chocolates were eaten between 12:15 and 12:45 pm.",
+sus:[{n:"Mr Doyle",r:"Year 6 teacher",s:"I was marking books in my classroom all lunch.",f:"I do love a bit of chocolate. Who doesn't? I skipped breakfast today, actually.",l:S("#f1c9a5",0,"#a33b1e","#24435a","glasses")},
+{n:"Jamie Fletcher",r:"Staffroom monitor, Year 6",s:"I'm the staffroom monitor, but I wasn't even in there at lunch!",f:"I helped in the library. It was really boring, to be honest.",l:S("#d9a77c",0,"#3b2416","#e07a2f","none")},
+{n:"Mrs Akhtar",r:"School cook",s:"I was serving lunch. Forty hungry children, no time for chocolate!",f:"I made chocolate sponge today. Nobody needs advent chocolates when there's sponge.",l:S("#b5825a",2,"#1a1412","#2b9a7a","none")},
+{n:"Ms Rivers",r:"PE teacher",s:"I was out on the field with football club.",f:"We lost 6 to 2. The Year 4s are fast.",l:S("#f4d3bb",1,"#d8b25a","#c8102e","none")}],
+clues:["Mrs Akhtar served lunch in the dining hall from 12:00 to 1:00 pm, with a queue of children at her counter the whole time.","Ms Rivers ran football club on the field from 12:15 to 12:50 pm, in front of thirty players.","All the chocolate wrappers were found stuffed in the staffroom plant pot, each one folded into a tiny paper star.","The librarian says Jamie sorted books with her for the whole of lunch and never left the library.","Mr Doyle runs the school's origami club. This week the club learned to fold paper stars."],
+culprit:0,key:4,how:"Mr Doyle was never marking books. He slipped into the staffroom, ate every chocolate and, out of habit from origami club, folded the wrappers into little stars before hiding them in the plant pot."},
+
+{title:"The Snowman Sabotage",where:"Fernhill village green, the morning of the snowman contest",story:"The favourite to win Fernhill's snowman contest was found knocked flat at dawn. Its carrot nose was lying in the snow, and a trail of footprints led away across the green.",crime:"The snowman was knocked down between 6:00 and 7:00 am.",
+sus:[{n:"Bea Collins",r:"Rival snowman builder, age 12",s:"I was asleep! Who gets up at 6 on a Saturday?",f:"My snowman is better anyway. Well, it would have been.",l:S("#f3d2b0",1,"#5a2d1a","#c8102e","none")},
+{n:"Mr Hollis",r:"Grumpy neighbour",s:"I was in my kitchen making tea. That snowman blocked my drive, but I'd never wreck it.",f:"I asked them nicely to move it. Three times.",l:S("#f1c9a5",3,"#000","#6b8f3a","glasses")},
+{n:"Lucy Ward",r:"Milk delivery driver",s:"I was doing my milk round, same as every morning.",f:"I did see a kid in a bobble hat running across the green, now you mention it.",l:S("#e8b98f",1,"#a33b1e","#2a5db0","none")},
+{n:"Rory Dunn",r:"Paper boy",s:"I was delivering papers on Mill Lane.",f:"My bag weighs a ton on Saturdays. All those magazines.",l:S("#c98d63",0,"#1a1412","#e07a2f","none")}],
+clues:["Lucy's milk van tracker shows her on the far side of the village from 5:30 to 7:15 am.","Rory's paper round app logs a delivery every couple of minutes from 6:00 to 7:00 am, all on Mill Lane, a mile away.","The footprints are small, with a star pattern on the soles. Mr Hollis wears huge size 11 boots.","Bea's snowman came second last year, just two points behind this one's builder.","Bea got new wellies for her birthday last week. They have little stars on the soles."],
+culprit:0,key:2,how:"Bea crept out at about 6:30, knocked down the favourite and ran home across the green. Her new star-soled wellies left a perfect trail. Lucy and Rory were across the village, and Mr Hollis's boots are far too big."},
+
+{title:"The Lost Lottery Ticket",where:"Kwik Stop corner shop, Saturday morning",story:"Old Mr Finch scratched his card at the counter and won £10,000! He left it there while he popped to his car for his glasses. When he came back, it was gone.",crime:"The winning card vanished between 10:00 and 10:10 am.",
+sus:[{n:"Asha Shah",r:"Shop owner",s:"I was in the back office on the phone.",f:"I sold him that card! I'd have been thrilled for him.",l:S("#b5825a",1,"#0f0b0a","#7b3fa0","none")},
+{n:"Kyle Brennan",r:"Shelf stacker",s:"I was stacking boxes the whole time. Ask anyone.",f:"Those boxes were heavy. I moved them about a bit. Is that a crime?",l:S("#f4d3bb",0,"#d8b25a","#2b9a7a","none")},
+{n:"Mrs Bunting",r:"Customer",s:"I just bought my newspaper and went home.",f:"I've been coming here for forty years. I always pay with the exact money.",l:S("#f1c9a5",2,"#c9c4c0","#8a1730","glasses")},
+{n:"Tariq Aziz",r:"Delivery driver",s:"I was outside unloading milk crates.",f:"Forty crates, and it was freezing. I didn't even come in.",l:S("#8a5a3a",0,"#1a1412","#24435a","none")}],
+clues:["The shop camera shows Tariq outside unloading crates from 9:55 to 10:15 am. He never came in.","Mrs Bunting paid for her paper at 9:58 am, and the camera shows her walk straight out of the door.","From 10:02 to 10:06 am, the counter camera's view was blocked by a tall stack of boxes.","Asha's supplier confirms she was on the phone to him from 10:00 to 10:12 am, and the office door was shut.","Kyle stacked those boxes in front of the camera, then moved them away again at 10:06 am."],
+culprit:1,key:4,how:"Kyle piled boxes in front of the counter camera, grabbed the winning card and moved the boxes back. Asha was on the phone in the back, and the other two were already outside or gone."},
+
+{title:"The Silent Sleigh Bells",where:"Stowbridge Christmas parade",story:"An hour before the Christmas parade, the antique silver sleigh bells vanished from Santa's float. The parade went ahead, but it was very quiet.",crime:"The bells were taken between 4:00 and 4:30 pm.",
+sus:[{n:"Barry Gold",r:"Plays Santa",s:"I was getting my beard fitted. It takes ages to get right.",f:"Those bells are lovely. Very old. Worth a fortune, I'm told.",l:S("#f1c9a5",3,"#000","#c8102e","glasses")},
+{n:"Poppy Lane",r:"Elf volunteer",s:"I was handing out sweets to the crowd.",f:"I gave out 600 candy canes. My elf shoes are killing me.",l:S("#e8b98f",1,"#a33b1e","#6b8f3a","none")},
+{n:"Mr Okoro",r:"Brass band leader",s:"I was rehearsing with the band in the church hall.",f:"The tubas were out of tune. I had my work cut out.",l:S("#7a4b2e",0,"#0f0b0a","#3d2a6b","bow")},
+{n:"Dean Marsh",r:"Float driver",s:"I went to the garage to fill up the tractor.",f:"I parked the float in the depot yard and locked the gate. Like always.",l:S("#d9a77c",0,"#4a3426","#24435a","none")}],
+clues:["The brass band rehearsed in the church hall from 3:45 to 4:45 pm, and Mr Okoro conducted the whole time.","Poppy was handing out sweets on the high street from 4:00 to 4:30 pm. She's in dozens of families' photos.","The float was parked in the depot yard behind a high spiked fence. The only way in is the gate, and only the float driver and the parade organiser have a key. The organiser was on stage with the mayor.","Barry was in the town hall having his beard fitted from 4:00 to 4:40 pm.","The garage till shows no fuel was sold to anyone between 3:50 and 4:40 pm."],
+culprit:3,key:2,how:"Dean used his gate key, unhooked the antique bells and hid them in his tractor cab, planning to sell them online. He was never at the garage. Everyone else was seen somewhere else."},
+
+{title:"The Rabbit Switch",where:"Brackley Pet Show",story:"Duchess, a white rabbit with one black ear, was the favourite to win Best in Show. But just before judging, her owner noticed something odd: this Duchess had the wrong colour eyes. Someone had swapped her!",crime:"The swap happened in the rabbit tent between 1:30 and 2:00 pm.",
+sus:[{n:"Pam Hutton",r:"Owner of a rival rabbit",s:"I was watching the dog agility. Everyone was.",f:"My Snowball is just as beautiful as Duchess. Prettier, some say.",l:S("#f4d3bb",2,"#c9c4c0","#7b3fa0","glasses")},
+{n:"Mr Ainsley",r:"Show judge",s:"I was judging the dog agility.",f:"I always judge rabbits last. They're my favourite.",l:S("#f1c9a5",3,"#000","#2b2520","bow")},
+{n:"Tom Reeve",r:"Teenage show helper",s:"I was doing the scoreboard for the agility.",f:"I've got a rabbit at home. Called Steve.",l:S("#c98d63",0,"#3b2416","#e07a2f","none")},
+{n:"Dr Yusuf",r:"Show vet",s:"I was checking dogs in the vet tent.",f:"Rabbits are very easy to tell apart, if you know what to look for.",l:S("#8a5a3a",0,"#0f0b0a","#2b9a7a","glasses")}],
+clues:["Dr Yusuf was checking dogs in the vet tent from 1:00 to 2:30 pm, with a long queue of owners waiting.","The swap happened while the rabbit tent was empty, during the dog agility show from 1:30 to 2:00 pm.","Mr Ainsley judged the agility. He's in every photo of it, standing by the finish line.","Tom updated the agility scoreboard after every single dog, from start to finish.","The fake Duchess's black ear was dyed. A bottle of pet hair dye was found in Pam's rabbit carrier bag."],
+culprit:0,key:4,how:"Pam dyed one ear of a lookalike rabbit black, then swapped it for Duchess while everyone watched the agility. With Duchess out of the way, her own rabbit would win."},
+
+{title:"The Website Prank",where:"Kingsbridge Academy",story:"On Tuesday night, the school website's front page suddenly said \"SCHOOL CANCELLED FOREVER\" in giant letters. Half the town saw it before it was fixed.",crime:"The website was changed at 9:15 pm.",
+sus:[{n:"Mr Barnes",r:"Head of IT",s:"I set up that website. Why would I break it?",f:"I've told them for years that website needs better security. Nobody listens.",l:S("#f1c9a5",0,"#5a2d1a","#24435a","glasses")},
+{n:"Ruby Chen",r:"Coding club pupil",s:"I could do it, sure. But I didn't!",f:"If I'd done it, it would have looked much better. Those letters were ugly.",l:S("#f3d2b0",1,"#0f0b0a","#7b3fa0","none")},
+{n:"Sol Adeyemi",r:"Class clown",s:"Everyone always blames me! I was at the cinema.",f:"I'll admit it's quite funny. But it wasn't me.",l:S("#7a4b2e",0,"#0f0b0a","#e07a2f","none")},
+{n:"Mrs Lin",r:"Head teacher",s:"I was at the governors' meeting all evening.",f:"The phone hasn't stopped ringing since. Parents are furious.",l:S("#f1c9a5",2,"#1a1412","#8a1730","glasses")}],
+clues:["The change was made from a computer inside the school's IT room, not from anyone's home.","Mrs Lin was at the governors' meeting in the town hall from 7:00 to 9:30 pm. The notes list everything she said.","The school was locked at 6 pm. The door log shows only one person came in after that: someone using an IT staff fob, at 9:05 pm.","Sol's cinema ticket was scanned at 8:40 pm, for a film that finished at 10:30 pm.","Ruby was on a video call with her gran in Canada from 8:30 to 10:00 pm."],
+culprit:0,key:2,how:"Mr Barnes used his IT fob to get in at 9:05 and changed the website himself, to prove it wasn't safe so the school would buy the new system he'd been asking for."},
+
+{title:"The Secret Santa Swap",where:"Tidewell Travel, at the office Christmas party",story:"Everyone knew the best Secret Santa present was the pair of concert tickets. But when Gemma opened her gift, she found a pair of old socks. Someone had swapped the presents.",crime:"The gift was swapped between 3:00 and 3:20 pm.",
+sus:[{n:"Gemma Price",r:"Receptionist",s:"It was MY present! Why would I swap it?",f:"I went to the bakery to fetch the party cake. It's a chocolate log.",l:S("#e8b98f",1,"#a33b1e","#c8102e","none")},
+{n:"Luke Farrow",r:"Sales assistant",s:"I was at my desk answering emails.",f:"That band is my favourite. I've seen them nine times. Well, I tried to get tickets this time, but...",l:S("#f1c9a5",0,"#3b2416","#2a5db0","none")},
+{n:"Anita Rao",r:"The boss",s:"I was in a meeting with a client.",f:"I bought those tickets, actually. I was Gemma's Secret Santa.",l:S("#b5825a",2,"#0f0b0a","#2b2520","glasses")},
+{n:"Fred Okafor",r:"IT support",s:"I was fixing the printer upstairs. Again.",f:"That printer is the real villain of this office.",l:S("#7a4b2e",3,"#000","#6b8f3a","glasses")}],
+clues:["Anita was in the glass meeting room with a client from 2:45 to 3:30 pm. Everyone could see her through the walls.","The presents were in a sack under the tree by reception.","Gemma left at 3:00 to fetch the party cake. The bakery receipt says 3:12 pm, and the bakery is a ten-minute walk away.","Fred was fixing the printer on the top floor from 2:50 to 3:30 pm, while three people kept asking when it would be ready.","The socks were wrapped in reindeer paper. Luke used the same reindeer paper for his own Secret Santa gift."],
+culprit:1,key:4,how:"Luke was desperate for those concert tickets. While reception was empty, he swapped them for a pair of socks, wrapped in the same reindeer paper he'd used for his own present."},
+
+{title:"The Missing Glass Slipper",where:"The Theatre Royal, during the pantomime",story:"At the interval of Cinderella, the stage crew went to fetch the famous sparkling glass slipper for the big final scene. The props table was empty.",crime:"The slipper was taken during the interval, between 8:00 and 8:20 pm.",
+sus:[{n:"Mia Hart",r:"Plays Cinderella",s:"I was on stage getting changed into my ballgown.",f:"Without that slipper, how does the prince find me? The whole story falls apart!",l:S("#f3d2b0",1,"#d8b25a","#2a5db0","none")},
+{n:"Clive Banner",r:"Plays an Ugly Sister",s:"I was in my dressing room, fixing my wig.",f:"Cinderella gets all the applause. Every single night. It's not fair.",l:S("#f1c9a5",2,"#e07a2f","#c8102e","bow")},
+{n:"Jo Wilde",r:"Stagehand",s:"I was up a ladder fixing a spotlight.",f:"I'm in charge of props. If anything goes missing, I get the blame.",l:S("#c98d63",0,"#1a1412","#2b2520","none")},
+{n:"Harriet Moss",r:"Box office manager",s:"I was selling tickets for next week's shows.",f:"We're nearly sold out. Panto season is the best.",l:S("#f4d3bb",2,"#c9c4c0","#7b3fa0","glasses")}],
+clues:["Harriet sold 30 tickets at the box office during the interval. The till proves it.","The slipper was kept in a box on the props table, backstage.","Mia spent the whole interval on stage, being laced into her ballgown by two dressers.","A trail of bright pink glitter leads from the props table to Clive's dressing room. Clive's Ugly Sister costume is covered in that glitter.","Jo was up a ladder fixing a broken spotlight for the whole interval, with the lighting team holding it steady."],
+culprit:1,key:3,how:"Clive was fed up with Cinderella getting all the cheers. He grabbed the slipper during the interval and hid it in his dressing room, leaving a trail of pink glitter from his costume."},
+
+{title:"The Christmas Eve Ice Rink",where:"Castlegate Ice Rink, the night before the Christmas show",story:"The rink was meant to host a big Christmas Eve skating show. But in the morning, the ice was a bumpy, watery mess. Someone had left the hose running all night.",crime:"The hose was switched on between 9:00 and 10:00 pm.",
+sus:[{n:"Elena Petrova",r:"Star skater",s:"I was at home, talking to my fans online.",f:"I've practised my routine for months. I'd never ruin my own show.",l:S("#f4d3bb",1,"#d8b25a","#7b3fa0","none")},
+{n:"Megan Shaw",r:"Rival skater",s:"I was at my dance class.",f:"Elena always gets the main part. Always.",l:S("#e8b98f",1,"#5a2d1a","#c8102e","none")},
+{n:"Frank Bolton",r:"Ice machine driver",s:"I finished at 9 and went straight home.",f:"Working every weekend in December. No time off. Not even Christmas.",l:S("#f1c9a5",3,"#000","#24435a","none")},
+{n:"Bilal Hassan",r:"Rink café owner",s:"I closed the café early and left.",f:"Christmas Eve is my busiest day. Was going to be, anyway.",l:S("#b5825a",0,"#0f0b0a","#e07a2f","glasses")}],
+clues:["Bilal closed his café at 8:30 pm, and the car park camera shows his car leaving at 8:40 pm.","The hose tap is inside the plant room by the ice machine. Its door has a keypad lock.","Elena was live on a video chat with her fans from 9:00 to 10:15 pm.","The plant room keypad log shows the door opened with the staff code at 9:20 pm. Only rink staff know the code.","Megan's dance teacher says she was at class from 8:30 to 10:00 pm."],
+culprit:2,key:3,how:"Frank was fed up with working all through the holidays. He used the staff code at 9:20, turned on the hose and left it running, hoping the show would be cancelled."},
+
+{title:"The Great Gnome Kidnap",where:"Daisy Lane, on Christmas morning",story:"Bartholomew, the champion garden gnome of Daisy Lane, vanished from Mrs Pike's front garden. In his place was a ransom note made of cut-out letters: \"NO MORE PRIZES FOR YOU\".",crime:"The gnome was taken between 7:30 and 8:00 am.",
+sus:[{n:"Mr Bell",r:"Next-door neighbour",s:"I was asleep. It's Christmas, for goodness' sake.",f:"My gnome came second in the street contest. Again. Five years running.",l:S("#f1c9a5",3,"#000","#6b8f3a","glasses")},
+{n:"Hamish Grant",r:"Mrs Pike's gardener",s:"I was out buying compost.",f:"Bartholomew is a fine gnome. I polish him every Tuesday.",l:S("#e8b98f",0,"#a33b1e","#2b9a7a","none")},
+{n:"Tilly Moore",r:"Teenager across the road",s:"I was at swimming training!",f:"I think gnomes are a bit creepy, to be honest.",l:S("#c98d63",1,"#1a1412","#2a5db0","none")},
+{n:"Bev Cross",r:"Postwoman",s:"I was doing my round on the next street.",f:"Even on Christmas Day, the parcels don't stop.",l:S("#f4d3bb",2,"#d8b25a","#c8102e","none")}],
+clues:["Bev's post van tracker shows her on the next street from 7:30 to 8:30 am.","The ransom note is made of letters cut out of a gardening magazine.","Hamish's garden centre receipt says 7:45 am, and the garden centre is a 20-minute drive away.","Tilly's swimming coach says she trained in the pool from 6:30 to 8:30 am.","Mr Bell's recycling bin is full of gardening magazines with letters cut out of them."],
+culprit:0,key:4,how:"Mr Bell was sick of his gnome always coming second. He snatched Bartholomew at dawn and left a ransom note made from his own gardening magazines, then threw the magazines in his recycling bin."},
+
+{title:"Boxing Day Till Trouble",where:"Marston's department store, during the Boxing Day sale",story:"In the middle of the Boxing Day rush, £500 disappeared from a till on the shop floor. The till drawer had been opened with a manager's key card.",crime:"The money was taken between 11:00 and 11:15 am.",
+sus:[{n:"Freddie Lam",r:"Cashier",s:"I was on my tea break in the staff room.",f:"My locker? There's nothing in my locker. Just my lunch.",l:S("#f3d2b0",0,"#0f0b0a","#2a5db0","none")},
+{n:"Ms Holt",r:"Store manager",s:"My key card went missing this morning! I've been looking everywhere.",f:"I was on a call with head office. It went on forever.",l:S("#f1c9a5",2,"#5a2d1a","#2b2520","glasses")},
+{n:"Darren Pike",r:"Security guard",s:"I was on the front doors, counting shoppers in.",f:"Two thousand people before lunch. My thumb hurts from clicking.",l:S("#7a4b2e",3,"#000","#24435a","none")},
+{n:"Paloma Ruiz",r:"Window dresser",s:"I was dressing the dummies in the front window.",f:"The street was full of people watching me. It was like being on stage.",l:S("#d9a77c",1,"#1a1412","#e07a2f","none")}],
+clues:["Darren's people-counter shows a new click every few seconds from 10:50 to 11:20 am, at the front doors.","The till drawer was opened with Ms Holt's key card at 11:07 am.","Paloma was in the shop window from 10:30 to 11:30 am, in full view of the crowded street.","Ms Holt was on a video call with head office from 10:45 to 11:30 am, and the call was recorded.","Ms Holt's missing key card was found in Freddie's locker."],
+culprit:0,key:4,how:"Freddie picked up Ms Holt's key card that morning. On his 'tea break' he used it to open a till and take £500, then hid the card in his locker."},
+
+{title:"The Signed Boots",where:"Redbridge Rovers clubhouse, after Sunday's match",story:"The club's most prized possession, a pair of boots signed by a famous striker, vanished from the glass case in the clubhouse. The little case had been opened with its key.",crime:"The boots were taken between 5:00 and 5:30 pm.",
+sus:[{n:"Doreen Clarke",r:"Kit washer",s:"I was doing the laundry. Twenty muddy kits!",f:"I can see the car park from my laundry window, you know.",l:S("#f4d3bb",2,"#c9c4c0","#6b8f3a","glasses")},
+{n:"Josh Ellis",r:"Young player",s:"I hurt my ankle. I was with the physio.",f:"I want to play for a big club one day. Just like the man who signed those boots.",l:S("#c98d63",0,"#1a1412","#c8102e","none")},
+{n:"Steve Ellis",r:"Josh's dad",s:"I was waiting for Josh in the car.",f:"I've supported that striker for twenty years. I've got all his shirts.",l:S("#e8b98f",3,"#000","#24435a","none")},
+{n:"Rita Moss",r:"Bar manager",s:"I was serving drinks behind the bar.",f:"Sunday after a match is always busy. Everyone wants a drink.",l:S("#d9a77c",1,"#a33b1e","#7b3fa0","none")}],
+clues:["Rita served drinks from 4:30 to 6:00 pm. The till shows a sale nearly every minute.","The glass case's key hangs on a hook in the kit room.","Doreen was in the laundry room from 4:45 to 5:45 pm, and the washing machine log shows she started a new wash every 15 minutes.","The car park camera shows someone carrying a boot bag out of the kit room door to Steve's car at 5:20 pm.","Josh was in the physio room having his ankle strapped from 5:00 to 5:40 pm."],
+culprit:2,key:3,how:"Steve wasn't waiting in the car. He took the key from the kit room, opened the case and carried the signed boots out to his car in a boot bag, to add to his collection."},
+
+{title:"The Secret Curry Recipe",where:"The Spice Garden restaurant",story:"The Spice Garden's famous curry recipe was written in a little red book, kept in the office upstairs. On Saturday evening, the book disappeared.",crime:"The book was taken between 6:00 and 6:30 pm.",
+sus:[{n:"Raj Mehta",r:"Head chef",s:"I was at the stove. I'm always at the stove.",f:"That recipe was my grandmother's. I know it by heart anyway.",l:S("#b5825a",3,"#000","#2b2520","none")},
+{n:"Ben Carter",r:"Waiter",s:"I was serving tables downstairs.",f:"One day I'll have my own food truck. Just you wait.",l:S("#f1c9a5",0,"#d8b25a","#2b2520","bow")},
+{n:"Gina Rossi",r:"Owner of a rival restaurant",s:"I was eating dinner! At table 4. Delicious, by the way.",f:"I come here to check out the competition. Nothing wrong with that.",l:S("#e8b98f",2,"#1a1412","#c8102e","glasses")},
+{n:"Marta Novak",r:"Cleaner",s:"I wasn't even working yet. My shift starts at 9.",f:"I clean that office every night. The book is always on the top shelf.",l:S("#f4d3bb",1,"#5a2d1a","#6b8f3a","none")}],
+clues:["The whole kitchen team say Raj didn't leave the stove from 5:00 to 10:00 pm.","The office is up a back staircase that starts in the kitchen. Anyone going up has to walk past the kitchen team.","Gina's waiter says she sat at table 4 from 5:45 to 7:00 pm and never left her seat.","The kitchen team say only one person climbed the back stairs between 6:00 and 6:30 pm: someone in a waiter's apron.","Marta was at home with her children until 8:30 pm. Her neighbour confirms it."],
+culprit:1,key:3,how:"Ben walked through the kitchen in his apron, up the back stairs and took the recipe book. He wanted the recipe for the food truck he dreams of opening."},
+
+{title:"Muddy Footprints at the Gallery",where:"The Ashford Art Gallery, on a stormy night",story:"A small bronze hare sculpture vanished from the Ashford Art Gallery overnight. The thief left a trail of muddy footprints from the back door to the empty stand.",crime:"The sculpture was taken between midnight and 1:00 am.",
+sus:[{n:"Pete Rowe",r:"Night guard",s:"I was doing my rounds, same as every night.",f:"I write down every round in my log. Every 15 minutes, on the dot.",l:S("#c98d63",0,"#1a1412","#24435a","none")},
+{n:"Lola Ferreira",r:"The sculptor",s:"I was at my own party in London!",f:"That hare took me a whole year to make.",l:S("#d9a77c",1,"#0f0b0a","#e07a2f","none")},
+{n:"Mr Crane",r:"Gallery owner",s:"I was at home in bed. I only heard this morning.",f:"The insurance will cover it, thankfully. Quite a lot of money, actually.",l:S("#f1c9a5",3,"#000","#2b2520","bow")},
+{n:"Dez Malone",r:"Window cleaner",s:"I cleaned the windows yesterday afternoon and went home.",f:"I've only got keys to my van. Nothing else.",l:S("#e8b98f",0,"#5a2d1a","#6b8f3a","none")}],
+clues:["It rained hard from 11 pm. Muddy footprints lead from the back door to the sculpture's stand and back again.","Lola was at her own party in London until 2 am, with a hundred guests.","The back door wasn't forced. It was opened with a key, and only Pete and Mr Crane have back door keys.","Pete's log shows him checking the front door every 15 minutes all night, and the camera at the front desk confirms it.","The footprints are from smart leather shoes, size 10. Mr Crane wears size 10 smart leather shoes."],
+culprit:2,key:4,how:"Mr Crane let himself in through the back door after midnight and took his own sculpture, so he could claim the insurance money. His smart shoes left muddy prints all the way."},
+
+{title:"The Diamond Dog Collar",where:"Westmoor Dog Show",story:"Princess, a champion poodle, wears a sparkling diamond collar in the show ring. During the lunch break, she was left in the grooming tent. When her owner came back, the collar was gone.",crime:"The collar was taken between 12:00 and 12:30 pm.",
+sus:[{n:"Sasha Bloom",r:"Princess's groomer",s:"I went for lunch. I left Princess in her pen.",f:"I've groomed Princess for six years. She's like my own dog.",l:S("#f3d2b0",1,"#a33b1e","#7b3fa0","none")},
+{n:"Lady Pemberton",r:"Princess's owner",s:"I was having lunch with the judges.",f:"That collar was my grandmother's. It's priceless.",l:S("#f4d3bb",2,"#c9c4c0","#8a1730","glasses")},
+{n:"Neil Hardy",r:"Owner of a rival dog",s:"I was in the obedience ring with my dog, Biscuit.",f:"Biscuit came third. He sat down when he was supposed to roll over.",l:S("#c98d63",0,"#3b2416","#6b8f3a","none")},
+{n:"Kev Dawes",r:"Show announcer",s:"I was on the microphone in the main ring.",f:"I read out 200 results today. My voice is nearly gone.",l:S("#e8b98f",3,"#000","#2a5db0","none")}],
+clues:["Kev announced results in the main ring from 11:45 am to 12:45 pm, live on the speakers.","The collar was unclipped from Princess in the grooming tent.","Lady Pemberton ate lunch with the judges in the VIP tent from 12:00 to 1:00 pm.","Neil handled Biscuit in the obedience ring from 12:00 to 12:30 pm, in front of the judges.","The collar's broken clasp was found in the bottom of Sasha's grooming bag."],
+culprit:0,key:4,how:"Sasha never went to lunch. She waited until the tent was empty, unclipped the collar and hid it, but the clasp snapped off and dropped into her grooming bag."},
+
+{title:"The Early Fireworks",where:"Millbrook, on New Year's Eve",story:"The whole town gathered for the midnight fireworks. But at 9:02 pm, three hours early, every single firework went off at once. By midnight there was nothing left.",crime:"The fireworks were set off at 9:02 pm.",
+sus:[{n:"Carl Bright",r:"Fireworks expert",s:"I was at the hot dog van, getting my dinner.",f:"There's a big party in the next town. Shame I'll miss it, working here till midnight.",l:S("#f1c9a5",0,"#5a2d1a","#e07a2f","none")},
+{n:"Mayor Olu",r:"Town mayor",s:"I was giving my New Year speech.",f:"It was a very good speech. Nobody heard the end of it, mind you.",l:S("#7a4b2e",3,"#000","#8a1730","glasses")},
+{n:"Lily Hope",r:"Local teenager",s:"I was at home babysitting my little brother.",f:"I've never stayed up till midnight. I wanted to see them so much.",l:S("#e8b98f",1,"#d8b25a","#2b9a7a","none")},
+{n:"DJ Priti",r:"Party DJ",s:"I was on stage playing music.",f:"Fireworks are the best bit. I had a song all ready for them.",l:S("#b5825a",1,"#0f0b0a","#7b3fa0","none")}],
+clues:["Lily's parents video-called her at home at 9:00 pm, and she was there with her brother.","DJ Priti was on stage playing music from 8:30 to 10:00 pm. The whole crowd saw her.","The fireworks were fired from a control box on the hill. It needs a key and a code, and Carl wears the key on a chain round his neck.","Mayor Olu was giving a speech on the town hall steps at 9:00 pm, filmed by the local news.","The hot dog van owner hasn't seen Carl all night. Carl's phone has a photo of the fireworks, taken from the hill at 9:03 pm."],
+culprit:0,key:2,how:"Carl wanted to get to a party in the next town before midnight. He used his key and code to set the whole display off at 9:02, then took a quick photo from the hill and slipped away."},
+
+{title:"The Jammed Telescope",where:"Hilltop Observatory, on the night of a meteor shower",story:"Hilltop Observatory was showing a meteor shower live on TV. At 10:10 pm the big telescope froze. Someone had jammed its gears with a lump of chewing gum.",crime:"The telescope was jammed between 10:00 and 10:15 pm.",
+sus:[{n:"Dr Kaur",r:"Head astronomer",s:"I was in the control room fixing the livestream.",f:"Tonight was meant to be the biggest night of the year for us.",l:S("#b5825a",1,"#0f0b0a","#2b2520","glasses")},
+{n:"Lewis Hale",r:"TV presenter",s:"I was presenting live from the car park!",f:"I had to fill twenty minutes of live TV talking about clouds. Twenty minutes!",l:S("#f1c9a5",0,"#d8b25a","#2a5db0","none")},
+{n:"Aisha Bello",r:"Student volunteer",s:"I was handing out hot chocolate in the café.",f:"Two hundred hot chocolates. I'll never drink one again.",l:S("#7a4b2e",2,"#0f0b0a","#e07a2f","none")},
+{n:"Mr Pike",r:"Runs a rival observatory",s:"I was just a visitor tonight. Looking at the stars.",f:"My observatory is better, of course. Smaller, but better.",l:S("#f4d3bb",3,"#000","#6b8f3a","glasses")}],
+clues:["Lewis was presenting live on TV from the car park from 9:45 to 10:30 pm.","The telescope is in the dome, which visitors are allowed to walk around.","Dr Kaur was in the control room with two engineers from 9:50 to 10:20 pm.","Aisha served hot chocolate in the café from 9:30 to 10:30 pm, with a long queue.","The gum's wrapper was found under the telescope. It's a rare mint gum, and Mr Pike had a whole packet of it in his coat pocket."],
+culprit:3,key:4,how:"Mr Pike wanted the big observatory's show to fail. He stuck his gum in the telescope's gears while walking round the dome, but dropped the wrapper."},
+
+{title:"The Opened Time Capsule",where:"Elmwood Primary School",story:"In 2001, the pupils of Elmwood Primary buried a time capsule, not to be opened until 2051. On Friday evening, it was dug up and opened. Only one thing inside was missing.",crime:"The capsule was dug up between 7:00 and 8:00 pm.",
+sus:[{n:"Len Hobbs",r:"School caretaker",s:"I was on the bus to my sister's house.",f:"I dug the hole for that capsule myself, back in 2001.",l:S("#f1c9a5",3,"#000","#6b8f3a","none")},
+{n:"Nadia Gill",r:"Former pupil, now grown up",s:"I just came to see my old school. That's all.",f:"I wrote some silly things when I was ten. Everyone did.",l:S("#b5825a",1,"#0f0b0a","#7b3fa0","none")},
+{n:"Mr Fry",r:"Head teacher",s:"I was at the school disco, handing out prizes.",f:"Nobody was supposed to touch that capsule for fifty years!",l:S("#e8b98f",0,"#c9c4c0","#2b2520","bow")},
+{n:"Gordon Platt",r:"Metal detector fan",s:"I was at my metal detecting club.",f:"I've found Roman coins, you know. But never a time capsule.",l:S("#f4d3bb",0,"#a33b1e","#24435a","glasses")}],
+clues:["Mr Fry was at the school disco in the hall from 6:30 to 9:00 pm.","The capsule was dug up neatly with a garden spade. Nothing else in the field was touched.","Gordon's metal detecting club met in the village hall from 7:00 to 9:00 pm. Twelve members say he was there.","The only thing missing from the capsule was a letter written in 2001 by a pupil called Nadia.","Len's bus pass was scanned at 6:50 pm, and his sister says he arrived at 7:40 pm."],
+culprit:1,key:3,how:"Nadia remembered writing a very embarrassing letter about a boy she liked in Year 6. She dug up the capsule to take it back before anyone could read it in 2051."},
+
+{title:"The Missing Mascot",where:"Hartfield Rugby Club, on derby day",story:"Before the big derby match, Bertie the Badger, the club's giant mascot costume, disappeared from the storeroom. The crowd had to cheer without him.",crime:"The costume was taken between 1:00 and 1:30 pm.",
+sus:[{n:"Walter Green",r:"Groundsman",s:"I was painting the lines on the pitch.",f:"Bertie's head weighs a ton. I wouldn't carry it far.",l:S("#f1c9a5",3,"#000","#6b8f3a","none")},
+{n:"Ade Bankole",r:"Club captain",s:"I was leading the warm-up with the team.",f:"Bertie brings us luck. We lost without him.",l:S("#7a4b2e",0,"#0f0b0a","#c8102e","none")},
+{n:"Sophie Lyle",r:"Rival club fan",s:"I was in the away stand with my friends.",f:"We call him Bertie the Bin. He's ugly.",l:S("#f3d2b0",1,"#d8b25a","#2a5db0","none")},
+{n:"Kieran Doyle",r:"Plays Bertie the Badger",s:"I was having lunch in the café before I got changed.",f:"It's sweaty in that costume. But I love it.",l:S("#e8b98f",0,"#a33b1e","#2b9a7a","none")}],
+clues:["Ade led the warm-up on the pitch from 12:45 to 1:45 pm, watched by the crowd.","The storeroom is right next to the away team's changing room.","Walter painted the pitch lines from 12:30 to 1:30 pm. His line machine records every metre it moves.","Kieran ate lunch in the café with his mum from 1:00 to 1:30 pm.","A rival team scarf was found inside the storeroom, and a steward saw Sophie leaving that corridor with a huge bag at 1:20 pm."],
+culprit:2,key:4,how:"Sophie sneaked down the corridor by the away changing room, stuffed Bertie into a huge bag and carried him off as a prank, dropping her team scarf in the storeroom."},
+
+{title:"The Science Fair Sabotage",where:"Brookfield School science fair",story:"Maya's robot was the star of the science fair. But just as the judges arrived, it stopped dead. Someone had pulled out its plug from behind the stage curtain.",crime:"The plug was pulled between 2:00 and 2:10 pm.",
+sus:[{n:"Dexter Quill",r:"Rival pupil",s:"I was standing by my own robot the whole time.",f:"My robot can make toast. Hers just walks about. Mine's better.",l:S("#f3d2b0",0,"#5a2d1a","#2a5db0","glasses")},
+{n:"Mr Hughes",r:"Science teacher",s:"I was showing the judges around.",f:"Both robots are excellent. I really mean it.",l:S("#f1c9a5",3,"#000","#2b2520","bow")},
+{n:"Leon Okoye",r:"Maya's older brother",s:"I was playing in the school band.",f:"Maya and I fight all the time. But I'd never wreck her robot.",l:S("#8a5a3a",0,"#0f0b0a","#e07a2f","none")},
+{n:"Bob Tanner",r:"Caretaker",s:"I was putting up a banner outside.",f:"Robots, in my day we had potato clocks.",l:S("#e8b98f",3,"#000","#6b8f3a","none")}],
+clues:["Mr Hughes led the judges round the hall, three tables away from Maya's robot, from 1:55 to 2:15 pm.","The plug was pulled from a socket behind the curtain at the back of the stage.","Bob was up a ladder in the car park putting up a banner from 1:30 to 2:30 pm. Lots of parents saw him.","Leon played in the school band at the far end of the hall from 2:00 to 2:20 pm.","Dexter's robot stood right next to the stage curtain, and a parent saw him reach behind it at 2:05 pm \"to fix some wires\"."],
+culprit:0,key:4,how:"Dexter's table was right by the curtain. Pretending to fix his own wires, he reached behind it and pulled out Maya's plug, so his toast-making robot would win."},
+
+{title:"The Leaked Exam Paper",where:"Hillview College",story:"The night before the big maths exam, a photo of the exam paper appeared in a student group chat. The paper had been locked in the exam office safe.",crime:"The photo was taken at 4:15 pm on Wednesday.",
+sus:[{n:"Mrs Grey",r:"Exams officer",s:"I checked the papers once that day, and they were fine.",f:"My son is sitting that exam, as it happens. He's been very worried about it.",l:S("#f4d3bb",2,"#c9c4c0","#7b3fa0","glasses")},
+{n:"Ethan Brooks",r:"Student",s:"I was at football training.",f:"I'm rubbish at maths. I'd love to see the paper, honestly.",l:S("#e8b98f",0,"#3b2416","#c8102e","none")},
+{n:"Tony Russo",r:"Cleaner",s:"I was cleaning the sports hall.",f:"I don't even know where the safe is.",l:S("#d9a77c",3,"#000","#2b9a7a","none")},
+{n:"Mr Abbas",r:"Maths teacher",s:"I was teaching a revision class.",f:"I wrote half that paper. Somebody's ruined months of work.",l:S("#b5825a",0,"#0f0b0a","#24435a","glasses")}],
+clues:["The photo's hidden data says it was taken at 4:15 pm on Wednesday.","Ethan was at football training on the field from 3:45 to 5:00 pm. Twenty players saw him.","Mr Abbas taught a revision class of 25 students from 3:30 to 4:30 pm.","The safe opens with a code that only Mrs Grey knows. The safe's log shows it was opened once that day, at 4:12 pm.","Tony was cleaning the sports hall from 4:00 to 5:00 pm, and the caretaker was with him."],
+culprit:0,key:3,how:"Mrs Grey opened the safe at 4:12 and photographed the paper for her worried son, who shared it with his friends. Only she knew the code."},
+
+{title:"The Vanishing E-Bike",where:"Riverside College, at lunchtime",story:"A brand-new electric bike disappeared from the college bike shed during lunch. Its thick lock was found on the ground, cut clean through.",crime:"The bike was taken between 12:20 and 12:40 pm.",
+sus:[{n:"Max Hart",r:"Student",s:"I was in detention. Again.",f:"That bike is so cool. I've always wanted one.",l:S("#f3d2b0",0,"#d8b25a","#e07a2f","none")},
+{n:"Ms Dove",r:"Teacher",s:"I was on duty on the field.",f:"I told them to get a better lock. Nobody listens.",l:S("#f1c9a5",1,"#5a2d1a","#2b9a7a","glasses")},
+{n:"Alfie Stone",r:"Visiting bike mechanic",s:"I was in my van, fixing puncture after puncture for bike safety day.",f:"E-bikes are worth a lot of money these days. A lot.",l:S("#c98d63",3,"#000","#24435a","none")},
+{n:"Kemi Ade",r:"Student",s:"I was having lunch in the canteen.",f:"I ride the bus. I don't even like bikes.",l:S("#7a4b2e",2,"#0f0b0a","#7b3fa0","none")}],
+clues:["The lock was cut with a pair of big bolt cutters.","Kemi bought her lunch at 12:31 pm and sat with her friends in the canteen until 1:00 pm.","Ms Dove was on duty on the far field from 12:15 to 1:00 pm, blowing her whistle at a football match.","The only bolt cutters on the college grounds that day were in Alfie's van, and they have fresh metal scratches on the blades.","Max was in detention with Mr Lowe from 12:20 to 12:50 pm."],
+culprit:2,key:3,how:"Alfie was at the college for bike safety day. At lunchtime he took his bolt cutters from the van, cut the lock and loaded the e-bike into the back of his van."},
+
+{title:"The January Sales Scramble",where:"Hartley's department store, opening morning of the sales",story:"Hundreds of bargain hunters poured into Hartley's when the doors opened at 8 am. By 8:20, the star of the sale, a designer handbag at half price, had vanished from its stand.",crime:"The handbag was taken between 8:05 and 8:20 am.",
+sus:[{n:"Priya Shah",r:"Shop assistant",s:"I was on the till the whole time. It was chaos!",f:"I've never sold so many socks in my life.",l:S("#b5825a",1,"#1a1412","#7b3fa0","none")},
+{n:"Gary Wilde",r:"Security guard",s:"I was on the front doors, letting the crowd in.",f:"People were pushing like it was a football match.",l:S("#f1c9a5",0,"#5a2d1a","#24435a","none")},
+{n:"Lena Fox",r:"First customer in the queue",s:"I was just looking at scarves. I'd been queuing since 5 am for those!",f:"Half price! You have to be quick in the January sales.",l:S("#f3d2b0",2,"#a33b1e","#c8102e","glasses")},
+{n:"Mr Pike",r:"Store manager",s:"I was stuck in my office on a call with head office.",f:"That handbag was the whole reason people came. This is a disaster.",l:S("#d9a77c",3,"#888","#2b9a7a","glasses")}],
+clues:["The store camera shows the handbag on its stand at 8:05 am. Then a crowd blocks the view.","Mr Pike was on a video call with head office from 7:55 to 8:30 am. The call was recorded and he's on screen the whole time.","Gary stood at the front doors from 8:00 to 8:20 am. The door camera shows him there the whole time.","A cafe worker found the handbag's empty dust bag stuffed inside a shopping bag under a table. In the same bag was a receipt for a scarf, paid with Lena's bank card at 8:09 am.","The till records show Priya serving a customer every two or three minutes from 8:00 to 8:30 am, and customers remember her."],
+culprit:2,key:3,how:"Lena bought a scarf at 8:09 am as cover, then slipped the handbag out of its dust bag and under her coat in the crush. She dumped the dust bag in her shopping bag at the cafe and forgot her receipt was in there too."},
+
+{title:"The Gym Locker Mystery",where:"FitLife gym, a busy January evening",story:"January means New Year's resolutions, and FitLife was packed. When Mr Osei came out of the sauna, his gold watch was gone from his locker. The lock wasn't broken.",crime:"The watch was taken between 7:00 and 7:45 pm.",
+sus:[{n:"Coach Dan",r:"Personal trainer",s:"I was training a client in the weights room.",f:"Nice watch, that. Mr Osei shows it off every week.",l:S("#c98d63",0,"#000","#e07a2f","none")},
+{n:"Ruby Lane",r:"New member",s:"I was in spin class. My legs are jelly now.",f:"It's my first week. New year, new me!",l:S("#f4d3bb",1,"#d8b25a","#c8102e","none")},
+{n:"Sam Okafor",r:"Receptionist",s:"I was on the front desk all evening, checking people in.",f:"January is mad here. Everyone's got a New Year's resolution.",l:S("#7a4b2e",3,"#0f0b0a","#24435a","none")},
+{n:"Mrs Bell",r:"Cleaner",s:"I'd gone home by then, love.",f:"I clean those lockers every day. Never touched what's inside.",l:S("#f1c9a5",2,"#aaa","#2b9a7a","glasses")}],
+clues:["The locker wasn't forced. It was opened with a key.","Ruby was in the 7:00 pm spin class, which ended at 7:45 pm. The instructor says nobody left early.","There is one master key that opens every locker. It hangs on a hook behind the front desk, and only the person working on the desk can reach it.","Coach Dan was with his client in the weights room from 6:30 to 8:00 pm. She says he never left her side.","Mrs Bell finished her shift at 6:30 pm. Her bus pass was scanned on the number 12 bus at 6:40 pm."],
+culprit:2,key:2,how:"Sam was alone on the front desk. While the gym was busy, Sam took the master key from behind the desk, opened Mr Osei's locker and pocketed the watch. Nobody else could reach that key."},
+
+{title:"The Ice Sculpture Meltdown",where:"Brookfield winter festival, overnight",story:"The winter festival's prize ice sculpture, a giant swan, was found as a puddle at dawn. Someone had dragged a patio heater right up to it and switched it on in the night.",crime:"The heater was switched on some time after midnight.",
+sus:[{n:"Mr Frost",r:"Rival ice sculptor",s:"I was at my hotel all night, in the next town.",f:"My polar bear should have won anyway.",l:S("#f3d2b0",3,"#ddd","#24435a","glasses")},
+{n:"Hana Cole",r:"Festival organiser",s:"I was at home, fast asleep.",f:"That swan took three days to carve. I could cry.",l:S("#d9a77c",1,"#3b2416","#7b3fa0","none")},
+{n:"Josh Pearce",r:"Night security guard",s:"I was doing my rounds all night.",f:"It's a big site. I can't be everywhere at once.",l:S("#b5825a",0,"#1a1412","#e07a2f","none")},
+{n:"Dev Kumar",r:"Hot chocolate stall owner",s:"I closed my stall at 10 pm and went home.",f:"That swan was right in front of my stall. Nobody could even see my sign!",l:S("#a86b45",2,"#0f0b0a","#c8102e","none")}],
+clues:["The heater's switch log shows it was turned on by hand, at the heater itself, at 1:10 am.","Hana's doorbell camera shows her getting home at 11 pm. She didn't come out again until 7 am.","Mr Frost was in his hotel bar until 1:30 am. The barman remembers him talking about polar bears all night.","The heater by the puddle came from Dev's stall. A street cleaner saw Dev's van parked by the festival gate at 1:05 am.","Josh's radio log shows he was checking the far car park, a ten-minute walk away, from 12:45 to 1:30 am."],
+culprit:3,key:3,how:"Dev was sick of the swan hiding his stall. He drove back at 1:05 am, dragged his own patio heater over to the swan and switched it on at 1:10. By dawn the swan was a puddle."},
+
+{title:"The Class Hamster Escape",where:"Class 4, Oakwood Primary, morning break",story:"Nibbles, Class 4's hamster, was snoozing in her cage when everyone went out to break. When they came back in, the cage door was open and Nibbles was nowhere to be seen.",crime:"Nibbles went missing between 10:30 and 10:45 am.",
+sus:[{n:"Leo Grant",r:"Hamster monitor, age 9",s:"I was outside playing tag the whole break.",f:"I'm the hamster monitor. I'd never let Nibbles out!",l:S("#f1c9a5",0,"#a33b1e","#2b9a7a","none")},
+{n:"Miss Hart",r:"Class 4 teacher",s:"I was in the staffroom having a coffee.",f:"Nibbles is the best-behaved member of this class.",l:S("#b5825a",1,"#1a1412","#7b3fa0","glasses")},
+{n:"Zara Quinn",r:"Pupil, age 9",s:"I was on the playground with everyone else.",f:"Nibbles is so cute. I asked if she could come to mine for the weekend, but Miss said no.",l:S("#f3d2b0",2,"#5a2d1a","#c8102e","bow")},
+{n:"Mr Bloom",r:"Caretaker",s:"I was fixing a light in the hall.",f:"I fixed that cage door last week. It was a bit loose.",l:S("#d9a77c",3,"#888","#24435a","none")}],
+clues:["Nibbles was asleep in her cage at 10:30 am, when the class went out to break.","Leo played tag the whole break. The teacher on duty watched him the entire time.","Miss Hart was in the staffroom from 10:30 to 10:45 am, chatting with three other teachers.","Mr Bloom was up a ladder in the hall all break. Two teachers walked past and spoke to him.","Sunflower seed shells were found by the cage. Zara is the only one in class with sunflower seeds in her lunchbox, and she came in from the playground at 10:35 am, saying she needed the toilet."],
+culprit:2,key:4,how:"Zara wanted Nibbles to come home with her. She came in 'for the toilet' at 10:35, opened the cage and tucked Nibbles into her coat with some sunflower seeds, dropping shells by the cage. Nibbles was found safe and sound in her coat pocket."},
+
+{title:"The Stolen Pizza",where:"Elm Court flats, a Friday night",story:"Kofi ordered a large pizza and the rider left it on the shared table in the hallway. When Kofi went down two minutes later, the pizza was gone.",crime:"The pizza vanished between 8:01 and 8:10 pm.",
+sus:[{n:"Ella Price",r:"Kofi's flatmate",s:"I was in my room on a call with my mum.",f:"Kofi always orders pizza on Fridays. Everyone knows it.",l:S("#f4d3bb",1,"#d8b25a","#2b9a7a","none")},
+{n:"Mr Grant",r:"Neighbour upstairs",s:"I've been in my flat all evening. I'm on a diet. I don't even eat pizza.",f:"Day six of no takeaways. Not that I'm counting.",l:S("#f1c9a5",3,"#888","#e07a2f","glasses")},
+{n:"Theo Banks",r:"Visiting friend",s:"I was on my way up to see Kofi, but the lift broke!",f:"I was starving. I was hoping for a slice.",l:S("#7a4b2e",0,"#0f0b0a","#24435a","none")},
+{n:"Rosa Diaz",r:"Delivery rider",s:"I dropped it off and rode straight to my next job.",f:"I've got thirty more orders tonight. No time for snacks.",l:S("#c98d63",2,"#1a1412","#c8102e","none")}],
+clues:["The doorbell camera shows Rosa leaving the pizza on the hall table at 8:01 pm and riding off straight away.","Ella was on a video call with her mum from 7:45 to 8:30 pm. Her mum could see her the whole time.","At 7:30 pm, Mr Grant told Kofi on the stairs that the smell of everyone's takeaways was 'torture' on his diet.","The empty pizza box was found in Mr Grant's own recycling bin, with Kofi's name still on the label.","Theo was stuck in the lift between floors from 7:55 to 8:20 pm, until an engineer got him out. The lift company has a record of it."],
+culprit:1,key:3,how:"Mr Grant's diet didn't last. He smelt the pizza, crept downstairs, carried it back to his flat and ate the lot. Then he put the empty box in his own recycling bin, forgetting it had Kofi's name on it."},
+
+{title:"The Vanishing First Edition",where:"Hollowbrook Library, a quiet Saturday",story:"Hollowbrook Library's most valuable book, a signed first edition, lived in a locked glass cabinet. On Saturday afternoon the cabinet was found locked again, but the book was gone.",crime:"The book was taken between 2:00 and 3:00 pm.",
+sus:[{n:"Mrs Penny",r:"Head librarian",s:"I was on the front desk all afternoon.",f:"That book has been here for sixty years. I'm heartbroken.",l:S("#f3d2b0",1,"#aaa","#7b3fa0","glasses")},
+{n:"Oscar Reed",r:"Book collector",s:"I was giving a talk about old maps.",f:"A signed first edition? I'd pay a fortune for that. Legally, of course.",l:S("#d9a77c",3,"#3b2416","#24435a","glasses")},
+{n:"Nia Hughes",r:"Library volunteer",s:"I was putting books back on the shelves upstairs.",f:"I love this library. I'm here every Saturday.",l:S("#7a4b2e",2,"#0f0b0a","#2b9a7a","none")},
+{n:"Ben Carter",r:"Student",s:"I was revising in a study room.",f:"I didn't even know the library had a valuable book.",l:S("#f1c9a5",0,"#5a2d1a","#e07a2f","none")}],
+clues:["The cabinet key is kept in the desk drawer by the history shelves. The drawer was unlocked all afternoon, so anyone could have used it.","Ben signed into a study room at 1:45 pm and out at 3:30 pm. His two friends say he never left the room.","Oscar gave his talk in the events room from 2:00 to 3:00 pm, in front of forty people.","Mrs Penny was at the front desk from 1:00 to 4:00 pm, stamping books for a long queue of school children.","At 5 pm the book was listed for sale online. The seller's account is in Nia's name."],
+culprit:2,key:4,how:"Nia wasn't shelving books upstairs. She took the key from the drawer, lifted the book out of the cabinet, locked it again and hid the book in her bag. That evening she tried to sell it online under her own name."},
+
+{title:"The Fake Fire Alarm",where:"Westfield High School, mock exam week",story:"Twenty minutes into the Year 11 maths mock, the fire alarm rang out. The whole school stood in the rain for half an hour. There was no fire.",crime:"The alarm was set off at 10:20 am.",
+sus:[{n:"Kai Russell",r:"Year 11 student",s:"I was in the exam! Ask anyone.",f:"I hadn't revised at all, to be honest. The alarm was a lucky break.",l:S("#f3d2b0",0,"#3b2416","#24435a","none")},
+{n:"Mr Shaw",r:"Exam invigilator",s:"I was watching the exam hall.",f:"Thirty minutes of rain. My notes are ruined.",l:S("#b5825a",3,"#1a1412","#2b9a7a","glasses")},
+{n:"Poppy Lane",r:"Year 9 student",s:"I was in my English lesson.",f:"My spelling test was meant to be at 10:30. Shame it got cancelled.",l:S("#f4d3bb",2,"#d8b25a","#c8102e","bow")},
+{n:"Mr Lee",r:"Caretaker",s:"I was up on the roof fixing a leak.",f:"Those alarms are old. They go off if you look at them funny.",l:S("#c98d63",1,"#888","#e07a2f","none")}],
+clues:["The alarm was set off by hand, at 10:20 am, from the call point in the east corridor. Its little glass panel was smashed.","Kai sat his exam in the hall from 9:00 am. Mr Shaw says no student left the hall before the alarm.","Mr Lee was on the roof from 10:00 to 10:30 am. A builder was up there with him the whole time.","Twenty students saw Mr Shaw sitting at the front desk of the exam hall when the alarm went off.","Poppy left her English lesson at 10:15 am to go to the toilet. At 10:25 am the school nurse put a plaster on her finger for a small cut 'from some glass'."],
+culprit:2,key:4,how:"Poppy hadn't revised for her 10:30 spelling test. She left her lesson at 10:15, smashed the glass on the east corridor call point at 10:20, and cut her finger doing it. The nurse's plaster gave her away."},
+
+{title:"The Missing Chess Queen",where:"Northgate chess tournament, lunch break",story:"The winner of the Northgate tournament gets a golden chess queen. It sat on the prize table all morning. When the players came back from lunch, it was gone.",crime:"The golden queen was taken between 1:00 and 1:30 pm.",
+sus:[{n:"Arjun Patel",r:"Player, age 14",s:"I was playing speed chess in the cafe.",f:"I only lost one game all lunch. Not bad, right?",l:S("#b5825a",0,"#0f0b0a","#24435a","glasses")},
+{n:"Mrs Webb",r:"Tournament organiser",s:"I was outside on the phone to the newspaper.",f:"That queen is real gold leaf. It cost the club a fortune.",l:S("#f3d2b0",1,"#aaa","#7b3fa0","glasses")},
+{n:"Felix Moore",r:"Player, age 15",s:"I was outside getting some fresh air. Chess makes my brain hot.",f:"I came second last year. This year that queen is mine. Fair and square, obviously.",l:S("#f1c9a5",3,"#d8b25a","#c8102e","none")},
+{n:"Lucy Tran",r:"Cafe volunteer",s:"I was making sandwiches all lunch.",f:"Forty-two cheese sandwiches. I counted.",l:S("#f4d3bb",2,"#1a1412","#2b9a7a","none")}],
+clues:["The golden queen was on the prize table at 1:00 pm, when everyone went to lunch.","Lucy served sandwiches in the cafe from 12:45 to 1:45 pm. The queue never stopped.","Arjun played speed chess in the cafe for the whole of lunch, against six different people. They all remember him.","A cleaner found the golden queen wrapped in a sock, inside a sports bag in the changing room. The bag has a name tag: F. Moore.","Mrs Webb was on the phone to a reporter from 1:00 to 1:30 pm. A parent saw her by the front gate the whole time."],
+culprit:2,key:3,how:"Felix didn't go outside. He slipped back into the empty hall, took the golden queen, wrapped it in a sock and hid it in his sports bag, ready to take home. His name tag gave him away."},
+
+{title:"The Ruined Painting",where:"Ashby School art room, after school",story:"Maya's portrait was sure to win the county art prize. After school, someone splashed bright red paint right across it.",crime:"The painting was ruined between 3:30 and 4:00 pm.",
+sus:[{n:"Mr Clay",r:"Art teacher",s:"I was in a staff meeting.",f:"It was the best thing a student has painted here in years.",l:S("#d9a77c",3,"#888","#24435a","glasses")},
+{n:"Isla Reid",r:"Student artist",s:"I was at the dentist.",f:"I entered the art prize too. My painting is of a horse.",l:S("#f4d3bb",2,"#a33b1e","#7b3fa0","none")},
+{n:"Omar Faruk",r:"Paint monitor",s:"I was washing brushes in the sink room.",f:"I clean up after everyone. Nobody ever says thank you.",l:S("#a86b45",0,"#0f0b0a","#e07a2f","none")},
+{n:"Grace Kim",r:"Maya's best friend",s:"I was waiting outside for my bus.",f:"Maya's amazing. She wins everything. Every single time.",l:S("#f1c9a5",1,"#1a1412","#c8102e","bow")}],
+clues:["The painting was fine at 3:30 pm, when Mr Clay left the art room.","Isla was at the dentist from 3:15 to 4:15 pm. The dentist has her appointment on record.","The red paint came from a pot in the art room. A red handprint on the windowsill shows the person used their left hand.","Of the four suspects, only Grace and Mr Clay are left-handed.","Mr Clay was in a staff meeting from 3:30 to 4:15 pm, with twelve other teachers."],
+culprit:3,key:3,how:"Grace was tired of always coming second to her best friend. She slipped back into the art room, grabbed the red paint with her left hand and splashed it over the portrait. The left-handed print on the windowsill gave her away."},
+
+{title:"The Wedding Cake Raid",where:"The Grand Lakeside Hotel, the night before a wedding",story:"A three-tier wedding cake was waiting in the hotel kitchen fridge for the big day. In the morning, the top tier was missing. Only crumbs were left.",crime:"The cake was raided some time between 11 pm and 6 am.",
+sus:[{n:"Chef Rossi",r:"Head chef",s:"I went home at the end of my shift.",f:"I spent two days on that cake. Two days!",l:S("#f1c9a5",0,"#1a1412","#f4f4f4","none")},
+{n:"Billy Shaw",r:"Night porter",s:"I was at the front desk all night. Nothing happened.",f:"Night shifts make you so hungry, you know?",l:S("#c98d63",3,"#3b2416","#24435a","none")},
+{n:"Aunt Mabel",r:"Wedding guest",s:"I was playing cards in the lounge.",f:"I won eleven pounds off the bride's uncle. Lovely evening.",l:S("#f3d2b0",1,"#ddd","#7b3fa0","glasses")},
+{n:"Jake Ford",r:"Best man",s:"I was asleep in my room.",f:"I might have planned a little prank for the wedding. But not THAT prank.",l:S("#d9a77c",2,"#d8b25a","#2b9a7a","none")}],
+clues:["The cake was whole at 11 pm, when Chef Rossi locked the fridge and left the kitchen.","Aunt Mabel played cards in the lounge with four other guests until 3 am, then went straight to bed.","The kitchen door only opens with a staff keycard. The door log shows Billy's card opened it at 2:14 am.","Chef Rossi's car camera shows him parking outside his house at 11:40 pm. The car didn't move again until morning.","Jake's roommate says Jake fell asleep at midnight and snored until 7 am."],
+culprit:1,key:2,how:"Billy got hungry on his night shift. At 2:14 am he used his own keycard to get into the kitchen and ate the top tier of the cake. The door log recorded his card."},
+
+{title:"The Skate Park Graffiti",where:"Millbrook skate park, Friday night",story:"Millbrook's skate park had a brand new mural, chosen in a town competition. On Saturday morning it was covered in bright green spray paint.",crime:"The mural was sprayed between 9:00 and 10:00 pm.",
+sus:[{n:"Tyler Ross",r:"Skater, age 16",s:"I was at my cousin's party all night.",f:"The mural was alright. I just want to skate.",l:S("#f3d2b0",0,"#5a2d1a","#e07a2f","none")},
+{n:"Councillor Hobbs",r:"Town councillor",s:"I was speaking at a town meeting.",f:"I never wanted a skate park there in the first place. Too noisy.",l:S("#f1c9a5",3,"#aaa","#24435a","glasses")},
+{n:"Jade Cole",r:"Artist",s:"I was at home painting all evening.",f:"My design should have won. Theirs is so boring.",l:S("#7a4b2e",1,"#0f0b0a","#2b9a7a","none")},
+{n:"Mo Hassan",r:"Park cleaner",s:"I was at the cinema with my mates.",f:"I'm the one who has to clean it off now. Brilliant.",l:S("#b5825a",2,"#1a1412","#c8102e","none")}],
+clues:["The gate camera shows someone in a hoodie climbing over the fence at 9:20 pm. Their face is hidden.","Tyler was at his cousin's party across town from 8 pm until midnight. There are photos of him all night.","Councillor Hobbs spoke at a town meeting from 8:30 to 10:00 pm. It was streamed live online.","Mo watched a film from 8:45 to 11:00 pm, with his friends sitting either side of him.","The green paint is a rare colour called Lime Rocket. The only shop in town that sells it says Jade bought three cans on Thursday."],
+culprit:2,key:4,how:"Jade was angry her design lost. She bought three cans of Lime Rocket on Thursday, climbed the fence in a hoodie at 9:20 on Friday night and sprayed over the winning mural."},
+
+{title:"The Escape Room Cheat",where:"Lockbox escape rooms, a Saturday evening",story:"Lockbox gives a prize to any team that breaks its record. On Saturday a team escaped in just 15 minutes. But the answer sheet had gone missing from the staff office earlier that evening.",crime:"The answer sheet was taken between 6:00 and 6:30 pm.",
+sus:[{n:"Hugo Stark",r:"Captain of the Brainiacs",s:"We were locked in the escape room!",f:"We didn't even finish in time. So embarrassing.",l:S("#f4d3bb",3,"#a33b1e","#24435a","glasses")},
+{n:"Amira Said",r:"Escape room host",s:"I was in the control room, watching the cameras.",f:"I give clues over the speaker. The Brainiacs needed a lot of them.",l:S("#b5825a",2,"#1a1412","#7b3fa0","none")},
+{n:"Callum Price",r:"Captain of Locked and Loaded",s:"I was waiting in the lobby for our 7 pm slot.",f:"We're just really, really good at puzzles.",l:S("#f1c9a5",0,"#3b2416","#e07a2f","none")},
+{n:"Mrs Finch",r:"Owner",s:"I was at the bank, paying in the week's money.",f:"If someone cheated, that prize is cancelled.",l:S("#d9a77c",1,"#888","#2b9a7a","glasses")}],
+clues:["The answer sheet was in the staff office at 6:00 pm. By 6:30 pm it was gone.","Mrs Finch was at the bank from 5:45 to 6:45 pm. The bank camera shows her in the queue.","Amira sat in the control room from 6:00 to 7:00 pm, watching the Brainiacs on camera and talking to them over the speaker.","Hugo and the Brainiacs were locked in the escape room from 6:00 to 7:00 pm. The door only opens from the outside.","Callum's team escaped at 7:15 pm, a new record. As Callum picked up the prize, a folded copy of the answer sheet fell out of his jacket."],
+culprit:2,key:4,how:"Callum wasn't just waiting in the lobby. While everyone was busy, he crept into the staff office, copied the answer sheet and hid it in his jacket. His team 'broke the record', until the copy fell out."},
+
+{title:"The Dog Show Disaster",where:"Pennington county show, Sunday morning",story:"Duchess, a snow-white poodle, has won the dog show three years running. Twenty minutes before judging, she was found in her pen, covered in pond mud.",crime:"Duchess was muddied between 11:00 and 11:20 am.",
+sus:[{n:"Mr Darcy",r:"Rival poodle owner",s:"I was on the radio stage, giving an interview.",f:"My Prince is the better dog. Everyone knows it.",l:S("#f3d2b0",3,"#ddd","#24435a","glasses")},
+{n:"Kelly Moss",r:"Dog groomer",s:"I was in my grooming tent all morning.",f:"Duchess wins every year. It gets a bit boring, honestly.",l:S("#f1c9a5",1,"#a33b1e","#2b9a7a","none")},
+{n:"Pete Lowe",r:"Show vet",s:"I was checking a horse in the far barn.",f:"Mud never hurt a dog. It's the owners who get upset.",l:S("#c98d63",0,"#1a1412","#e07a2f","none")},
+{n:"Ana Silva",r:"Owner's daughter, age 10",s:"I was showing my rabbit in the pet class!",f:"My rabbit is called Biscuit. He came third.",l:S("#b5825a",2,"#0f0b0a","#c8102e","bow")}],
+clues:["Duchess was spotless at 11:00 am. At 11:20 am she was found in her pen, covered in mud from the duck pond.","Ana was in the show ring from 10:45 to 11:30 am, with the judges watching her the whole time.","Pete was checking a horse's leg in the far barn from 10:50 to 11:30 am. The horse's owner was with him.","Mr Darcy's live radio interview ran from 11:00 to 11:25 am. Hundreds of people watched it at the stage.","Pond mud and white poodle hairs were found all over Kelly's grooming apron. Her tent is right next to the duck pond."],
+culprit:1,key:4,how:"Kelly was bored of Duchess always winning. She led Duchess from her pen to the duck pond next to her tent, gave her a muddy bath and put her back. The mud and white hairs on her apron gave her away."},
+
+{title:"The Cinema Blackout",where:"The Regal cinema, a film premiere",story:"The Regal was showing a big film premiere. Ten minutes before the ending, every light and screen went dark. By the time the power came back, half the audience had gone home.",crime:"The power was switched off at 7:40 pm.",
+sus:[{n:"Nora Blake",r:"Film critic",s:"I was in my seat, taking notes.",f:"The film was dull. The blackout was the most exciting part.",l:S("#f1c9a5",1,"#1a1412","#7b3fa0","glasses")},
+{n:"Ed Platt",r:"Projectionist",s:"I was in the projection booth.",f:"Thirty years I've run that projector. Never had a night like it.",l:S("#d9a77c",3,"#888","#24435a","none")},
+{n:"Rick Stone",r:"Actor",s:"I was in my seat the whole time, enjoying the film.",f:"They cut all my scenes. All of them. But I'm fine. Totally fine.",l:S("#f3d2b0",0,"#d8b25a","#c8102e","none")},
+{n:"Mia Chen",r:"Usher",s:"I was selling popcorn.",f:"Everyone wanted their money back. It was a nightmare.",l:S("#f4d3bb",2,"#0f0b0a","#2b9a7a","none")}],
+clues:["The power was switched off by hand at the fuse box in the basement, at 7:40 pm.","Nora was in seat F12 when the lights went out. The people next to her say she screamed.","The booth camera shows Ed in the projection booth at the top of the building at 7:40 pm, trying to restart the film.","Mia was serving popcorn at the snack bar from 7:30 to 8:00 pm, with three customers in the queue.","A ticket stub was found on the floor by the fuse box. It's for seat B4, Rick's seat, and his seat was empty when the lights came back on."],
+culprit:2,key:4,how:"Rick was furious that his scenes were cut. He slipped out of seat B4, went down to the basement and switched off the power at 7:40, dropping his ticket stub by the fuse box."}
+];
+
+/* Case generator: builds a fair, solvable case from a seed. Two puzzle types:
+   "keys": 2 staff + 2 visitors. Only staff can open the door, one staff member is cleared, the culprit's alibi is broken.
+   "timeline": the alarm gives the exact time; three people are seen elsewhere at that minute, the culprit has a gap.
+   Clues are shuffled so the answer never sits in the first two, and never always in the same slot. */
+const SETTINGS=[
+{name:"The Grand Albany Hotel",when:"a busy Saturday",scene:"the manager's safe room",items:["diamond ring","gold pocket watch","pearl necklace"],staff:["Receptionist","Head chef","Night porter","Housekeeper"],guests:["Hotel guest","Travel blogger","Wedding guest","Visiting tennis player"],rooms:["the kitchen","the lobby","the laundry room","the rooftop bar","the gym","the restaurant"],wit:["the hotel manager","the barman","a waiter","the lift engineer"],key:"master key card",staffWord:"hotel staff",record:"The CCTV",hours:[13,15,18,21]},
+{name:"The Rosewood Theatre",when:"opening night",scene:"the props cupboard backstage",items:["golden crown","signed script","antique mirror"],staff:["Stage manager","Lighting technician","Costume designer","Usher"],guests:["Audience member","Theatre critic","Superfan"],rooms:["the bar","the box office","the dressing rooms","the lighting booth","the foyer","the green room"],wit:["the director","the box office clerk","the bar manager","the prompter"],key:"backstage pass",staffWord:"theatre crew",record:"The lighting desk log",hours:[18,19,20,21]},
+{name:"Brindle Town FC",when:"cup final day",scene:"the trophy room",items:["signed match ball","championship medal","vintage club shirt"],staff:["Kit manager","Groundskeeper","Club physio","Coach driver"],guests:["Season ticket holder","Visiting journalist","Away fan"],rooms:["the canteen","the car park","the club shop","the stands","the physio room","the press box"],wit:["the club captain","the tea lady","a steward","the referee"],key:"staff fob",staffWord:"club staff",record:"The turnstile camera",hours:[12,14,15,17]},
+{name:"The Kingsmere Museum",when:"a rainy Tuesday",scene:"the storeroom behind the Egyptian gallery",items:["golden scarab","Roman coin","ancient emerald"],staff:["Curator","Tour guide","Archivist","Security guard"],guests:["Visiting tourist","Art student","Retired professor"],rooms:["the café","the gift shop","the dinosaur hall","the library","the cloakroom","the planetarium"],wit:["the café owner","the cloakroom attendant","the museum director","a cleaner"],key:"staff swipe card",staffWord:"museum staff",record:"The swipe-card log",hours:[10,11,14,16]},
+{name:"Crumb & Co. Bakery",when:"the morning of the town fair",scene:"the recipe office upstairs",items:["secret recipe book","prize-winning cake stand","silver rolling pin"],staff:["Head baker","Cashier","Delivery driver","Pastry chef"],guests:["Regular customer","Food critic","Rival baker"],rooms:["the shop","the bakehouse","the back yard","the café","the stockroom","the delivery van"],wit:["the owner","the milkman","a customer","the window cleaner"],key:"office key",staffWord:"bakery staff",record:"The till camera",hours:[7,8,9,10]},
+{name:"the film set of Moonlit Harbour",when:"the last day of filming",scene:"the star's trailer",items:["director's lucky ring","final script","star's diamond earrings"],staff:["Camera operator","Make-up artist","Runner","Sound engineer"],guests:["Fan visiting the set","Visiting reporter","Competition winner"],rooms:["the catering tent","the camera truck","the make-up trailer","the car park","the costume trailer","the lighting rig"],wit:["the director","the caterer","a security guard","the producer"],key:"crew badge",staffWord:"crew members",record:"The set's security camera",hours:[11,13,16,19]},
+{name:"Elmstead Library",when:"exam week",scene:"the rare books room",items:["first edition novel","ancient map","signed poetry book"],staff:["Librarian","Archivist","IT technician","Caretaker"],guests:["Student","Author on a book tour","Chess club member"],rooms:["the reading room","the children's corner","the computer room","the café","the study pods","the archive"],wit:["the head librarian","the café owner","a cleaner","a security guard"],key:"staff key",staffWord:"library staff",record:"The CCTV",hours:[10,13,15,17]},
+{name:"The cruise ship Aurora",when:"the second night at sea",scene:"the captain's cabin",items:["captain's gold compass","jewelled telescope","ship's silver bell"],staff:["Deck officer","Ship's chef","Entertainer","Cabin steward"],guests:["Passenger","Honeymooner","Travel vlogger"],rooms:["the casino","the pool bar","the galley","the cinema","the dining hall","the spa"],wit:["the captain","the pool attendant","a waiter","the cruise director"],key:"crew key card",staffWord:"crew members",record:"The deck camera",hours:[19,20,21,22]},
+{name:"Pinecrest Ski Lodge",when:"a snowy Friday night",scene:"the lodge owner's office",items:["gold ski medal","antique snow globe","signed ski poster"],staff:["Ski instructor","Lodge chef","Lift operator","Receptionist"],guests:["Snowboarder","Family on holiday","Visiting skier"],rooms:["the hot tub","the games room","the boot room","the dining room","the fireside lounge","the ski shop"],wit:["the lodge owner","the barista","a ski patroller","the cleaner"],key:"office key",staffWord:"lodge staff",record:"The lodge camera",hours:[17,19,20,21]},
+{name:"Seabright Aquarium",when:"the late-night opening",scene:"the back office above the shark tank",items:["giant black pearl","golden seahorse statue","founder's silver medal"],staff:["Aquarium keeper","Diver","Gift shop manager","Tour guide"],guests:["School teacher","Marine biology student","Family visitor"],rooms:["the penguin room","the jellyfish tunnel","the café","the rock pool room","the gift shop","the turtle room"],wit:["the head keeper","the café owner","a volunteer","a security guard"],key:"staff pass",staffWord:"aquarium staff",record:"The tunnel camera",hours:[18,19,20,21]}];
+const FIRST=["Amara","Ben","Chloe","Dev","Elif","Finn","Grace","Hamza","Isla","Jay","Kofi","Lena","Mo","Nadia","Oscar","Priya","Quinn","Rhea","Sami","Tess","Uma","Viktor","Wren","Yusuf","Zara","Luca","Maya","Noah","Ruby","Theo"];
+const LAST=["Abbott","Bello","Costa","Duffy","Evans","Fox","Gill","Hughes","Ito","Jensen","Khan","Lowe","Mensah","Novak","O'Neill","Park","Reid","Silva","Turner","Vance","Walsh","Young","Zhou","Patel","Moreno","Brooks"];
+const SKIN=["#f4d3bb","#f1c9a5","#e8b98f","#d9a77c","#c98d63","#b5825a","#8a5a3a","#7a4b2e"];
+const HAIRC=["#1a1412","#3b2416","#5a2d1a","#a33b1e","#d8b25a","#c9c4c0","#0f0b0a"];
+const SHIRT=["#3d2a6b","#24435a","#8a1730","#e07a2f","#6b8f3a","#2a5db0","#2b9a7a","#c8102e","#7b3fa0"];
+const SAYS=[r=>`I was in ${r} the whole time. Ask anyone.`,r=>`I was in ${r}. I didn't even know anything was missing.`,r=>`I was busy in ${r}. I never went anywhere near it.`,r=>`${r[0].toUpperCase()+r.slice(1)}. That's where I was, start to finish.`];
+const CALM=["I did hear a door bang at some point. No idea who it was.","Honestly, I just want to go home.","I'd never steal anything. I'd be far too scared of getting caught!","Have you asked the others where they were?","Someone did look a bit jumpy earlier, now I think about it.","I was so busy I barely looked up.","I'll help however I can. This is awful.","Check the cameras. They'll show you where I was."];
+const SHIFTY=[r=>`Why do you keep asking about ${r}? I told you, I was there.`,()=>`I've got nothing to hide. Nothing at all.`,()=>`Can we hurry this up? I've got things to do.`,r=>`${r[0].toUpperCase()+r.slice(1)}? Yes. Definitely. Why?`,()=>`I might have popped out for a minute. Or not. I can't remember.`];
+function gen(seed,si){
+  let s=Math.floor(seed)|0;s=Math.imul(s^s>>>16,0x45d9f3b);s=Math.imul(s^s>>>16,0x45d9f3b);s=((s^s>>>16)>>>0)%2147483646+1;
+  const R=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<5;i++)R();
+  const pk=a=>a[Math.floor(R()*a.length)];
+  const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const cap=t=>t[0].toUpperCase()+t.slice(1);
+  const T0=pk(SETTINGS),T=si==null?T0:SETTINGS[si%SETTINGS.length],item=pk(T.items),rooms=sh(T.rooms),staff=sh(T.staff),guests=sh(T.guests),firsts=sh(FIRST),lasts=sh(LAST),wit=sh(T.wit);
+  const kind=R()<.5?'keys':'timeline';
+  const tm=m=>{m=((m%1440)+1440)%1440;const h=Math.floor(m/60),mm=m%60;return `${(h%12)||12}:${String(mm).padStart(2,'0')} ${h<12?'am':'pm'}`};
+  const t=pk(T.hours)*60+pk([0,15,30])+pk([0,5,10]);
+  const tT=tm(t);
+  const roles=kind==='keys'?[staff[0],staff[1],guests[0],guests[1]]:[staff[0],guests[0],staff[1],pk([staff[2],guests[1]])];
+  const ppl=roles.map((r,i)=>({first:firsts[i],n:`${firsts[i]} ${lasts[i]}`,r:kind==='keys'?`${r} · ${i<2?'staff':'visitor'}`:r,room:rooms[i],staff:i<2}));
+  const [cu,A,B,Cc]=ppl;
+  const calm=sh(CALM);
+  ppl.forEach((p,i)=>{p.s=pk(SAYS)(p.room);p.f=(p===cu?R()<.6:R()<.25)?pk(SHIFTY)(p.room):calm[i];p.l={skin:pk(SKIN),hair:Math.floor(R()*4),hairC:pk(HAIRC),shirt:pk(SHIRT),acc:pk(['none','none','glasses','bow'])}});
+  const order=sh([0,1,2,3]);const sus=order.map(i=>ppl[i]);
+  let clues,keyC,crime,how;
+  if(kind==='keys'){
+    const tB=tm(t-30),tA=tm(t+30);
+    crime=`The ${item} was taken between ${tm(t-10)} and ${tm(t+10)}.`;
+    const broken=R()<.5?`the camera in ${cu.room} shows no sign of ${cu.first} there at all from ${tB} to ${tA}.`:`${wit[1]} was in ${cu.room} from ${tB} to ${tA} and never saw ${cu.first} there once.`;
+    const c={g:`There was no sign of a break-in. Whoever took the ${item} knew exactly where it was kept.`,
+      v:`${cap(wit[0])} confirms ${Cc.first} was in ${Cc.room} from ${tB} until ${tA} without leaving once.`,
+      o:`The door to ${T.scene} only opens with ${/^[aeiou]/i.test(T.key)?"an":"a"} ${T.key}, and only ${T.staffWord} have one. Visitors can't get in.`,
+      k:`${cu.first} says they were in ${cu.room}. But ${broken}`,
+      a:`${T.record} shows ${A.first} in ${A.room} at ${tT}, right in the middle of that time.`};
+    let o;do{o=sh(['g','v','o','k','a'])}while(o.slice(0,2).includes('k')||(o.slice(0,2).includes('o')&&o.slice(0,2).includes('a')));
+    clues=o.map(x=>c[x]);keyC=o.indexOf('k');
+    how=`${cu.n} lied about being in ${cu.room}. As one of the ${T.staffWord}, ${cu.first} had ${/^[aeiou]/i.test(T.key)?"an":"a"} ${T.key}, slipped into ${T.scene} at about ${tT} and took the ${item}. ${A.first} was seen elsewhere, and the visitors couldn't get through that door.`;
+  }else{
+    crime=`The ${item} went missing some time between ${tm(t-30)} and ${tm(t+30)}.`;
+    const c={al:`The alarm on ${T.scene} logged the door opening at exactly ${tT}. That's when the ${item} was taken.`,
+      a:`${T.record} shows ${A.first} in ${A.room} from ${tm(t-15)} until ${tm(t+25)}.`,
+      b:`${cap(wit[2])} was chatting with ${B.first} in ${B.room} from ${tm(t-25)} until ${tm(t+5)}.`,
+      v:`${cap(wit[0])} says ${Cc.first} was in ${Cc.room} from ${tm(t-40)} until ${tm(t+20)}.`,
+      k:`${cap(wit[1])} saw ${cu.first} in ${cu.room} until ${tm(t-10)}, and again from ${tm(t+10)}. Nobody saw ${cu.first} anywhere in between.`};
+    let o;do{o=sh(['al','a','b','v','k'])}while(o.slice(0,2).includes('k'));
+    clues=o.map(x=>c[x]);keyC=o.indexOf('k');
+    how=`The door opened at exactly ${tT}. ${A.first}, ${B.first} and ${Cc.first} were all seen somewhere else at that minute. Only ${cu.n} has a gap, from ${tm(t-10)} to ${tm(t+10)}: just long enough to slip into ${T.scene}, take the ${item} and get back to ${cu.room}.`;
+  }
+  return {gen:true,kind,title:(I=>pk([`The Missing ${I}`,`The Vanishing ${I}`,`Who Took the ${I}?`,`The ${I} Affair`]))(item.replace(/(^|\s)\w/g,c=>c.toUpperCase())),
+    where:`${cap(T.name)}, ${T.when}`,
+    story:`The ${item} was locked away in ${T.scene}. When someone went to check on it at ${tm(t+30)}, it was gone. Four people were nearby, and each one says they were somewhere else.`,
+    crime,sus,culprit:order.indexOf(0),key:keyC,clues,how};
+}
+
+
+/* Extreme case generator: 6 suspects (3 staff, 3 visitors), 10 clues all shown, 3 red herrings.
+   Logic: the alarm gives the exact minute. Access = staff + one visitor lent a key. Two with access have alibis
+   covering that minute. Of the two left, a trace on the stand matches only the culprit (and a visitor with no access). */
+const TRACES=["flour","blue paint","engine oil","gold glitter","sawdust","chalk dust","green ink","pine sap"];
+function genX(seed,si){
+  let s=Math.floor(seed)|0;s=Math.imul(s^s>>>16,0x45d9f3b);s=Math.imul(s^s>>>16,0x45d9f3b);s=((s^s>>>16)>>>0)%2147483646+1;
+  const R=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<7;i++)R();
+  const pk=a=>a[Math.floor(R()*a.length)];
+  const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const cap=t=>t[0].toUpperCase()+t.slice(1);
+  const T=si==null?pk(SETTINGS):SETTINGS[si%SETTINGS.length],item=pk(T.items),rooms=sh(T.rooms),staff=sh(T.staff),guests=sh(T.guests),firsts=sh(FIRST),lasts=sh(LAST),wit=sh(T.wit);
+  const tm=m=>{m=((m%1440)+1440)%1440;const h=Math.floor(m/60),mm=m%60;return `${(h%12)||12}:${String(mm).padStart(2,'0')} ${h<12?'am':'pm'}`};
+  const t=pk(T.hours)*60+pk([0,10,20,30,40])+pk([0,5]);
+  const roles=[staff[0],staff[1],staff[2],guests[0],guests[1],guests[2]];
+  const ppl=roles.map((r,i)=>({first:firsts[i],n:`${firsts[i]} ${lasts[i]}`,r:`${r} · ${i<3?'staff':'visitor'}`,room:rooms[i],staff:i<3}));
+  const [cu,S2,S3,V1,V2,V3]=ppl;const trace=pk(TRACES);
+  const calm=sh(CALM);
+  ppl.forEach((p,i)=>{p.s=pk(SAYS)(p.room);p.f=(p===cu||p===S2?R()<.6:R()<.3)?pk(SHIFTY)(p.room):calm[i];p.l={skin:pk(SKIN),hair:Math.floor(R()*4),hairC:pk(HAIRC),shirt:pk(SHIRT),acc:pk(['none','none','glasses','bow'])}});
+  const c={al:`The alarm log shows the door to ${T.scene} opened at exactly ${tm(t)}. That is when the ${item} was taken.`,
+    ac:`The door only opens with ${/^[aeiou]/i.test(T.key)?"an":"a"} ${T.key}. All ${T.staffWord} carry one, and ${V3.first}, a visitor, was lent a spare for the day. Nobody else could get in.`,
+    tr:`Fresh ${trace} was found on the empty stand. Only two people had ${trace} on their hands today: ${cu.first} and ${V1.first}.`,
+    s3:`${cap(wit[0])} was with ${S3.first} in ${S3.room} from ${tm(t-5)} until ${tm(t+40)}.`,
+    v3:`${T.record} shows ${V3.first} in ${V3.room} from ${tm(t-20)} until ${tm(t+15)}.`,
+    s2:`${cap(wit[1])} saw ${S2.first} in ${S2.room} from ${tm(t-60)} until ${tm(t-25)}. Nobody saw ${S2.first} again until ${tm(t+30)}.`,
+    cu:`${cap(wit[2])} saw ${cu.first} arrive in ${cu.room} at ${tm(t+12)}. Before that, nobody remembers seeing ${cu.first} for half an hour.`,
+    h1:`${S2.first} was heard arguing with the boss about pay earlier that day.`,
+    h2:`${V2.first} was seen hanging around near ${T.scene} at ${tm(t-50)}, staring at the ${item}.`,
+    h3:`${V1.first} told a friend last week: "I'd love to own something like that ${item} one day."`};
+  const o=sh(Object.keys(c));
+  const order=sh([0,1,2,3,4,5]);const sus=order.map(i=>ppl[i]);
+  const I=item.replace(/(^|\s)\w/g,x=>x.toUpperCase());
+  return {gen:true,x:true,title:`The ${I} ${pk(['Mystery','Heist','Puzzle','Affair','Conspiracy'])}`,
+    where:`${cap(T.name)}, ${T.when}`,
+    story:`The ${item} was the pride of ${T.name}, kept behind a locked door in ${T.scene}. Then it vanished. Six people were in the building, and every one of them has a story. Read every clue carefully: some are red herrings, and one small detail gives the thief away.`,
+    crime:`The ${item} disappeared some time between ${tm(t-60)} and ${tm(t+60)}.`,
+    sus,culprit:order.indexOf(0),key:o.indexOf('tr'),clues:o.map(k=>c[k]),
+    how:`The alarm shows the theft at exactly ${tm(t)}. Only the ${T.staffWord} and ${V3.first} could open the door. ${S3.first} and ${V3.first} were both seen somewhere else at ${tm(t)}, which leaves ${S2.first} and ${cu.first}. ${S2.first}'s row about pay was a red herring: the ${trace} matched only ${cu.first} and ${V1.first}, and ${V1.first} couldn't get through the door. So it was ${cu.n}.`};
+}
+
+const START=Date.UTC(2026,11,4),MAXG=3,START_CLUES=2;
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-START)/864e5)};
+const dateOf=d=>new Date(START+d*864e5).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+const ls={get(k,f){try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* From day 3 on, hand-written suspects are shown in a shuffled order (same for everyone that day),
+   so the culprit isn't always in the same spot. Days 1-2 keep their original order so saved games still match. */
+const mixCase=(c,d)=>{if(d<2)return c;let x=(d*2654435761)>>>0;const o=[0,1,2,3];for(let i=3;i>0;i--){x=(Math.imul(x,1103515245)+12345)>>>0;const j=x%(i+1);[o[i],o[j]]=[o[j],o[i]]}
+  return Object.assign({},c,{sus:o.map(i=>c.sus[i]),culprit:o.indexOf(c.culprit)})};
+const caseFor=d=>d>=0&&d<Math.min(LIVE,CASES.length)?mixCase(CASES[d],d):gen(d*7919+101,d);
+
+const seasonOf=()=>{const q=(location.search.match(/[?&]season=(\w+)/)||[])[1];if(q)return q==='none'?'':q;const d=new Date(),m=d.getMonth(),dd=d.getDate();
+  if(m===11&&dd>=18&&dd<=26)return'xmas';if((m===11&&dd===31)||(m===0&&dd===1))return'ny';return''};
+let SEASON='';
+const HATS={xmas:`<path d="M44 33 Q50 8 78 11 Q88 13 85 22 L81 33 Z" fill="#c8102e"/><path d="M62 31 Q66 16 78 12 L81 33Z" fill="#000" opacity=".12"/><rect x="42" y="28" width="41" height="7.5" rx="3.7" fill="#fffaf2"/><circle cx="85.5" cy="20" r="5" fill="#fffaf2"/>`,
+  ny:`<path d="M51 31 L62.5 4 L74 31 Z" fill="#f2c14e"/><path d="M55.3 22h14.4M59 14h7" stroke="#b3202e" stroke-width="2.6"/><circle cx="62.5" cy="5" r="3.6" fill="#b3202e"/>`};
+function applySeason(){SEASON=seasonOf();const r=document.documentElement;if(SEASON)r.dataset.season=SEASON;else delete r.dataset.season;
+  const b=$('seasonBar');document.querySelectorAll('.snow,.spark').forEach(x=>x.remove());
+  if(SEASON==='xmas'){b.innerHTML='<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2l4 6h-2.5l3.5 5h-2.5l4 6H5.5l4-6H7l3.5-5H8z"/><rect x="10.8" y="19" width="2.4" height="3" fill="#f4dc93"/></svg>Merry Christmas! Festive cases every day until Boxing Day.';b.hidden=false;
+    const sn=document.createElement('div');sn.className='snow';sn.setAttribute('aria-hidden','true');
+    sn.innerHTML=Array.from({length:36},()=>{const z=3+Math.random()*5;return `<i style="left:${Math.random()*100}%;width:${z}px;height:${z}px;--dx:${Math.round(Math.random()*60-30)}px;animation-duration:${8+Math.random()*9}s;animation-delay:-${Math.random()*15}s"></i>`}).join('');document.body.appendChild(sn)}
+  else if(SEASON==='ny'){b.innerHTML='<svg viewBox="0 0 24 24" fill="#f2c14e"><path d="M12 1l2.2 6.8H21l-5.5 4 2.1 6.7L12 14.4l-5.6 4.1 2.1-6.7L3 7.8h6.8z"/></svg>Happy New Year! Start the year with a sparkling case.';b.hidden=false;
+    const h=document.querySelector('header');for(let k=0;k<9;k++){const sp=document.createElement('i');sp.className='spark';sp.setAttribute('aria-hidden','true');sp.style.cssText=`left:${5+Math.random()*90}%;top:${8+Math.random()*70}%;animation-delay:-${Math.random()*2.4}s;transform:scale(${.6+Math.random()})`;h.appendChild(sp)}}
+  else b.hidden=true}
+function face(l,i){
+  const lines=[20,40,60,80].map(y=>`<line x1="0" x2="125" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1"/>`).join('');
+  const top=[`<path d="M44 44 q0-22 18.5-22 t18.5 22 q-4-12-18.5-12 t-18.5 12z" fill="${l.hairC}"/>`,
+    `<path d="M45 44 q2-18 17.5-18 t17.5 18 q-6-10-17.5-10 t-17.5 10z" fill="${l.hairC}"/>`,
+    `<circle cx="62.5" cy="20" r="8" fill="${l.hairC}"/><path d="M44 44 q0-22 18.5-22 t18.5 22 q-4-10-18.5-10 t-18.5 10z" fill="${l.hairC}"/>`,``][l.hair];
+  const back=l.hair===1?`<path d="M40 70 q-4-46 22.5-46 t22.5 46 l-8 0 q2-30-14.5-30 t-14.5 30z" fill="${l.hairC}"/>`:'';
+  const acc={none:'',
+    glasses:`<g fill="none" stroke="#2b2520" stroke-width="2.2"><circle cx="55" cy="47" r="5.5"/><circle cx="70" cy="47" r="5.5"/><path d="M60.5 47h4"/></g>`,
+    bow:`<path d="M62.5 79 l-9 -5 v10z M62.5 79 l9 -5 v10z" fill="#b23a48"/>`}[l.acc]||'';
+  return `<svg viewBox="0 0 125 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="125" height="100" fill="var(--mug)"/>${lines}
+  <text x="7" y="17" font-size="10" font-weight="800" font-family="Nunito" fill="var(--soft)">${i+1}</text>
+  <path d="M28 100 q0-26 34.5-26 t34.5 26z" fill="${l.shirt}"/>
+  <rect x="56" y="58" width="13" height="18" rx="5" fill="${l.skin}"/>
+  <path d="M56 70 q6.5 6 13 0 v5 q-6.5 4-13 0z" fill="#000" opacity=".12"/>
+  ${back}<ellipse cx="62.5" cy="47" rx="17" ry="19" fill="${l.skin}"/>
+  <path d="M62.5 28 a17 19 0 0 1 0 38z" fill="#000" opacity=".07"/>${top}
+  <circle cx="56" cy="47" r="1.8" fill="#2b2520"/><circle cx="69" cy="47" r="1.8" fill="#2b2520"/>
+  <path d="M58 57 q4.5 2 9 0" stroke="#2b2520" stroke-width="1.8" fill="none" stroke-linecap="round"/>${acc}${HATS[SEASON]||''}</svg>`;
+}
+
+let day,play,C,st,stats,sel=-1,shakeI=-1,endless=false,extreme=false,prof,lastStars=null,winI=-1;
+const fresh=()=>({day:play,revealed:START_CLUES,wrong:[],ruled:[],flag:[],asked:[],nudged:[],log:[],done:false,won:false,newClue:-1,t0:Date.now(),t1:null,ms:0,startedAt:null,playedAt:null});
+const loadDay=d=>{const g=ls.get('mystique-d'+d,null);if(g)return g;const old=ls.get('mystique-game',null);return old&&old.day===d?old:null};
+const save=()=>{ls.set(endless?'mystique-endless':extreme?'mystique-x'+play:'mystique-d'+play,st);ls.set('mystique-stats',stats);ls.set('mystique-profile',prof)};
+const isPractice=()=>endless||play!==day;
+function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
+const maxG=()=>st&&st.x?2:MAXG;
+const left=()=>maxG()-st.wrong.length;
+const xFor=d=>genX(d*104729+7,d+5);
+const nudgeable=()=>C.sus.map((_,i)=>i).filter(i=>i!==C.culprit&&!st.wrong.includes(i)&&!st.nudged.includes(i));
+const penalty=g=>(g.log||[]).filter(x=>x!=='v').length;
+const starsOf=g=>g.done&&!g.won?0:g.x?((g.wrong||[]).length?3:5):Math.max(1,5-penalty(g));
+/* levels: Lv n needs 50*n*(n-1) XP in total */
+const lvlOf=xp=>{let n=1;while(xp>=50*n*(n+1))n++;return n};
+const TITLES=[[1,'Rookie'],[2,'Junior detective'],[4,'Constable'],[6,'Sergeant'],[9,'Inspector'],[13,'Chief inspector'],[18,'Superintendent'],[25,'Master sleuth'],[35,'Legend']];
+const titleOf=n=>TITLES.filter(t=>n>=t[0]).pop()[1];
+const lvlPct=xp=>{const n=lvlOf(xp),a=50*n*(n-1),b=50*n*(n+1);return Math.round((xp-a)/(b-a)*100)};
+const starStr=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+const RANKS=['Case gone cold','Lucky rookie','Plucky constable','Steady sergeant','Sharp inspector','Master detective'];
+const fmt=ms=>{const s=Math.max(0,Math.round(ms/1000));return Math.floor(s/60)+':'+pad(s%60)};
+const elapsed=()=>st.ms||0;
+const when=ts=>new Date(ts).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true}).replace(',',' at');
+const todayLabel=()=>new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+
+function render(){
+  $('caseNo').textContent=endless?'Endless case':extreme?`Extreme #${play+1} · ${dateOf(play)}`:`Case #${play+1} · ${dateOf(play)}`;
+  document.body.classList.toggle('xmode',extreme);$('practice').classList.toggle('xbar',extreme);$('helpTools').hidden=extreme;
+  $('practiceTx').textContent=endless?'Endless mode, just for fun.':extreme?`Extreme case: ${C.sus.length} suspects, ${C.clues.length} clues, only 2 guesses and no help.${play!==day?" It won't change your streak.":''}`:"Practice case, it won't change your streak.";
+  const lv=lvlOf(prof.xp);$('menuLvl').textContent=lv;
+  {const xs=ls.get('mystique-x'+day,null);$('promo').hidden=!(!extreme&&!endless&&play===day&&st.done&&!(xs&&xs.done))}$('newBtn').hidden=!endless;$('endTop').classList.toggle('on',endless);
+  const n=starsOf(st);if(lastStars!=null&&n<lastStars&&!st.done){const e=$('stars');e.classList.remove('drop');void e.offsetWidth;e.classList.add('drop')}lastStars=n;$('stars').innerHTML='★'.repeat(n)+`<span class="off">${'★'.repeat(5-n)}</span>`;
+  $('practice').hidden=!(isPractice()||extreme);
+  $('title').textContent=C.title;$('where').textContent=C.where;$('story').textContent=C.story;$('crime').textContent=C.crime;
+  const shown=st.done?C.clues.length:st.revealed;
+  $('clueCount').textContent=`${shown} of ${C.clues.length}`;
+  $('clues').innerHTML=C.clues.map((c,i)=>i<shown
+    ?`<li class="clue${i===st.newClue?' new':''}${st.done&&i===C.key?' key':''}"><b>${i+1}</b>${esc(c)}</li>`
+    :`<li class="clue locked"><b>${i+1}</b>Still locked away</li>`).join('');
+  $('moreBtn').disabled=st.done||st.revealed>=C.clues.length;
+  $('nudgeBtn').disabled=st.done||nudgeable().length<=1;
+  $('lineup').innerHTML=C.sus.map((s,i)=>{
+    const w=st.wrong.includes(i),r=st.done&&i===C.culprit,o=st.ruled.includes(i)||st.nudged.includes(i),fl=(st.flag||[]).includes(i)&&!st.done&&!w,a=st.asked.includes(i)||st.done;
+    const tag=r?(st.won?'Caught!':'It was them'):w?'Innocent':st.nudged.includes(i)?'Has an alibi':'';
+    const live=!st.done&&!w;
+    return `<div class="sus${sel===i?' sel':''}${w?' wrong':''}${r?' right':''}${o&&!w&&!r?' out':''}${fl?' flag':''}${shakeI===i?' shake flash':''}${r&&st.won&&winI===i?' win':''}" role="button" tabindex="0" data-i="${i}" aria-pressed="${sel===i}">
+      ${face(s.l,i)}<div class="tx"><div class="nm">${esc(s.n)}</div><div class="rl">${esc(s.r)}</div><div class="q">"${esc(s.s)}"</div>
+      ${a?`<div class="fu">"${esc(s.f)}"</div>`:''}
+      ${tag?`<span class="tag">${tag}</span>`:''}
+      ${live?`<div class="minis">${a?'':`<button class="mini" data-ask="${i}">Ask more</button>`}${st.nudged.includes(i)?'':`<button class="mini${st.ruled.includes(i)?' on':''}" data-rule="${i}" aria-pressed="${st.ruled.includes(i)}">${st.ruled.includes(i)?'Undo rule out':'Rule out'}</button><button class="mini${fl?' flagon':''}" data-flag="${i}" aria-pressed="${fl}">${fl?'Unmark':'Suspicious'}</button>`}</div>`:''}
+      </div></div>`}).join('');
+  const nr=st.ruled.filter(i=>!st.wrong.includes(i)).length+st.nudged.length,nf=(st.flag||[]).length;
+  $('noteTx').textContent=st.done?'Case closed':(nr||nf)?`Notes: ${nr} ruled out · ${nf} suspicious`:'Tap someone to pick them';
+  $('sndBtn').innerHTML=snd.on?'<svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 7h3l4-3.5v13L6 13H3z"/><path d="M13 6.5a5 5 0 0 1 0 7M15.5 4a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>':'<svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 7h3l4-3.5v13L6 13H3z"/><path d="M13 7.5l5 5M18 7.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  $('sndBtn').setAttribute('aria-label',snd.on?'Turn sound off':'Turn sound on');
+  shakeI=-1;winI=-1;
+  const accLeft=left();
+  $('accuseBtn').hidden=st.done;$('resultBtn').hidden=!st.done;$('accuseBtn').disabled=sel<0;
+  const dots=Array.from({length:maxG()},(_,i)=>`<span class="dot${i<st.wrong.length?' used':''}"></span>`).join('');
+  $('barTx').innerHTML=st.done?`${st.won?'Case solved':'Case closed'}<small>${isPractice()?'Practice case':'Next case in <span id="cd3">'+($('cd2').textContent)+'</span>'}</small>`
+    :sel<0?`Pick a suspect<div class="dots" title="Accusations left">${dots}<span style="font-size:12px;font-weight:700;color:var(--soft);margin-left:4px;line-height:11px">${accLeft} ${accLeft>1?'guesses':'guess'} left</span></div>`
+    :`Accuse ${esc(C.sus[sel].n)}?<small>${accLeft} ${accLeft>1?'guesses':'guess'} left${st.wrong.length?' · costs 1★ if wrong':''}</small>`;
+}
+
+function pick(i){if(st.done||st.wrong.includes(i))return;sfx('tap');if(st.nudged.includes(i)){toast('They have an alibi, pick someone else');return}sel=sel===i?-1:i;render()}
+$('lineup').addEventListener('click',e=>{
+  const r=e.target.closest('[data-rule]'),q=e.target.closest('[data-ask]'),f=e.target.closest('[data-flag]');
+  if(r){const i=+r.dataset.rule;st.ruled=st.ruled.includes(i)?st.ruled.filter(x=>x!==i):[...st.ruled,i];st.flag=(st.flag||[]).filter(x=>x!==i);if(sel===i)sel=-1;sfx('tap');save();render();return}
+  if(f){const i=+f.dataset.flag;st.flag=st.flag||[];st.flag=st.flag.includes(i)?st.flag.filter(x=>x!==i):[...st.flag,i];st.ruled=st.ruled.filter(x=>x!==i);sfx('tap');save();render();return}
+  if(q){st.asked.push(+q.dataset.ask);sfx('tap');save();render();return}
+  const c=e.target.closest('.sus');if(c)pick(+c.dataset.i)});
+$('lineup').addEventListener('keydown',e=>{const c=e.target.closest('.sus');if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+c.dataset.i)}});
+function reveal(){if(st.revealed<C.clues.length){st.newClue=st.revealed;st.revealed++;return true}return false}
+$('moreBtn').onclick=()=>{if(reveal()){sfx('clue');st.log.push('c');save();render();toast('New clue added, −1★');document.querySelector('.clue.new')?.scrollIntoView({behavior:'smooth',block:'center'})}};
+$('nudgeBtn').onclick=()=>{const n=nudgeable();if(n.length<=1)return;const i=n[Math.floor(Math.random()*n.length)];st.nudged.push(i);st.log.push('n');sfx('clue');st.flag=(st.flag||[]).filter(x=>x!==i);st.ruled=st.ruled.filter(x=>x!==i);if(sel===i)sel=-1;save();render();toast(`${C.sus[i].n} has a solid alibi, −1★`)};
+$('accuseBtn').onclick=()=>{
+  if(sel<0||st.done)return;
+  if(sel===C.culprit){st.won=true;st.log.push('v');winI=sel;sel=-1;finish();return}
+  st.wrong.push(sel);st.log.push('x');st.flag=(st.flag||[]).filter(x=>x!==sel);st.ruled=st.ruled.filter(x=>x!==sel);shakeI=sel;
+  try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}
+  const got=reveal();sel=-1;
+  if(st.wrong.length>=maxG()){st.won=false;finish();return}
+  sfx('wrong');
+  save();render();toast(st.x?'Not them, −2★. Last chance!':got?'Not them, −1★. A new clue turned up!':'Not them, −1★. Think again!')};
+
+const snd={on:ls.get('mystique-sound',true),ctx:null};
+const TUNES={tap:[[880,.05,'sine',.04]],clue:[[660,.1,'triangle',.07],[990,.16,'triangle',.07,.08]],
+  wrong:[[200,.22,'sawtooth',.035],[150,.3,'sine',.08,.06]],
+  win:[[523,.14,'triangle',.08],[659,.14,'triangle',.08,.11],[784,.14,'triangle',.08,.22],[1047,.4,'triangle',.09,.33]],
+  lose:[[392,.22,'triangle',.07],[330,.22,'triangle',.07,.2],[262,.45,'triangle',.07,.4]],stamp:[[110,.12,'square',.04]]};
+function sfx(k){if(!snd.on)return;try{const A=snd.ctx||(snd.ctx=new(window.AudioContext||window.webkitAudioContext)());if(A.state==='suspended')A.resume();const t=A.currentTime+.01;
+  TUNES[k].forEach(([fq,d,type,v,dl=0])=>{const o=A.createOscillator(),g=A.createGain();o.type=type;o.frequency.value=fq;g.gain.setValueAtTime(0,t+dl);g.gain.linearRampToValueAtTime(v,t+dl+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dl+d);o.connect(g);g.connect(A.destination);o.start(t+dl);o.stop(t+dl+d+.05)})}catch(e){}}
+$('sndBtn').onclick=()=>{snd.on=!snd.on;ls.set('mystique-sound',snd.on);render();if(snd.on)sfx('tap');toast(snd.on?'Sound on':'Sound off')};
+function confetti(){const box=document.createElement('div');box.className='confetti';const cols=['#b23a48','#4f8a63','#f6df94','#2b2520','#e07a2f'];
+  const big=starsOf(st)===5;const cc=SEASON==='xmas'?['#b3202e','#1d6b43','#fffaf2','#f2c14e','#b3202e']:SEASON==='ny'?['#f2c14e','#d9d9d9','#1f1a17','#f2c14e','#fff3c4']:cols;box.innerHTML=Array.from({length:big?110:28},(_,i)=>`<i style="left:${Math.random()*100}%;background:${cc[i%5]};animation-delay:${Math.random()*.5}s"></i>`).join('');
+  document.body.appendChild(box);setTimeout(()=>box.remove(),2400)}
+const BADGES=[
+ ['first','1','First case','Solve any case'],['perfect','5★','Perfect','Solve a daily case with 5 stars'],
+ ['streak3','3','On a roll','3-day daily streak'],['streak7','7','Week of mysteries','7-day daily streak'],['streak30','30','Unstoppable','30-day daily streak'],
+ ['x1','X','Extreme rookie','Solve an Extreme case'],['xperfect','X★','Ice cold','Solve an Extreme case first try'],['x5','X5','Extreme veteran','Solve 5 Extreme cases'],
+ ['speed','⏱','Lightning','Solve a case in under a minute'],['notes','✎','Note taker','Solve a case using your notebook'],
+ ['endless10','∞','Can\'t stop','Solve 10 Endless cases'],['past3','↺','Catching up','Solve 3 past cases'],
+ ['night','☾','Night owl','Solve a case between midnight and 5 am'],
+ ['xmas','✦','Festive sleuth','Solve a case at Christmas'],['ny','✸','New Year detective','Solve a case at New Year']];
+function checkBadges(){if(!st.won)return[];prof.badges=prof.badges||[];const has=k=>prof.badges.includes(k),out=[];
+  const t={first:1,perfect:!extreme&&!endless&&starsOf(st)===5,streak3:stats.streak>=3,streak7:stats.streak>=7,streak30:stats.streak>=30,
+    x1:extreme,xperfect:extreme&&!st.wrong.length,x5:stats.x.solved>=5,speed:elapsed()<60000,notes:(st.flag||[]).length+(st.ruled||[]).length>0,
+    endless10:(stats.endless||0)>=10,past3:(stats.past||0)>=3,night:new Date().getHours()<5,xmas:SEASON==='xmas',ny:SEASON==='ny'};
+  BADGES.forEach(b=>{if(t[b[0]]&&!has(b[0])){prof.badges.push(b[0]);out.push(b)}});return out}
+const badgeHTML=b=>`<div class="bdg${(prof.badges||[]).includes(b[0])?' got':''}"><div class="bi">${b[1]}</div><b>${b[2]}</b>${b[3]}</div>`;
+function finish(){
+  st.done=true;st.t1=Date.now();st.playedAt=Date.now();
+  if(extreme){if(play===day){const x=stats.x;x.played++;if(st.won){x.solved++;x.streak=x.last===day-1?x.streak+1:1;x.best=Math.max(x.best,x.streak);x.last=day}else x.streak=0}}
+  else if(!isPractice()){
+    stats.played++;stats.dist=stats.dist||[0,0,0,0,0,0];stats.dist[starsOf(st)]++;
+    if(st.won){stats.solved++;stats.streak=stats.last===day-1?stats.streak+1:1;stats.best=Math.max(stats.best,stats.streak);stats.last=day}
+    else stats.streak=0;
+  }
+  if(endless&&st.won){stats.endless=(stats.endless||0)+1}
+  if(!endless&&!extreme&&play!==day&&st.won){stats.past=(stats.past||0)+1}
+  if(!st.badgeDone){st.badgeDone=1;st.newBadges=checkBadges().map(b=>b[0]);if(st.newBadges.length)setTimeout(()=>{toast(`New badge: ${BADGES.find(b=>b[0]===st.newBadges[0])[2]}!`);sfx('stamp')},1500)}
+  if(st.won){confetti();sfx('win')}else sfx('lose');
+  if(st.xpGiven==null){const n=starsOf(st),pastHalf=play!==day&&!endless;
+    let g=endless?(st.won?n*4:0):extreme?(st.won?(n===5?70:40):10):(st.won?10+n*10:5);if(pastHalf)g=Math.round(g/2);
+    const before=lvlOf(prof.xp);prof.xp+=g;st.xpGiven=g;const after=lvlOf(prof.xp);
+    if(g)setTimeout(()=>toast(`+${g} XP`),400);
+    if(after>before)setTimeout(()=>{toast(`Level up! You're now Lv ${after}: ${titleOf(after)}`);sfx('win');confetti()},2600)}
+  save();render();setTimeout(()=>openModal('result'),st.won?900:500);
+}
+const ICON={c:'🔎',n:'💡',x:'❌',v:'✅'};
+const journey=()=>st.log.map(x=>ICON[x]).join('')+(st.won?'':'🧊');
+const SITE='https://mystique-daily.netlify.app';
+const caseLink=()=>endless?SITE:extreme?`${SITE}/#extreme-${play+1}`:`${SITE}/#case-${play+1}`;
+function shareText(){
+  const played=st.playedAt?new Date(st.playedAt).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}):todayLabel();
+  const head=endless?`Mystique endless · ${played}`:extreme?`Mystique EXTREME #${play+1} · ${dateOf(play)}`:`Mystique #${play+1} · ${dateOf(play)}${isPractice()?` (played ${played})`:''}`;
+  return `${head}\n${starStr(starsOf(st))} ${RANKS[starsOf(st)]} · ${fmt(elapsed())}\n${journey()||'✅'}\nDetective Lv ${lvlOf(prof.xp)} ${titleOf(lvlOf(prof.xp))}\n${endless?'Play Mystique: ':extreme?'Dare to try it? ':'Try this case: '}${caseLink()}`;
+}
+function statsHTML(){const pct=stats.played?Math.round(stats.solved/stats.played*100):0;const d=stats.dist||[0,0,0,0,0,0],mx=Math.max(1,...d);
+  return `<div class="stats">${[['Played',stats.played],['Solved',pct+'%'],['Streak',stats.streak],['Best',stats.best]].map(([a,b])=>`<div><b>${b}</b><span>${a}</span></div>`).join('')}</div>
+  <div style="display:grid;gap:5px;margin-bottom:8px">${[5,4,3,2,1,0].map(k=>`<div style="display:grid;grid-template-columns:5.2em 1fr;gap:8px;align-items:center;font-size:13px;font-weight:700"><span style="color:var(--berry);white-space:nowrap">${k?'★'.repeat(k):'Unsolved'}</span><span style="display:block;height:18px;border-radius:6px;background:${k?'var(--ink)':'var(--line)'};width:${Math.max(6,d[k]/mx*100)}%;color:var(--bg);font-size:12px;padding-left:6px;line-height:18px">${d[k]}</span></div>`).join('')}</div>`}
+function calHTML(){const pad=(new Date(START).getUTCDay()+6)%7,from=Math.max(0,day-(pad+day)%7-28);
+  let h='';for(let k=0;k<(pad+from)%7;k++)h+='<i class="e"></i>';
+  for(let d=from;d<=day;d++){const g=loadDay(d),dt=new Date(START+d*864e5).getUTCDate(),c=g&&g.done?(g.won?'w':'l'):'';
+    h+=`<i class="${c}${d===day?' t':''}" title="${dateOf(d)}">${dt}</i>`}
+  return `<p style="margin:4px 0 0;font-weight:800">Your case calendar</p><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:8px;font-size:11px;font-weight:800;color:var(--soft);text-align:center">${['M','T','W','T','F','S','S'].map(x=>`<span>${x}</span>`).join('')}</div><div class="cal">${h}</div><div class="calk"><span><i style="background:var(--sage)"></i>Solved</span><span><i style="background:var(--berry)"></i>Unsolved</span><span><i style="background:var(--line)"></i>Not played</span></div>`}
+function xStatsHTML(){const x=stats.x;return `<p style="margin:4px 0 0;font-weight:800">Extreme record</p><div class="stats">${[['Played',x.played],['Solved',x.solved],['Streak',x.streak],['Best',x.best]].map(([a,b])=>`<div><b>${b}</b><span>${a}</span></div>`).join('')}</div>`}
+function xpHTML(){const n=lvlOf(prof.xp);const nb=(st.newBadges||[]).map(k=>BADGES.find(b=>b[0]===k)).filter(Boolean);return `${nb.length?`<div class="newb">New badge${nb.length>1?'s':''}: ${nb.map(b=>esc(b[2])).join(', ')}</div>`:''}<div class="xpline"><span>${st.xpGiven?'+'+st.xpGiven+' XP':'No XP this time'}</span><span>Lv ${n} ${titleOf(n)}</span></div><div class="xpbar"><i style="width:${lvlPct(prof.xp)}%"></i></div>`}
+function profHTML(){const n=lvlOf(prof.xp),next=50*n*(n+1);
+  return `<div class="prof"><h2 id="mTitle">Detective profile</h2><div class="lvl" style="--p:${lvlPct(prof.xp)}%"><span>${n}</span></div>
+  <p style="margin:0;font:700 22px 'Fraunces',serif">${esc(prof.name||'Detective')}</p><p style="margin:2px 0 0;color:var(--soft);font-weight:800">Lv ${n} ${titleOf(n)} · ${prof.xp} XP</p>
+  <div class="xpbar" style="margin-top:10px"><i style="width:${lvlPct(prof.xp)}%"></i></div><p style="margin:-6px 0 0;color:var(--soft);font-size:13px;font-weight:700">${next-prof.xp} XP to Lv ${n+1}</p>
+  <label class="field" for="profName">Detective name<input id="profName" maxlength="20" autocomplete="nickname" placeholder="Pick a name" value="${esc(prof.name||'')}"></label>
+  <div class="stats">${[['Daily solved',stats.solved],['Extreme solved',stats.x.solved],['Endless solved',stats.endless||0],['Best streak',stats.best]].map(([a,b])=>`<div><b>${b}</b><span>${a}</span></div>`).join('')}</div>${calHTML()}
+  <p style="text-align:left;font-weight:800;margin:14px 0 0">Ranks</p><ul class="ladder">${TITLES.map((t,k)=>{const nx=TITLES[k+1];const me=n>=t[0]&&(!nx||n<nx[0]);return `<li class="${me?'me':n>=t[0]?'done':''}"><span>${t[1]}</span><span>Lv ${t[0]}</span></li>`}).join('')}</ul>
+  <p style="text-align:left;color:var(--soft);font-size:14px;margin:8px 0">Earn XP: daily case up to 60, Extreme case 70 (40 on your second guess), Endless up to 20. Past cases give half.</p>
+  <p style="text-align:left;font-weight:800;margin:14px 0 0">Badges · ${(prof.badges||[]).length} of ${BADGES.length}</p><div class="badges">${BADGES.map(badgeHTML).join('')}</div>
+  <details style="text-align:left"><summary style="font-weight:800;cursor:pointer">Move your profile to another device</summary>
+  <p style="font-size:14px;color:var(--soft)">Your profile is saved in this browser. Copy your backup code, then paste it on your other device.</p>
+  <div class="tools"><button class="pill p-soft" id="bkCopy">Copy backup code</button></div>
+  <label class="field" for="bkIn">Paste a backup code<textarea id="bkIn"></textarea></label><button class="pill p-ink" id="bkLoad">Restore</button></details></div>`}
+let archTab='daily';
+function archHTML(){
+  const tabs=`<div class="tabs" role="tablist"><button role="tab" data-tab="daily" class="${archTab==='daily'?'on':''}" aria-selected="${archTab==='daily'}">Daily cases</button><button role="tab" data-tab="extreme" class="${archTab==='extreme'?'on':''}" aria-selected="${archTab==='extreme'}">Extreme cases</button></div>`;
+  if(archTab==='extreme')return `<h2 id="mTitle">Past cases</h2>${tabs}<p style="margin:0">Every Extreme case so far. Old ones give half XP and don't change your Extreme streak.</p><ul class="arch">${Array.from({length:day+1},(_,k)=>day-k).map(d=>{const g=ls.get('mystique-x'+d,null),c=xFor(d);
+    const status=(!g||!g.done?'Not played':g.won?starStr(starsOf(g)):'Unsolved')+(g&&g.playedAt?`<br>${when(g.playedAt)}`:'');
+    return `<li><button data-xday="${d}"><span>Extreme #${d+1} ${esc(c.title)}<br><small>${dateOf(d)}${d===day?' · today':''}</small></span><small style="text-align:right">${status}</small></button></li>`}).join('')}</ul>`;
+  return `<h2 id="mTitle">Past cases</h2>${tabs}<p style="margin:0">Missed a day? Play it here. Past cases don't change your streak. Want more? Endless mode gives you a fresh case every time.</p><ul class="arch">${Array.from({length:day+1},(_,k)=>day-k).map(d=>{const g=loadDay(d),c=caseFor(d);
+    const status=(!g||(!g.done&&!(g.log||[]).length&&!(g.asked||[]).length)?'Not played':!g.done?'In progress':g.won?starStr(starsOf(g)):'Unsolved')+(g&&g.playedAt?`<br>${when(g.playedAt)}`:'');
+    return `<li><button data-day="${d}"><span>#${d+1} ${esc(c.title)}<br><small>${dateOf(d)}${d===day?' · today':''}</small></span><small style="text-align:right">${status}</small></button></li>`}).join('')}</ul>`}
+function openModal(kind){
+  let h='';const done=st.done;
+  if(kind==='help'){h=`<h2 id="mTitle">How to play</h2><p style="margin:0">A new mystery every day. Everyone gets the same case, and it resets at midnight.</p>
+    <ol class="steps"><li>Read the case and the clues. Tip: look for the one person who can't be accounted for.</li><li>Tap <b>Ask more</b> to question a suspect. It's free, and some of them slip up.</li><li>Use your notebook: mark people <b>Suspicious</b> or <b>Rule out</b> the ones with an alibi. Your notes are saved.</li><li>Pick who did it and press <b>Accuse</b>. You get 3 tries.<span class="kbd"> On a keyboard, press the suspect's number to pick and Enter to accuse.</span></li><li>You start on ★★★★★. Each extra clue, nudge or wrong guess costs a star.</li><li>Solving cases earns XP. Level up from Rookie all the way to Legend, and collect 15 badges along the way.</li></ol>
+    <p style="margin:0 0 10px"><b>Extreme case:</b> one long, hard case a day from the menu at the top left. Six suspects, ten clues shown at once (some are red herrings), only two guesses and no help.</p>
+    <p style="margin:0">The timer only runs while you're playing. Finish fast with all five stars to be a Master detective, then share your result. Missed a day? Open <b>Past cases</b> from the menu at the top left, or tap the ∞ Endless button at the top to play as many extra cases as you like.</p>`}
+  else if(kind==='arch')h=archHTML();
+  else if(kind==='app'){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);h=`<h2 id="mTitle">Put Mystique on your home screen</h2><p style="margin:0 0 12px">Open it like an app, one tap a day. It's free and takes ten seconds.</p>
+    ${installEv?'<p style="margin:0 0 12px"><button class="pill p-berry" id="instBtn">Add to home screen</button></p>':''}
+    <ol class="steps"><li><b>iPhone or iPad:</b> open the site in Safari, tap the Share button (the square with an arrow), then <b>Add to Home Screen</b>.</li><li><b>Android:</b> open the site in Chrome, tap the ⋮ menu, then <b>Add to Home screen</b> or <b>Install app</b>.</li><li><b>Computer:</b> in Chrome or Edge, click the install icon at the right of the address bar.</li></ol>
+    <p style="margin:0;color:var(--soft);font-weight:700">Address: mystique-daily.netlify.app</p>`}
+  else if(kind==='profile')h=profHTML();
+  else if(kind==='stats'&&(!done||extreme||endless)){h=`<h2 id="mTitle">Your record</h2>${statsHTML()}${calHTML()}${xStatsHTML()}<p style="margin:0;color:var(--soft);font-weight:700">${done?'':"Solve today's case to get a result you can share."}</p>`}
+  else{const s=C.sus[C.culprit];
+    h=`<span class="stamp" style="color:${st.won?'var(--sage)':'var(--berry)'}">${st.won?'CASE SOLVED':'CASE CLOSED'}</span><h2 id="mTitle">${RANKS[starsOf(st)]}</h2><div class="journey">${journey()||'✅'}</div><p style="margin:0 0 4px;color:var(--soft);font-weight:700">${starStr(starsOf(st))} · ${fmt(elapsed())}${isPractice()?' · practice':''}</p><p style="margin:0;color:var(--soft);font-size:14px;font-weight:700">${st.won?'Solved':'Played'} on ${when(st.playedAt||Date.now())}${endless||play===day?'':` · case for ${dateOf(play)}`}</p>
+    <p style="margin:10px 0 0">It was <b>${esc(s.n)}</b>, ${esc(s.r.toLowerCase())}.</p><div class="how">${esc(C.how)}<br><br><b>The clue that cracked it:</b> #${C.key+1}. ${esc(C.clues[C.key])}</div>${xpHTML()}<div class="card" id="shareCard"></div>${extreme?xStatsHTML():statsHTML()}${stats.endless?`<p style="margin:0 0 10px;color:var(--soft);font-weight:700;font-size:14px">Endless cases solved: ${stats.endless}</p>`:''}`}
+  $('mBody').innerHTML=h;
+  if($('shareCard')){const n=starsOf(st);$('shareCard').innerHTML=`<p class="ct">Mystique ${endless?'endless':extreme?'Extreme #'+(play+1):'#'+(play+1)}</p><p class="cs">${esc(C.title)} · ${endless?when(st.playedAt||Date.now()):dateOf(play)}</p><div class="cst">${'★'.repeat(n)}<span style="color:var(--line)">${'★'.repeat(5-n)}</span></div><p class="cr">${RANKS[n]} · ${fmt(elapsed())}</p><div class="cj">${journey()||'✅'}</div><div class="cl">${esc(caseLink().replace('https://',''))}</div>`}
+  $('shareBtn').hidden=!(done&&kind==='result'&&!!navigator.share);
+  if(kind==='result'&&done)setTimeout(()=>sfx('stamp'),120);
+  $('copyBtn').hidden=!(done&&kind==='result');$('imgBtn').hidden=!(done&&kind==='result');
+  const xs=ls.get('mystique-x'+day,null);$('xBtn').hidden=!(kind==='result'&&done&&!extreme&&!(xs&&xs.done));
+  $('endlessBtn').hidden=!(kind==='arch'||(kind==='result'&&done));
+  {const tz=$('teaser');tz.hidden=!(kind==='result'&&done&&!endless&&!extreme&&play===day);if(!tz.hidden)tz.innerHTML=`Tomorrow: <b>${esc(caseFor(day+1).title)}</b>`}
+  $('closeBtn').textContent=kind==='help'?"Let's go":'Close';
+  $('modal').hidden=false;const pn=document.querySelector('.panel');pn.scrollTop=0;try{$('closeBtn').focus({preventScroll:true})}catch(e){}
+}
+$('mBody').addEventListener('input',e=>{if(e.target.id==='profName'){prof.name=e.target.value.slice(0,20);save();render()}});
+let installEv=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e});
+$('mBody').addEventListener('click',async e=>{
+  if(e.target.id==='instBtn'&&installEv){try{installEv.prompt();await installEv.userChoice}catch(err){}installEv=null;$('modal').hidden=true;return}
+  if(e.target.id==='bkCopy'){const code=btoa(unescape(encodeURIComponent(JSON.stringify({v:1,p:prof,s:stats}))));try{await navigator.clipboard.writeText(code);toast('Backup code copied')}catch(err){$('bkIn').value=code;toast('Copy the code from the box below')}return}
+  if(e.target.id==='bkLoad'){try{const o=JSON.parse(decodeURIComponent(escape(atob($('bkIn').value.trim()))));if(!o||!o.p||typeof o.p.xp!=='number')throw 0;prof=Object.assign({name:'',xp:0},o.p);stats=Object.assign(stats,o.s||{});if(!stats.x)stats.x={played:0,solved:0,streak:0,best:0,last:null};save();render();openModal('profile');toast('Profile restored!')}catch(err){toast("That code didn't work. Check you copied all of it.")}return}const tb=e.target.closest('[data-tab]');if(tb){archTab=tb.dataset.tab;$('mBody').innerHTML=archHTML();sfx('tap');return}const xb=e.target.closest('[data-xday]');if(xb){$('modal').hidden=true;loadExtreme(+xb.dataset.xday);window.scrollTo({top:0,behavior:'smooth'});return}const b=e.target.closest('[data-day]');if(b){$('modal').hidden=true;load(+b.dataset.day);window.scrollTo({top:0,behavior:'smooth'})}});
+const openDrawer=()=>{const n=lvlOf(prof.xp);$('dLvl').style.setProperty('--p',lvlPct(prof.xp)+'%');$('dLvl').firstChild.textContent=n;$('dName').textContent=prof.name||'Detective';$('dTitle').textContent=`Lv ${n} ${titleOf(n)} · ${prof.xp} XP`;
+  const xs=ls.get('mystique-x'+day,null);$('xTag').textContent=xs&&xs.done?(xs.won?starStr(starsOf(xs)):'Unsolved'):'NEW';
+  const ds=loadDay(day);$('dTag').hidden=!(ds&&ds.done);$('dTag').textContent=ds&&ds.done?(ds.won?'Solved':'Closed'):'';
+  $('drawer').hidden=false;sfx('tap');setTimeout(()=>document.querySelector('.ditem').focus({preventScroll:true}),50)};
+const closeDrawer=()=>{$('drawer').hidden=true};
+$('menuBtn').onclick=openDrawer;
+const THEMES=['auto','light','dark'],TNAME={auto:'Auto',light:'Light',dark:'Dark'};
+function applyTheme(){const t=ls.get('mystique-theme','auto');if(t==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;$('themeTag').textContent=TNAME[t]||'Auto'}
+$('drawer').addEventListener('click',e=>{if(e.target.id==='drawer'){closeDrawer();return}const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;if(g==='theme'){const t=ls.get('mystique-theme','auto');ls.set('mystique-theme',THEMES[(THEMES.indexOf(t)+1)%3]);applyTheme();sfx('tap');return}closeDrawer();
+  if(g==='daily'){load(day);window.scrollTo({top:0,behavior:'smooth'})}else if(g==='extreme'){loadExtreme(day);window.scrollTo({top:0,behavior:'smooth'})}else if(g==='endless'){newEndless()}else openModal(g)});
+$('promoBtn').onclick=()=>{loadExtreme(day);window.scrollTo({top:0,behavior:'smooth'});toast('Extreme case. Good luck, detective!')};
+$('xBtn').onclick=()=>{$('modal').hidden=true;loadExtreme(day);window.scrollTo({top:0,behavior:'smooth'});toast('Extreme case. Good luck, detective!')};
+$('archBtn').onclick=()=>openModal('arch');$('helpBtn').onclick=()=>openModal('help');$('statsBtn').onclick=()=>openModal('stats');$('resultBtn').onclick=()=>openModal('result');
+$('backBtn').onclick=()=>load(day);
+$('endTop').onclick=()=>{newEndless();toast('New endless case, just for fun')};
+const newEndless=()=>{$('modal').hidden=true;loadEndless(Math.floor(Math.random()*1e9));window.scrollTo({top:0,behavior:'smooth'})};
+$('newBtn').onclick=newEndless;$('endlessBtn').onclick=newEndless;
+$('closeBtn').onclick=()=>{$('modal').hidden=true;try{document.activeElement.blur()}catch(e){};ls.set('mystique-seen-help',true)};
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')$('closeBtn').click()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('drawer').hidden){closeDrawer();$('menuBtn').focus();return}if(e.key==='Escape'&&!$('modal').hidden){$('closeBtn').click();return}
+  if(!$('drawer').hidden)return;
+  if(!$('modal').hidden||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;
+  if(/^[1-6]$/.test(e.key)&&+e.key<=C.sus.length){pick(+e.key-1)}else if(e.key==='Enter'&&sel>=0&&!e.target.closest('button,.sus')){$('accuseBtn').click()}});
+async function makeImage(){
+  try{await document.fonts.ready}catch(e){}
+  const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+  const n=starsOf(st),dark='#1f1a17',cream='#f7f1e6',acc=SEASON==='ny'?'#b8862a':SEASON==='xmas'?'#b3202e':'#b23a48',soft='#7d7268';
+  g.fillStyle=cream;g.fillRect(0,0,W,H);
+  g.fillStyle=extreme?dark:acc;g.fillRect(0,0,W,250);
+  g.strokeStyle=cream;g.lineCap='round';g.lineWidth=16;g.beginPath();g.arc(170,118,44,0,7);g.stroke();g.lineWidth=22;g.beginPath();g.moveTo(203,152);g.lineTo(240,190);g.stroke();
+  g.fillStyle=cream;g.font='700 108px Fraunces, Georgia, serif';g.textBaseline='middle';g.textAlign='left';g.fillText('Mystique',275,128);
+  g.textAlign='center';g.fillStyle=acc;g.font='800 40px Nunito, Arial, sans-serif';
+  g.fillText(endless?'ENDLESS CASE':(extreme?`EXTREME #${play+1}`:`CASE #${play+1}`)+' · '+dateOf(play).toUpperCase(),W/2,340);
+  g.fillStyle=dark;g.font='700 74px Fraunces, Georgia, serif';
+  const lines=[];let cur='';C.title.split(' ').forEach(w=>{const t=cur?cur+' '+w:w;if(g.measureText(t).width>920&&cur){lines.push(cur);cur=w}else cur=t});lines.push(cur);
+  const L=lines.slice(0,3);L.forEach((l,i)=>g.fillText(l,W/2,440+i*88));
+  let y=440+L.length*88+90;
+  const sz=110,gap=14,x0=W/2-(5*sz+4*gap)/2;
+  for(let i=0;i<5;i++){const cx=x0+i*(sz+gap)+sz/2,cy=y;g.beginPath();for(let k=0;k<10;k++){const r=k%2?sz*.22:sz*.5,a=-Math.PI/2+k*Math.PI/5;g.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a))}g.closePath();g.fillStyle=i<n?acc:'#e3d9c8';g.fill()}
+  y+=130;g.fillStyle=dark;g.font='800 62px Nunito, Arial, sans-serif';g.fillText(st.won?RANKS[n]:'Case gone cold',W/2,y);
+  y+=78;g.font='700 44px Nunito, Arial, sans-serif';g.fillStyle=soft;g.fillText(`${st.won?'Solved':'Played'} in ${fmt(elapsed())} · ${st.wrong.length} wrong guess${st.wrong.length===1?'':'es'}`,W/2,y);
+  y+=100;g.font='64px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';g.fillText(journey()||'✅',W/2,y);
+  g.fillStyle=dark;g.fillRect(0,H-170,W,170);g.fillStyle=cream;g.font='800 44px Nunito, Arial, sans-serif';
+  g.fillText(`${prof.name?prof.name+' · ':''}Detective Lv ${lvlOf(prof.xp)} ${titleOf(lvlOf(prof.xp))}`,W/2,H-118);
+  g.font='700 40px Nunito, Arial, sans-serif';g.fillStyle='#f2c14e';g.fillText('Can you solve it?  mystique-daily.netlify.app',W/2,H-56);
+  return cv}
+$('imgBtn').onclick=async()=>{const cv=await makeImage(),url=cv.toDataURL('image/png'),box=$('shareCard');
+  box.innerHTML=`<img class="imgprev" alt="Your Mystique result as a picture" src="${url}"><a class="pill p-ink" style="text-decoration:none;display:inline-flex" download="mystique-result.png" href="${url}">Download image</a><p style="color:var(--soft);font-size:13px;font-weight:700;margin:10px 0 0">On a phone you can also press and hold the picture to save it. Made for Instagram and TikTok stories.</p>`;
+  try{cv.toBlob(b=>{if(!b)return;const f=new File([b],'mystique-result.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){const a=document.createElement('button');a.className='pill p-berry';a.textContent='Share image';a.style.marginLeft='8px';a.onclick=async()=>{try{await navigator.share({files:[f],text:shareText()})}catch(e){}};box.querySelector('a').after(a)}},'image/png')}catch(e){}
+  if(window.self!==window.top){box.querySelector('a').remove();box.querySelector('p').textContent='Press and hold (or right-click) the picture to save it. Made for Instagram and TikTok stories.'}
+  $('imgBtn').hidden=true;sfx('clue');box.scrollIntoView({behavior:'smooth',block:'center'})};
+$('shareBtn').onclick=async()=>{try{await navigator.share({text:shareText()})}catch(e){if(e&&e.name==='AbortError')return;$('copyBtn').click()}};
+$('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(shareText());toast('Copied! Paste it to your friends')}catch(e){toast('Copy the text above by hand')}};
+
+function tick(){const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),s=Math.max(0,Math.floor((m-n)/1000));
+  const t=`${pad(Math.floor(s/3600))}:${pad(Math.floor(s/60)%60)}:${pad(s%60)}`;$('cd2').textContent=t;if($('cd3'))$('cd3').textContent=t;
+  if(st&&!st.done&&document.visibilityState==='visible'&&$('modal').hidden){if(!st.startedAt)st.startedAt=Date.now();st.ms=(st.ms||0)+1000;if(st.ms%5000===0)save()}
+  if(st)$('clock').textContent='⏱ '+fmt(elapsed());
+  if(today()!==day){applySeason();const wasToday=!endless&&!extreme&&play===day&&!st.done;if(stats.x.last!==null&&stats.x.last<today()-1)stats.x.streak=0;day=today();if(stats.last!==null&&stats.last<day-1)stats.streak=0;if(wasToday||(!endless&&!extreme&&play===day-1&&st.done))load(day);else render();toast('A new case is ready!')}}
+function loadExtreme(d,saved){
+  ls.set('mystique-mode',{day:today(),m:'x',d});endless=false;extreme=true;play=d;C=xFor(d);const g=saved||ls.get('mystique-x'+d,null);
+  st=g&&g.day===d?Object.assign(fresh(),g):fresh();st.x=true;st.revealed=C.clues.length;st.newClue=-1;sel=-1;render();
+}
+function loadEndless(seed,saved){
+  ls.set('mystique-mode',{day:today(),m:'e'});extreme=false;endless=true;play=-1;C=gen(seed);st=saved||Object.assign(fresh(),{seed});st.newClue=-1;sel=-1;if(!saved)save();render();
+}
+function load(d,saved){
+  ls.set('mystique-mode',{day:today(),m:'d',d});endless=false;extreme=false;play=d;C=caseFor(d);const g=saved||loadDay(d);st=g&&g.day===d?Object.assign(fresh(),g):fresh();st.newClue=-1;
+  if(!g&&!st.log.length)st.t0=Date.now();
+  sel=-1;render();
+}
+function start(data){
+  day=today();
+  stats=Object.assign({played:0,solved:0,streak:0,best:0,last:null,dist:[0,0,0,0,0,0]},ls.get('mystique-stats',{}),data.stats||{});
+  if(stats.last!==null&&stats.last<day-1)stats.streak=0;
+  stats.x=Object.assign({played:0,solved:0,streak:0,best:0,last:null},stats.x||{});if(stats.x.last!==null&&stats.x.last<day-1)stats.x.streak=0;
+  prof=Object.assign({name:'',xp:0},ls.get('mystique-profile',{}),data.prof||{});
+  applySeason();applyTheme();
+  const hm=(location.hash||'').match(/^#(case|extreme)-(\d+)$/),hd=hm?+hm[2]-1:null,ok=hd!=null&&hd>=0&&hd<=day&&!data.st;
+  if(data.st&&data.st.seed!=null)loadEndless(data.st.seed,data.st);else if(data.st&&data.st.x)loadExtreme(data.st.day,data.st);
+  else if(ok&&hm[1]==='extreme')loadExtreme(hd);else if(ok)load(hd);else if(data.st)load(data.st.day,data.st);else{const md=ls.get('mystique-mode',null),es=ls.get('mystique-endless',null);
+    if(md&&md.day===day&&md.m==='x')loadExtreme(md.d);else if(md&&md.day===day&&md.m==='e'&&es&&es.seed!=null)loadEndless(es.seed,es);else if(md&&md.day===day&&md.m==='d'&&md.d>=0&&md.d<=day)load(md.d);else load(day)}
+  if(!ls.get('mystique-seen-help',false)&&!data.st)openModal('help');
+}
+window.addEventListener('hashchange',()=>{const m=(location.hash||'').match(/^#(case|extreme)-(\d+)$/);if(m){const d=+m[2]-1;if(d>=0&&d<=day){$('modal').hidden=true;closeDrawer();m[1]==='extreme'?loadExtreme(d):load(d);window.scrollTo({top:0})}}});
+window.claude?.hot?.snapshot?.(()=>({st,stats,prof}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+setInterval(tick,1000);tick();
+}
+</script>
