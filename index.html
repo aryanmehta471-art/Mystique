@@ -254,6 +254,20 @@ header>.col{position:relative;z-index:1}
 .cal i{aspect-ratio:1;border-radius:8px;background:var(--line);display:grid;place-items:center;font:800 12px "Nunito";font-style:normal;color:var(--soft)}
 .cal i.w{background:var(--sage);color:#fff}.cal i.l{background:var(--berry);color:#fff}.cal i.p{box-shadow:inset 0 0 0 2px var(--sage)}.cal i.t{outline:2px solid var(--ink);outline-offset:1px}.cal i.e{visibility:hidden}
 .calk{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;font-weight:700;color:var(--soft);margin-top:-6px}.calk i{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.perks{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:8px 0 14px}
+.perk{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px;text-align:left;font:800 14px "Nunito";cursor:pointer;display:flex;gap:10px;align-items:center;min-height:52px}
+.perk i{width:26px;height:26px;border-radius:50%;flex:none}
+.perk small{display:block;font-weight:700;font-size:12px;color:var(--soft)}
+.perk.on{box-shadow:inset 0 0 0 2px var(--ink)}
+.perk:disabled{opacity:.55;cursor:default}
+.freeze{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;margin:8px 0 14px;font-weight:700}
+.freeze b{font:700 26px "Fraunces",serif;min-width:1.2em;text-align:center}
+.lg{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px}
+.lg li{display:grid;grid-template-columns:2.2em 1fr auto;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:700}
+.lg li.me{box-shadow:inset 0 0 0 2px var(--berry)}
+.lg li span:first-child{font:700 18px "Fraunces",serif;color:var(--soft)}
+.lg li small{color:var(--soft);font-weight:700;text-align:right;white-space:nowrap}
+.lgsum{display:flex;gap:8px;margin:6px 0}.lgsum div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}.lgsum b{display:block;font:700 22px "Fraunces",serif}.lgsum span{font-size:12px;font-weight:700;color:var(--soft)}
 footer{color:var(--soft);font-size:13px;text-align:center;padding-block:24px}
 </style>
 
@@ -300,6 +314,8 @@ footer{color:var(--soft);font-size:13px;text-align:center;padding-block:24px}
   <button class="ditem" data-go="endless"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 12c-2-2.6-3.6-4-5.5-4a4 4 0 0 0 0 8c1.9 0 3.5-1.4 5.5-4zm0 0c2 2.6 3.6 4 5.5 4a4 4 0 0 0 0-8c-1.9 0-3.5 1.4-5.5 4z"/></svg><span>Endless mode<small>As many cases as you like</small></span><span></span></button>
   <button class="ditem" data-go="arch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4" stroke-linecap="round"/></svg><span>Past cases<small>Catch up on days you missed</small></span><span></span></button>
   <button class="ditem" data-go="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" stroke-linecap="round"/></svg><span>My profile and level<small>Your rank, XP and records</small></span><span></span></button>
+  <button class="ditem" data-go="league"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>World league<small>See how you rank against everyone</small></span><span class="dtag" id="lgTag"></span></button>
+  <button class="ditem" data-go="perks"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 16.9 6.3 20l1.2-6.4L2.8 9.2l6.4-.8z"/></svg><span>Perks<small>Colour themes and streak freezes</small></span><span></span></button>
   <button class="ditem" data-go="stats"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="12" width="4.5" height="9" rx="1.5"/><rect x="9.75" y="7" width="4.5" height="14" rx="1.5"/><rect x="16.5" y="3" width="4.5" height="18" rx="1.5"/></svg><span>Stats<small>Streaks and star history</small></span><span></span></button>
   <button class="ditem" data-go="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.6" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.1" fill="currentColor" stroke="none"/></svg><span>How to play<small>Rules, stars and XP</small></span><span></span></button>
   <button class="ditem" data-go="theme"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span>Light or dark<small>Tap to switch the look</small></span><span class="dtag" id="themeTag">Auto</span></button>
@@ -307,7 +323,7 @@ footer{color:var(--soft);font-size:13px;text-align:center;padding-block:24px}
 </nav></div>
 <div class="modal" id="modal" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div id="mBody"></div>
-  <div class="tools" id="mBtns"><button class="pill p-berry" id="shareBtn" hidden>Share</button><button class="pill p-ink" id="copyBtn">Copy result</button><button class="pill p-soft" id="imgBtn" hidden>Make image</button><button class="pill p-ink" id="xBtn" hidden>Try today's Extreme case</button><button class="pill p-butter" id="endlessBtn">Play an endless case</button><button class="pill p-soft" id="closeBtn">Close</button></div>
+  <div class="tools" id="mBtns"><button class="pill p-berry" id="shareBtn" hidden>Share</button><button class="pill p-ink" id="copyBtn">Copy result</button><button class="pill p-soft" id="imgBtn" hidden>Make image</button><button class="pill p-berry" id="lgBtn" hidden>See the world league</button><button class="pill p-ink" id="xBtn" hidden>Try today's Extreme case</button><button class="pill p-butter" id="endlessBtn">Play an endless case</button><button class="pill p-soft" id="closeBtn">Close</button></div>
   <p class="cd">Next case in <span id="cd2">--:--:--</span></p>
   <p class="cd" id="teaser" hidden></p>
 </div></div>
@@ -967,12 +983,43 @@ function checkBadges(){if(!st.won)return[];prof.badges=prof.badges||[];const has
     endless10:(stats.endless||0)>=10,past3:(stats.past||0)>=3,night:new Date().getHours()<5,xmas:SEASON==='xmas',ny:SEASON==='ny'};
   BADGES.forEach(b=>{if(t[b[0]]&&!has(b[0])){prof.badges.push(b[0]);out.push(b)}});return out}
 const badgeHTML=b=>`<div class="bdg${(prof.badges||[]).includes(b[0])?' got':''}"><div class="bi">${b[1]}</div><b>${b[2]}</b>${b[3]}</div>`;
+/* ---------- perks ---------- */
+const ACCENTS=[['classic',1,'Classic berry','#b23a48','#e0697a'],['ocean',2,'Ocean blue','#1f5f8b','#6fb3e0'],['forest',4,'Forest green','#2f6b3a','#7cc48a'],['plum',6,'Royal plum','#6b3a8a','#c08ee0'],['gold',9,'Inspector gold','#8a5d00','#f2c14e'],['ruby',13,'Chief\'s ruby','#8e1330','#f07a92']];
+function applyAccent(){const r=document.documentElement,a=ACCENTS.find(x=>x[0]===prof.accent);if(SEASON||!a||a[0]==='classic'||lvlOf(prof.xp)<a[1])r.style.removeProperty('--berry');else r.style.setProperty('--berry',`light-dark(${a[3]},${a[4]})`)}
+function perksHTML(){const n=lvlOf(prof.xp),cur=prof.accent||'classic';
+  return `<h2 id="mTitle">Perks</h2><p style="margin:0">Level up to unlock new colours. Your streak freezes protect your daily streak.</p>
+  <p style="font-weight:800;margin:14px 0 0">Streak freezes</p><div class="freeze"><b>${stats.freeze||0}</b><span>of 2. If you miss one day, a freeze is used up and your streak is saved. You earn one every time your daily streak hits a multiple of 7.</span></div>
+  <p style="font-weight:800;margin:0">Colour themes</p><div class="perks">${ACCENTS.map(a=>{const ok=n>=a[1];return `<button class="perk${cur===a[0]?' on':''}" data-accent="${a[0]}" ${ok?'':'disabled'} aria-pressed="${cur===a[0]}"><i style="background:${a[3]}"></i><span>${a[2]}<small>${ok?(cur===a[0]?'In use':'Tap to use'):'Unlocks at Lv '+a[1]}</small></span></button>`}).join('')}</div>
+  ${SEASON?'<p style="margin:0;color:var(--soft);font-size:14px;font-weight:700">Festive colours are on right now. Your theme comes back after the holidays.</p>':''}`}
+/* ---------- world league (Supabase) ---------- */
+const SB_URL='',SB_KEY='';const LEAGUE=!!(SB_URL&&SB_KEY);
+const sbH=()=>{const h={apikey:SB_KEY,'Content-Type':'application/json'};if(SB_KEY.startsWith('eyJ'))h.Authorization='Bearer '+SB_KEY;return h};
+const pid=()=>{if(!prof.id){prof.id=(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)}));save()}return prof.id};
+const lgName=()=>(prof.name||'').trim()||'Detective '+pid().slice(0,4).toUpperCase();
+function sendScore(){if(!LEAGUE||endless||play!==day||st.sent)return;const body={player:pid(),name:lgName(),day,mode:extreme?'extreme':'daily',stars:starsOf(st),ms:Math.min(elapsed(),86400000),wrong:st.wrong.length};
+  fetch(SB_URL+'/rest/v1/scores',{method:'POST',headers:Object.assign(sbH(),{Prefer:'return=minimal'}),body:JSON.stringify(body)}).then(r=>{if(r.ok||r.status===409){st.sent=1;save()}}).catch(()=>{})}
+let lgTab='daily';
+async function leagueLoad(){const box=$('lgBox');if(!box)return;box.innerHTML='<p style="color:var(--soft);font-weight:700">Loading the league…</p>';
+  try{const week=lgTab==='week',q=week?`day=gte.${day-6}&day=lte.${day}&mode=eq.daily`:`day=eq.${day}&mode=eq.${lgTab}`;
+    const r=await fetch(`${SB_URL}/rest/v1/scores?select=player,name,stars,ms,day&${q}&order=stars.desc,ms.asc&limit=5000`,{headers:sbH()});if(!r.ok)throw 0;let rows=await r.json();
+    if(week){const m={};rows.forEach(x=>{const o=m[x.player]||(m[x.player]={player:x.player,name:x.name,stars:0,ms:0,days:0});o.stars+=x.stars;o.ms+=x.ms;o.days++;o.name=x.name});rows=Object.values(m).sort((a,b)=>b.stars-a.stars||a.ms-b.ms)}
+    const me=pid(),idx=rows.findIndex(x=>x.player===me),solved=rows.filter(x=>x.stars>0).length;
+    const sum=`<div class="lgsum"><div><b>${rows.length}</b><span>detectives</span></div><div><b>${rows.length?Math.round(solved/rows.length*100):0}%</b><span>${week?'scored':'solved it'}</span></div><div><b>${idx<0?'–':'#'+(idx+1)}</b><span>your rank</span></div></div>`;
+    const li=(x,i)=>`<li class="${x.player===me?'me':''}"><span>${i+1}</span><span>${esc(x.name)}</span><small>${week?x.stars+'★ · '+x.days+' day'+(x.days>1?'s':''):(x.stars?'★'.repeat(x.stars)+' · '+fmt(x.ms):'Unsolved')}</small></li>`;
+    box.innerHTML=sum+(rows.length?`<ol class="lg">${rows.slice(0,25).map(li).join('')}${idx>=25?li(rows[idx],idx):''}</ol>`:`<p style="font-weight:700">Nobody has finished yet. Be the first!</p>`)+(idx<0?`<p style="color:var(--soft);font-size:14px;font-weight:700;margin:0">${week?'Solve daily cases to join this week\'s table.':'Finish today\'s '+(lgTab==='extreme'?'Extreme ':'')+'case to join the table.'}</p>`:'')}
+  catch(e){box.innerHTML='<p style="font-weight:700">Couldn\'t load the league just now. Check your connection and try again.</p>'}}
+function leagueHTML(){if(!LEAGUE)return `<h2 id="mTitle">World league</h2><p style="margin:0 0 12px">Coming very soon: a live table of everyone who plays the same case as you each day, plus a weekly table for the most stars.</p><div class="freeze"><b>🌍</b><span>Keep your streak going. Your results from launch day will count.</span></div>`;
+  const tb=(k,l)=>`<button role="tab" data-lg="${k}" class="${lgTab===k?'on':''}" aria-selected="${lgTab===k}">${l}</button>`;
+  return `<h2 id="mTitle">World league</h2><p style="margin:0">Everyone gets the same case. Ranked by stars, then by time. ${dateOf(day)}.</p>
+  <label class="field" for="profName">Your name in the league<input id="profName" maxlength="20" autocomplete="nickname" placeholder="${esc(lgName())}" value="${esc(prof.name||'')}"></label>
+  <div class="tabs" role="tablist">${tb('daily','Today')}${tb('extreme','Extreme')}${tb('week','This week')}</div><div id="lgBox"></div>
+  <p style="margin:0;color:var(--soft);font-size:13px;font-weight:700">Only your league name and score are shared. Your name updates on your next case.</p>`}
 function finish(){
   st.done=true;st.t1=Date.now();st.playedAt=Date.now();
   if(extreme){if(play===day){const x=stats.x;x.played++;if(st.won){x.solved++;x.streak=x.last===day-1?x.streak+1:1;x.best=Math.max(x.best,x.streak);x.last=day}else x.streak=0}}
   else if(!isPractice()){
     stats.played++;stats.dist=stats.dist||[0,0,0,0,0,0];stats.dist[starsOf(st)]++;
-    if(st.won){stats.solved++;stats.streak=stats.last===day-1?stats.streak+1:1;stats.best=Math.max(stats.best,stats.streak);stats.last=day}
+    if(st.won){stats.solved++;stats.streak=stats.last===day-1?stats.streak+1:1;stats.best=Math.max(stats.best,stats.streak);stats.last=day;if(stats.streak%7===0&&(stats.freeze||0)<2){stats.freeze=(stats.freeze||0)+1;setTimeout(()=>toast('You earned a streak freeze!'),3400)}}
     else stats.streak=0;
   }
   if(endless&&st.won){stats.endless=(stats.endless||0)+1}
@@ -983,8 +1030,8 @@ function finish(){
     let g=endless?(st.won?n*4:0):extreme?(st.won?(n===5?70:40):10):(st.won?10+n*10:5);if(pastHalf)g=Math.round(g/2);
     const before=lvlOf(prof.xp);prof.xp+=g;st.xpGiven=g;const after=lvlOf(prof.xp);
     if(g)setTimeout(()=>toast(`+${g} XP`),400);
-    if(after>before)setTimeout(()=>{toast(`Level up! You're now Lv ${after}: ${titleOf(after)}`);sfx('win');confetti()},2600)}
-  save();render();setTimeout(()=>openModal('result'),st.won?900:500);
+    if(after>before)setTimeout(()=>{{const nu=ACCENTS.find(a=>a[1]>before&&a[1]<=after);toast(`Level up! You're now Lv ${after}: ${titleOf(after)}`+(nu?`. New colour: ${nu[2]}`:''))};sfx('win');confetti()},2600)}
+  save();sendScore();render();setTimeout(()=>openModal('result'),st.won?900:500);
 }
 const ICON={c:'🔎',n:'💡',x:'❌',v:'✅'};
 const journey=()=>st.log.map(x=>ICON[x]).join('')+(st.won?'':'🧊');
@@ -1034,6 +1081,8 @@ function openModal(kind){
     <p style="margin:0 0 10px"><b>Extreme case:</b> one long, hard case a day from the menu at the top left. Six suspects, ten clues shown at once (some are red herrings), only two guesses and no help.</p>
     <p style="margin:0">The timer only runs while you're playing. Finish fast with all five stars to be a Master detective, then share your result. Missed a day? Open <b>Past cases</b> from the menu at the top left, or tap the ∞ Endless button at the top to play as many extra cases as you like.</p>`}
   else if(kind==='arch')h=archHTML();
+  else if(kind==='perks')h=perksHTML();
+  else if(kind==='league')h=leagueHTML();
   else if(kind==='app'){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);h=`<h2 id="mTitle">Put Mystique on your home screen</h2><p style="margin:0 0 12px">Open it like an app, one tap a day. It's free and takes ten seconds.</p>
     ${installEv?'<p style="margin:0 0 12px"><button class="pill p-berry" id="instBtn">Add to home screen</button></p>':''}
     <ol class="steps"><li><b>iPhone or iPad:</b> open the site in Safari, tap the Share button (the square with an arrow), then <b>Add to Home Screen</b>.</li><li><b>Android:</b> open the site in Chrome, tap the ⋮ menu, then <b>Add to Home screen</b> or <b>Install app</b>.</li><li><b>Computer:</b> in Chrome or Edge, click the install icon at the right of the address bar.</li></ol>
@@ -1052,11 +1101,14 @@ function openModal(kind){
   $('endlessBtn').hidden=!(kind==='arch'||(kind==='result'&&done));
   {const tz=$('teaser');tz.hidden=!(kind==='result'&&done&&!endless&&!extreme&&play===day);if(!tz.hidden)tz.innerHTML=`Tomorrow: <b>${esc(caseFor(day+1).title)}</b>`}
   $('closeBtn').textContent=kind==='help'?"Let's go":'Close';
-  $('modal').hidden=false;const pn=document.querySelector('.panel');pn.scrollTop=0;try{$('closeBtn').focus({preventScroll:true})}catch(e){}
+  $('lgBtn').hidden=!(LEAGUE&&kind==='result'&&done&&!endless&&play===day);
+  $('modal').hidden=false;if(kind==='league'&&LEAGUE)leagueLoad();const pn=document.querySelector('.panel');pn.scrollTop=0;try{$('closeBtn').focus({preventScroll:true})}catch(e){}
 }
 $('mBody').addEventListener('input',e=>{if(e.target.id==='profName'){prof.name=e.target.value.slice(0,20);save();render()}});
 let installEv=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e});
 $('mBody').addEventListener('click',async e=>{
+  {const ac=e.target.closest('[data-accent]');if(ac&&!ac.disabled){prof.accent=ac.dataset.accent;save();applyAccent();$('mBody').innerHTML=perksHTML();sfx('tap');return}
+   const lt=e.target.closest('[data-lg]');if(lt){lgTab=lt.dataset.lg;$('mBody').querySelectorAll('[data-lg]').forEach(b=>{b.classList.toggle('on',b===lt);b.setAttribute('aria-selected',b===lt)});sfx('tap');leagueLoad();return}}
   if(e.target.id==='instBtn'&&installEv){try{installEv.prompt();await installEv.userChoice}catch(err){}installEv=null;$('modal').hidden=true;return}
   if(e.target.id==='bkCopy'){const code=btoa(unescape(encodeURIComponent(JSON.stringify({v:1,p:prof,s:stats}))));try{await navigator.clipboard.writeText(code);toast('Backup code copied')}catch(err){$('bkIn').value=code;toast('Copy the code from the box below')}return}
   if(e.target.id==='bkLoad'){try{const o=JSON.parse(decodeURIComponent(escape(atob($('bkIn').value.trim()))));if(!o||!o.p||typeof o.p.xp!=='number')throw 0;prof=Object.assign({name:'',xp:0},o.p);stats=Object.assign(stats,o.s||{});if(!stats.x)stats.x={played:0,solved:0,streak:0,best:0,last:null};save();render();openModal('profile');toast('Profile restored!')}catch(err){toast("That code didn't work. Check you copied all of it.")}return}const tb=e.target.closest('[data-tab]');if(tb){archTab=tb.dataset.tab;$('mBody').innerHTML=archHTML();sfx('tap');return}const xb=e.target.closest('[data-xday]');if(xb){$('modal').hidden=true;loadExtreme(+xb.dataset.xday);window.scrollTo({top:0,behavior:'smooth'});return}const b=e.target.closest('[data-day]');if(b){$('modal').hidden=true;load(+b.dataset.day);window.scrollTo({top:0,behavior:'smooth'})}});
@@ -1064,13 +1116,15 @@ const openDrawer=()=>{const n=lvlOf(prof.xp);$('dLvl').style.setProperty('--p',l
   const xs=ls.get('mystique-x'+day,null);$('xTag').textContent=xs&&xs.done?(xs.won?starStr(starsOf(xs)):'Unsolved'):'NEW';
   const ds=loadDay(day);$('dTag').hidden=!(ds&&ds.done);$('dTag').textContent=ds&&ds.done?(ds.won?'Solved':'Closed'):'';
   $('drawer').hidden=false;sfx('tap');setTimeout(()=>document.querySelector('.ditem').focus({preventScroll:true}),50)};
+const lgTagSet=()=>{$('lgTag').textContent=LEAGUE?'':'SOON';$('lgTag').hidden=LEAGUE};
 const closeDrawer=()=>{$('drawer').hidden=true};
-$('menuBtn').onclick=openDrawer;
+$('menuBtn').onclick=()=>{lgTagSet();openDrawer()};
 const THEMES=['auto','light','dark'],TNAME={auto:'Auto',light:'Light',dark:'Dark'};
 function applyTheme(){const t=ls.get('mystique-theme','auto');if(t==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;$('themeTag').textContent=TNAME[t]||'Auto'}
 $('drawer').addEventListener('click',e=>{if(e.target.id==='drawer'){closeDrawer();return}const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;if(g==='theme'){const t=ls.get('mystique-theme','auto');ls.set('mystique-theme',THEMES[(THEMES.indexOf(t)+1)%3]);applyTheme();sfx('tap');return}closeDrawer();
   if(g==='daily'){load(day);window.scrollTo({top:0,behavior:'smooth'})}else if(g==='extreme'){loadExtreme(day);window.scrollTo({top:0,behavior:'smooth'})}else if(g==='endless'){newEndless()}else openModal(g)});
 $('promoBtn').onclick=()=>{loadExtreme(day);window.scrollTo({top:0,behavior:'smooth'});toast('Extreme case. Good luck, detective!')};
+$('lgBtn').onclick=()=>{lgTab=extreme?'extreme':'daily';openModal('league')};
 $('xBtn').onclick=()=>{$('modal').hidden=true;loadExtreme(day);window.scrollTo({top:0,behavior:'smooth'});toast('Extreme case. Good luck, detective!')};
 $('archBtn').onclick=()=>openModal('arch');$('helpBtn').onclick=()=>openModal('help');$('statsBtn').onclick=()=>openModal('stats');$('resultBtn').onclick=()=>openModal('result');
 $('backBtn').onclick=()=>load(day);
@@ -1118,7 +1172,7 @@ function tick(){const n=new Date(),m=new Date(n.getFullYear(),n.getMonth(),n.get
   const t=`${pad(Math.floor(s/3600))}:${pad(Math.floor(s/60)%60)}:${pad(s%60)}`;$('cd2').textContent=t;if($('cd3'))$('cd3').textContent=t;
   if(st&&!st.done&&document.visibilityState==='visible'&&$('modal').hidden){if(!st.startedAt)st.startedAt=Date.now();st.ms=(st.ms||0)+1000;if(st.ms%5000===0)save()}
   if(st)$('clock').textContent='⏱ '+fmt(elapsed());
-  if(today()!==day){applySeason();const wasToday=!endless&&!extreme&&play===day&&!st.done;if(stats.x.last!==null&&stats.x.last<today()-1)stats.x.streak=0;day=today();if(stats.last!==null&&stats.last<day-1)stats.streak=0;if(wasToday||(!endless&&!extreme&&play===day-1&&st.done))load(day);else render();toast('A new case is ready!')}}
+  if(today()!==day){applySeason();applyAccent();const wasToday=!endless&&!extreme&&play===day&&!st.done;if(stats.x.last!==null&&stats.x.last<today()-1)stats.x.streak=0;day=today();if(stats.last!==null&&stats.last<day-1)stats.streak=0;if(wasToday||(!endless&&!extreme&&play===day-1&&st.done))load(day);else render();toast('A new case is ready!')}}
 function loadExtreme(d,saved){
   ls.set('mystique-mode',{day:today(),m:'x',d});endless=false;extreme=true;play=d;C=xFor(d);const g=saved||ls.get('mystique-x'+d,null);
   st=g&&g.day===d?Object.assign(fresh(),g):fresh();st.x=true;st.revealed=C.clues.length;st.newClue=-1;sel=-1;render();
@@ -1134,10 +1188,11 @@ function load(d,saved){
 function start(data){
   day=today();
   stats=Object.assign({played:0,solved:0,streak:0,best:0,last:null,dist:[0,0,0,0,0,0]},ls.get('mystique-stats',{}),data.stats||{});
+  let froze=false;if(stats.last!==null&&stats.last===day-2&&stats.streak>0&&(stats.freeze||0)>0&&!loadDay(day-1)?.done){stats.freeze--;stats.last=day-1;froze=true;ls.set('mystique-stats',stats)}
   if(stats.last!==null&&stats.last<day-1)stats.streak=0;
   stats.x=Object.assign({played:0,solved:0,streak:0,best:0,last:null},stats.x||{});if(stats.x.last!==null&&stats.x.last<day-1)stats.x.streak=0;
   prof=Object.assign({name:'',xp:0},ls.get('mystique-profile',{}),data.prof||{});
-  applySeason();applyTheme();
+  applySeason();applyTheme();applyAccent();if(froze)setTimeout(()=>toast(`Streak freeze used. Your ${stats.streak}-day streak is safe!`),1200);
   const hm=(location.hash||'').match(/^#(case|extreme)-(\d+)$/),hd=hm?+hm[2]-1:null,ok=hd!=null&&hd>=0&&hd<=day&&!data.st;
   if(data.st&&data.st.seed!=null)loadEndless(data.st.seed,data.st);else if(data.st&&data.st.x)loadExtreme(data.st.day,data.st);
   else if(ok&&hm[1]==='extreme')loadExtreme(hd);else if(ok)load(hd);else if(data.st)load(data.st.day,data.st);else{const md=ls.get('mystique-mode',null),es=ls.get('mystique-endless',null);
