@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mystique-daily.netlify.app/sitemap.xml
