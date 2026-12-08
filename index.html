@@ -101,6 +101,26 @@ h3 span{font-size:14px;color:var(--soft);font-weight:700}
 .mapc:not([open]) summary::after{content:"Show"}
 .mapc svg{width:100%;height:auto;display:block;margin-top:8px}
 .mapc svg [data-mi]{cursor:pointer}
+.modal.sheet{place-items:end center;padding:0}
+.modal.sheet .cd{display:none}
+.modal.sheet .panel{border-radius:24px 24px 0 0;max-height:88svh;animation:up .28s cubic-bezier(.2,1,.3,1);padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.sface svg{display:block;width:96px;height:auto;border-radius:16px;margin:0 0 10px;background:var(--card)}
+.srl{margin:0 0 8px;color:var(--soft);font-weight:700;font-size:14px}
+.stag{display:inline-block;background:var(--ink);color:var(--bg);font:800 12px Nunito;padding:3px 10px;border-radius:999px;margin-bottom:8px}
+.say{background:var(--card);border-radius:14px;padding:10px 12px;margin:6px 0 0;font-weight:700}
+.say.fu{font-weight:600;color:var(--soft)}
+.sacc{width:100%;margin-top:14px;justify-content:center}
+#mapBox .mp:focus{outline:none}
+.lineup.compact{grid-template-columns:1fr;gap:8px}
+.sus.row{flex-direction:row;align-items:flex-start;border-radius:16px}
+.sus.row .av{flex:0 0 64px}
+.sus.row .av svg{width:64px;height:auto;aspect-ratio:5/4}
+.sus.row .tx{padding:8px 12px 10px 10px}
+.sus.row .nm{font-size:15px}.sus.row .nm span{font-weight:700;color:var(--soft);font-size:12.5px}
+.sus.row .q,.sus.row .fu{font-size:14px}
+.sus.row.sel{transform:none}
+.sus.row::after{top:8px;right:8px;font-size:11px}
 .mapk{margin:8px 0 0;font-size:13px;font-weight:700;color:var(--soft)}
 .fu{font-size:14px;line-height:1.45;font-style:italic;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);animation:pop .4s ease-out}
 .minis{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:10px}
@@ -301,7 +321,7 @@ footer{color:var(--soft);font-size:13px;text-align:center;padding-block:24px}
     <p class="story" id="story"></p>
     <div class="crime"><svg viewBox="0 0 22 22" fill="currentColor" aria-hidden="true"><path d="M11 1.5 21 19.5H1z"/><rect x="10" y="8" width="2" height="6" rx="1" fill="var(--card)"/><circle cx="11" cy="16.3" r="1.2" fill="var(--card)"/></svg><span id="crime"></span></div>
   </section>
-  <details class="mapc" id="mapC" open hidden><summary>Scene map</summary><div id="mapBox"></div><p class="mapk">Seen from above. Dots show where each suspect says they were. Tap a dot to pick them.</p></details>
+  <details class="mapc" id="mapC" open hidden><summary>The scene</summary><div id="mapBox"></div><p class="mapk">Everyone is standing where they say they were. Tap a person to hear them out, question them or accuse them.</p></details>
 
   <h3>Evidence <span id="clueCount"></span></h3>
   <ol class="clues" id="clues"></ol>
@@ -311,15 +331,15 @@ footer{color:var(--soft);font-size:13px;text-align:center;padding-block:24px}
     <button class="pill p-ink" id="tokBtn"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm0 12.6a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zM10 4.5c1.9 0 3.3 1.2 3.3 2.9 0 1.3-.8 2-1.7 2.6-.7.5-.9.8-.9 1.4v.4H9.2v-.5c0-1.1.4-1.7 1.3-2.3.7-.5 1.1-.8 1.1-1.5 0-.8-.7-1.3-1.6-1.3-.9 0-1.6.5-1.8 1.4L6.6 7.4C7 5.6 8.3 4.5 10 4.5z"/></svg><span id="tokTx">Question token</span> <small class="cost">free, once</small></button>
   </div>
 
-  <h3>The line-up <span id="noteTx">Tap someone to pick them</span></h3>
+  <h3><span id="lineH">The line-up</span> <span id="noteTx">Tap someone to pick them</span></h3>
   <div class="lineup" id="lineup"></div>
   <div class="promo" id="promo" hidden><div><b>Fancy a real challenge?</b><span>Today's Extreme case: 6 suspects, 10 clues, 2 guesses, no help.</span></div><button class="pill" id="promoBtn">Try Extreme</button></div>
 </div></main>
 <footer class="gut">All cases and people are made up. Free to play: a new case every day, plus endless mode.<br>No sign-up needed. Your progress is saved on this device.</footer>
 
 <div class="bar gut"><div class="col barin">
-  <div class="bartx" id="barTx">Pick a suspect<small>2 guesses left</small></div>
-  <div><button class="pill p-berry" id="accuseBtn" disabled>Accuse</button><button class="pill p-sage" id="resultBtn" hidden>See result</button></div>
+  <div class="bartx" id="barTx">Pick a suspect<small>1 guess</small></div>
+  <div><button class="pill p-berry" id="accuseBtn" disabled>Accuse</button><button class="pill p-soft" id="waitBtn" hidden>Not yet</button> <button class="pill p-berry" id="sureBtn" hidden>Yes, accuse</button><button class="pill p-sage" id="resultBtn" hidden>See result</button></div>
 </div></div>
 
 <div class="drawer" id="drawer" hidden><nav class="dpanel" aria-label="Menu">
@@ -994,9 +1014,11 @@ function furn(k,cx,cy,id){const F='style="fill:var(--card);stroke:var(--soft);st
   if(k==='water')return `<path d="M${cx-20} ${cy-6}q4-12 18-11t22 9q2 12-12 15t-24-1q-6-5-4-12z" style="fill:color-mix(in srgb,#5fa8d8 40%,var(--card));stroke:color-mix(in srgb,#3a7fb0 55%,var(--card));stroke-width:1.1"/><path d="M${cx-10} ${cy-2}q4-3 8 0t8 0" style="fill:none;stroke:var(--card);stroke-width:1.2"/>`;
   if(k==='away')return `<path d="M${cx-20} ${cy+14}q14-10 8-22t14-12" style="fill:none;stroke:var(--soft);stroke-width:5;stroke-linecap:round;opacity:.5"/><path d="M${cx-20} ${cy+14}q14-10 8-22t14-12" style="fill:none;stroke:var(--card);stroke-width:1.2;stroke-dasharray:3 3"/>`;
   return `<rect x="${cx-18}" y="${cy-12}" width="36" height="24" rx="5" style="fill:none;stroke:var(--soft);stroke-width:1;stroke-dasharray:3 2"/><rect x="${cx-12}" y="${cy-6}" width="24" height="12" rx="3" ${F}/>`}
+const pname=i=>{const bare=x=>x.replace(/^(Dr|Mr|Mrs|Ms|Miss|Lord|Lady|Aunt|Uncle|Mayor|Coach|Chef|Councillor|Captain|Professor|Sir|Dame|Father|Sister|PC|DJ) /,'');const f=bare(C.sus[i].n).split(' ')[0];return C.sus.filter((s,k)=>k!==i&&bare(s.n).split(' ')[0]===f).length?bare(C.sus[i].n):f};
+let susI=-1;
 function mapSVG(){const M=mapOf();if(!M)return '';
   const bare=n=>n.replace(/^(Dr|Mr|Mrs|Ms|Miss|Lord|Lady|Aunt|Uncle|Mayor|Coach|Chef|Councillor) /,''),ini=C.sus.map(x=>bare(x.n)[0]),tag=i=>ini.filter(x=>x===ini[i]).length>1?bare(C.sus[i].n).slice(0,2):ini[i];
-  const n=M.rooms.length,c=M.cols,r=Math.ceil(n/c),W=320,G=8,T=22,cw=(W-2*G)/c,ch=94,H=T+r*ch+24;
+  const n=M.rooms.length,c=M.cols,r=Math.ceil(n/c),W=320,G=8,T=22,cw=(W-2*G)/c,ch=108,H=T+r*ch+24;
   const wrap=(t,max)=>{const w=t.split(' '),out=[];let cur='';w.forEach(x=>{const y=cur?cur+' '+x:x;if(y.length>max&&cur){out.push(cur);cur=x}else cur=y});out.push(cur);return out.slice(0,3)};
   const box=M.rooms.map((name,k)=>{const x=G+(k%c)*cw,y=T+Math.floor(k/c)*ch;return {name,k,x,y,w:k===n-1?W-G-x:cw,kind:kindOf(name),sc:k===M.scene}});
   const floor=b=>b.sc?'color-mix(in srgb,var(--berry) 10%,var(--card))':b.kind==='out'?'color-mix(in srgb,#7bbf6a 16%,var(--card))':b.kind==='water'?'color-mix(in srgb,#6fb3e0 12%,var(--card))':b.kind==='away'?'var(--card)':'var(--bg)';
@@ -1004,7 +1026,7 @@ function mapSVG(){const M=mapOf();if(!M)return '';
   let h=`<defs><pattern id="mWood" width="40" height="7" patternUnits="userSpaceOnUse"><path d="M0 6.5h40M14 0v6.5" style="stroke:var(--line);stroke-width:.8"/></pattern><pattern id="mTile" width="11" height="11" patternUnits="userSpaceOnUse"><path d="M0 10.5h11M10.5 0v11" style="stroke:var(--line);stroke-width:.8"/></pattern><pattern id="mGrass" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M3 4l1-2.5M9 10l1-2.5" style="stroke:color-mix(in srgb,#5aa55a 55%,var(--card));stroke-width:1;stroke-linecap:round"/></pattern><pattern id="mHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v8" style="stroke:var(--line);stroke-width:1.2"/></pattern></defs>`;
   h+=`<text x="${G}" y="14" style="font:800 9.5px Nunito,sans-serif;fill:var(--soft);letter-spacing:.8px">BIRD'S-EYE VIEW</text><g transform="translate(${W-G-8} 11)"><path d="M0 -8l4 9-4-2.4-4 2.4z" style="fill:var(--ink)"/><text x="-14" y="3" text-anchor="middle" style="font:900 10px Nunito,sans-serif;fill:var(--ink)">N</text></g>`;
   box.forEach(b=>{h+=`<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${ch}" style="fill:${floor(b)}"/><rect x="${b.x}" y="${b.y}" width="${b.w}" height="${ch}" fill="${pat(b)}" opacity="${b.kind==='out'?1:.7}"/>`;
-    h+=`<g opacity=".85">${furn(b.kind,b.x+b.w-30,b.y+ch/2+2)}</g>`;
+    h+=`<g opacity=".8">${furn(b.kind,b.x+b.w-30,b.y+ch/2-4)}</g>`;
     if(b.sc)h+=`<rect x="${b.x+5}" y="${b.y+5}" width="${b.w-10}" height="${ch-10}" rx="3" style="fill:none;stroke:#e9b32a;stroke-width:3;stroke-dasharray:9 5"/><g transform="translate(${b.x+b.w-54} ${b.y+ch-24})"><path d="M0 12l6-12 6 12z" style="fill:#f2c14e;stroke:#b98a10;stroke-width:1"/><text x="6" y="10.5" text-anchor="middle" style="font:900 7px Nunito,sans-serif;fill:#5a4300">1</text></g>`});
   // walls with doorways
   const dark='var(--ink)',wl=(x1,y1,x2,y2,w)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:${dark};stroke-width:${w};stroke-linecap:square"/>`,arc=d=>`<path d="${d}" style="fill:none;stroke:var(--soft);stroke-width:1"/>`;
@@ -1021,9 +1043,16 @@ function mapSVG(){const M=mapOf();if(!M)return '';
   box.forEach(b=>{const ls=wrap(b.name,Math.floor(b.w/6.4)-1);
     if(b.sc)h+=`<g transform="translate(${b.x+b.w-82} ${b.y-7})"><rect width="76" height="14" rx="3" style="fill:#f2c14e;stroke:#b98a10;stroke-width:1"/><text x="38" y="10.2" text-anchor="middle" style="font:900 8px Nunito,sans-serif;fill:#3d2e00;letter-spacing:.6px">CRIME SCENE</text></g>`;
     ls.forEach((t,j)=>{h+=`<text x="${b.x+9}" y="${b.y+19+j*12}" style="font:800 10.5px Nunito,sans-serif;fill:${b.sc?'var(--berry)':'var(--ink)'};paint-order:stroke;stroke:${floor(b)};stroke-width:3px;stroke-linejoin:round">${esc(t)}</text>`});
-    const who=M.at.map((a,i)=>a===b.k?i:-1).filter(i=>i>=0);
-    who.forEach((i,j)=>{const s=C.sus[i],cx=b.x+20+j*25,cy=b.y+ch-19,w=st.wrong.includes(i);
-      h+=`<g data-mi="${i}" style="opacity:${w?.3:1};cursor:pointer"><title>${esc(s.n)}</title><ellipse cx="${cx+1.5}" cy="${cy+2.5}" rx="11" ry="10" style="fill:rgba(0,0,0,.14)"/><circle cx="${cx}" cy="${cy}" r="11" style="fill:${s.l&&s.l.shirt||'#888'};stroke:${sel===i?'var(--ink)':'var(--card)'};stroke-width:${sel===i?3:2}"/><text x="${cx}" y="${cy+3.6}" text-anchor="middle" style="font:800 10px Nunito,sans-serif;fill:#fff">${esc(tag(i))}</text></g>`})});
+    const who=M.at.map((a,i)=>a===b.k?i:-1).filter(i=>i>=0);let px=b.x+8,py=b.y+ch-15;
+    who.forEach(i=>{const s=C.sus[i],l=s.l||{},nm=pname(i),pw=Math.max(26,nm.length*5.7+12);if(px+pw>b.x+b.w-4&&px>b.x+8){px=b.x+8;py-=38}
+      const cx=px+pw/2,w=st.wrong.includes(i),o=st.ruled.includes(i)||st.nudged.includes(i),fl=(st.flag||[]).includes(i),on=sel===i||susI===i,cul=st.done&&i===C.culprit;
+      const pf=cul?'var(--sage)':on?'var(--berry)':'var(--card)',tc=cul||on?'#fff':'var(--ink)',head=l.hair===3?l.skin:l.hairC;
+      h+=`<g data-mi="${i}" class="mp${on?' on':''}" style="opacity:${w?.32:o?.5:1};cursor:pointer" role="button" aria-label="${esc(s.n)}"><title>${esc(s.n)}, ${esc(s.r)}</title><rect x="${px-2}" y="${py-34}" width="${pw+4}" height="${48}" fill="transparent"/>
+        <rect x="${px}" y="${py-33}" width="${pw}" height="14" rx="7" style="fill:${pf};stroke:${fl&&!on?'var(--berry)':on||cul?'transparent':'var(--line)'};stroke-width:${fl?1.6:1}${fl&&!on?';stroke-dasharray:3 2':''}"/><text x="${cx}" y="${py-22.6}" text-anchor="middle" style="font:800 9.5px Nunito,sans-serif;fill:${tc};${o||w?'text-decoration:line-through':''}">${esc(nm)}</text>
+        <path d="M${cx} ${py-18.5}l-3 -1h6z" style="fill:${pf}"/>
+        <ellipse cx="${cx+1.5}" cy="${py+3}" rx="12" ry="8" style="fill:rgba(0,0,0,.14)"/><ellipse cx="${cx}" cy="${py+1}" rx="11.5" ry="7.5" style="fill:${l.shirt||'#888'};stroke:${on?'var(--berry)':'rgba(0,0,0,.18)'};stroke-width:${on?2.2:1}"/>
+        <circle cx="${cx}" cy="${py-1}" r="6.3" style="fill:${head||'#333'};stroke:rgba(0,0,0,.2);stroke-width:.8"/>${l.hair!==3?`<ellipse cx="${cx}" cy="${py+4}" rx="3.6" ry="1.9" style="fill:${l.skin||'#e0b090'}"/>`:''}${l.hair===2?`<circle cx="${cx}" cy="${py-6.5}" r="2.6" style="fill:${head}"/>`:''}
+        ${w?`<path d="M${cx-5} ${py-6}l10 10M${cx+5} ${py-6}l-10 10" style="stroke:var(--berry);stroke-width:2.4;stroke-linecap:round"/>`:''}</g>`;px+=pw+6})});
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Bird's-eye map of ${esc(M.rooms.join(', '))}. The crime scene is ${esc(M.rooms[M.scene])}.">${h}</svg>`}
 function face(l,i){
   const lines=[20,40,60,80].map(y=>`<line x1="0" x2="125" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1"/>`).join('');
@@ -1051,7 +1080,7 @@ const loadDay=d=>{const g=ls.get('mystique-d'+d,null);if(g)return g;const old=ls
 const save=()=>{ls.set(endless?(extreme?'mystique-endless-x':'mystique-endless'):extreme?'mystique-x'+play:'mystique-d'+play,st);ls.set('mystique-stats',stats);ls.set('mystique-profile',prof)};
 const isPractice=()=>endless||play!==day;
 function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
-const maxG=()=>st&&st.x?2:(endless||play>=5)?2:MAXG;
+const maxG=()=>st&&st.x?2:(endless||play>=5)?1:MAXG;
 const left=()=>maxG()-st.wrong.length;
 const xFor=d=>d<5?genX(d*104729+7,d+5):genX2(d*104729+7,d+5,d+1);
 const TITLEW=['Dr','Mr','Mrs','Ms','Miss','Lord','Lady','Aunt','Uncle','Mayor','Coach','Chef','Sir','Professor','Captain','Councillor'];
@@ -1081,6 +1110,7 @@ const when=ts=>new Date(ts).toLocaleString('en-GB',{weekday:'short',day:'numeric
 const todayLabel=()=>new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
 
 function render(){
+  if($('modal').hidden)susI=-1;
   $('caseNo').textContent=endless?(extreme?'Endless Extreme':'Endless case'):extreme?`Extreme #${play+1} · ${dateOf(play)}`:`Case #${play+1} · ${dateOf(play)}`;
   document.body.classList.toggle('xmode',extreme);$('practice').classList.toggle('xbar',extreme);$('helpTools').hidden=extreme;
   $('practiceTx').textContent=endless?'Endless mode, just for fun.':extreme?`Extreme case: ${C.sus.length} suspects, ${C.clues.length} clues, only 2 guesses and no help.${play!==day?" It won't change your streak.":''}`:"Practice case, it won't change your streak.";
@@ -1098,7 +1128,10 @@ function render(){
   $('moreBtn').disabled=st.done||st.revealed>=C.clues.length;
   $('nudgeBtn').disabled=st.done||nudgeable().length<=1;
   $('tokBtn').disabled=st.done||!!st.qa;$('tokTx').textContent=st.qa?'Token used':'Question token';$('tokBtn').querySelector('.cost').hidden=!!st.qa;
-  $('lineup').innerHTML=C.sus.map((s,i)=>{
+  const cmp=!!mapOf();$('lineup').classList.toggle('compact',cmp);$('lineH').textContent=cmp?'What they say':'The line-up';
+  if(cmp)$('lineup').innerHTML=C.sus.map((s,i)=>{const w=st.wrong.includes(i),r=st.done&&i===C.culprit,o=st.ruled.includes(i)||st.nudged.includes(i),fl=(st.flag||[]).includes(i)&&!st.done&&!w,a=st.asked.includes(i)||st.done;
+    return `<div class="sus row${sel===i?' sel':''}${w?' wrong':''}${r?' right':''}${o&&!w&&!r?' out':''}${fl?' flag':''}${shakeI===i?' shake flash':''}${r&&st.won&&winI===i?' win':''}" role="button" tabindex="0" data-i="${i}"><div class="av">${face(s.l,i)}</div><div class="tx"><div class="nm">${esc(s.n)} <span>${esc(s.r)}</span></div><div class="q">"${esc(s.s)}"</div>${a?`<div class="fu">"${esc(s.f)}"</div>`:''}${st.qa&&st.qa.i===i?`<div class="qa"><b>Your question: ${esc(st.qa.q)}</b>"${esc(st.qa.a)}"</div>`:''}</div></div>`}).join('');
+  else $('lineup').innerHTML=C.sus.map((s,i)=>{
     const w=st.wrong.includes(i),r=st.done&&i===C.culprit,o=st.ruled.includes(i)||st.nudged.includes(i),fl=(st.flag||[]).includes(i)&&!st.done&&!w,a=st.asked.includes(i)||st.done;
     const tag=r?(st.won?'Caught!':'It was them'):w?'Innocent':st.nudged.includes(i)?'Has an alibi':'';
     const live=!st.done&&!w;
@@ -1110,33 +1143,48 @@ function render(){
       ${live?`<div class="minis">${a?'':`<button class="mini" data-ask="${i}">Ask more</button>`}${st.nudged.includes(i)?'':`<button class="mini${st.ruled.includes(i)?' on':''}" data-rule="${i}" aria-pressed="${st.ruled.includes(i)}">${st.ruled.includes(i)?'Undo rule out':'Rule out'}</button><button class="mini${fl?' flagon':''}" data-flag="${i}" aria-pressed="${fl}">${fl?'Unmark':'Suspicious'}</button>`}</div>`:''}
       </div></div>`}).join('');
   const nr=st.ruled.filter(i=>!st.wrong.includes(i)).length+st.nudged.length,nf=(st.flag||[]).length;
-  $('noteTx').textContent=st.done?'Case closed':(nr||nf)?`Notes: ${nr} ruled out · ${nf} suspicious`:'Tap someone to pick them';
+  $('noteTx').textContent=st.done?'Case closed':(nr||nf)?`Notes: ${nr} ruled out · ${nf} suspicious`:cmp?'Tap someone for more':'Tap someone to pick them';
   $('sndBtn').innerHTML=snd.on?'<svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 7h3l4-3.5v13L6 13H3z"/><path d="M13 6.5a5 5 0 0 1 0 7M15.5 4a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>':'<svg viewBox="0 0 20 20" fill="currentColor"><path d="M3 7h3l4-3.5v13L6 13H3z"/><path d="M13 7.5l5 5M18 7.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
   $('sndBtn').setAttribute('aria-label',snd.on?'Turn sound off':'Turn sound on');
   shakeI=-1;winI=-1;
   const accLeft=left();
-  $('accuseBtn').hidden=st.done;$('resultBtn').hidden=!st.done;$('accuseBtn').disabled=sel<0;
+  if(st.done||sel<0)sure=false;
+  $('accuseBtn').hidden=st.done||sure;$('sureBtn').hidden=$('waitBtn').hidden=!sure;$('resultBtn').hidden=!st.done;$('accuseBtn').disabled=sel<0;
   const dots=Array.from({length:maxG()},(_,i)=>`<span class="dot${i<st.wrong.length?' used':''}"></span>`).join('');
   $('barTx').innerHTML=st.done?`${st.won?'Case solved':'Case closed'}<small>${isPractice()?'Practice case':'Next case in <span id="cd3">'+($('cd2').textContent)+'</span>'}</small>`
     :sel<0?`Pick a suspect<div class="dots" title="Accusations left">${dots}<span style="font-size:12px;font-weight:700;color:var(--soft);margin-left:4px;line-height:11px">${accLeft} ${accLeft>1?'guesses':'guess'} left</span></div>`
+    :sure?`Final answer: ${esc(C.sus[sel].n)}?<small>${maxG()===1?'You only get one guess':'This is your last guess'}</small>`
     :`Accuse ${esc(C.sus[sel].n)}?<small>${accLeft} ${accLeft>1?'guesses':'guess'} left${st.wrong.length?' · costs 1★ if wrong':''}</small>`;
 }
 
-function pick(i){if(st.done||st.wrong.includes(i))return;sfx('tap');if(st.nudged.includes(i)){toast('They have an alibi, pick someone else');return}sel=sel===i?-1:i;render()}
+function pick(i){if(st.done||st.wrong.includes(i))return;sfx('tap');sure=false;if(st.nudged.includes(i)){toast('They have an alibi, pick someone else');return}sel=sel===i?-1:i;render()}
 $('lineup').addEventListener('click',e=>{
   const r=e.target.closest('[data-rule]'),q=e.target.closest('[data-ask]'),f=e.target.closest('[data-flag]');
   if(r){const i=+r.dataset.rule;st.ruled=st.ruled.includes(i)?st.ruled.filter(x=>x!==i):[...st.ruled,i];st.flag=(st.flag||[]).filter(x=>x!==i);if(sel===i)sel=-1;sfx('tap');save();render();return}
   if(f){const i=+f.dataset.flag;st.flag=st.flag||[];st.flag=st.flag.includes(i)?st.flag.filter(x=>x!==i):[...st.flag,i];st.ruled=st.ruled.filter(x=>x!==i);sfx('tap');save();render();return}
   if(q){st.asked.push(+q.dataset.ask);sfx('tap');save();render();return}
-  const c=e.target.closest('.sus');if(c)pick(+c.dataset.i)});
-$('mapBox').addEventListener('click',e=>{const g=e.target.closest('[data-mi]');if(g){pick(+g.dataset.mi);document.querySelector(`.sus[data-i="${g.dataset.mi}"]`)?.scrollIntoView({behavior:'smooth',block:'center'})}});
-$('lineup').addEventListener('keydown',e=>{const c=e.target.closest('.sus');if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+c.dataset.i)}});
+  const c=e.target.closest('.sus');if(c){if(c.classList.contains('row'))openSus(+c.dataset.i);else pick(+c.dataset.i)}});
+$('mapBox').addEventListener('click',e=>{const g=e.target.closest('[data-mi]');if(g)openSus(+g.dataset.mi)});
+$('mapBox').addEventListener('keydown',e=>{const g=e.target.closest('[data-mi]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openSus(+g.dataset.mi)}});
+function openSus(i){susI=i;if(!st.done&&!st.wrong.includes(i)&&!st.nudged.includes(i)){sel=i;sure=false}sfx('tap');openModal('sus');render()}
+function susHTML(i){const s=C.sus[i],M=mapOf(),w=st.wrong.includes(i),live=!st.done&&!w,a=st.asked.includes(i)||st.done,fl=(st.flag||[]).includes(i),ru=st.ruled.includes(i),nu=st.nudged.includes(i),room=M&&M.at[i]>=0?M.rooms[M.at[i]]:'';
+  const tag=st.done&&i===C.culprit?(st.won?'Caught!':'It was them'):w?'Innocent':nu?'Has an alibi':ru?'Ruled out':fl?'Suspicious':'';
+  return `<div class="sface">${face(s.l,i)}</div><h2 id="mTitle">${esc(s.n)}</h2><p class="srl">${esc(s.r)}${room?` · says they were in <b>${esc(room)}</b>`:''}</p>${tag?`<span class="stag">${tag}</span>`:''}
+  <div class="say">"${esc(s.s)}"</div>${a?`<div class="say fu">"${esc(s.f)}"</div>`:''}${st.qa&&st.qa.i===i?`<div class="qa"><b>Your question: ${esc(st.qa.q)}</b>"${esc(st.qa.a)}"</div>`:''}
+  ${live?`<div class="tools" style="margin-top:12px">${a?'':`<button class="pill p-butter" data-sask="${i}">Ask more <small class="cost">free</small></button>`}${!st.x&&!st.qa?`<button class="pill p-ink" data-stok="${i}">Use question token</button>`:''}</div>
+  ${nu?'':`<div class="minis" style="margin-top:10px"><button class="mini${ru?' on':''}" data-srule="${i}">${ru?'Undo rule out':'Rule out'}</button><button class="mini${fl?' flagon':''}" data-sflag="${i}">${fl?'Unmark':'Suspicious'}</button></div>
+  <button class="pill p-berry sacc" data-sacc="${i}">Accuse ${esc(pname(i))}</button>`}`:''}`}
+$('lineup').addEventListener('keydown',e=>{const c=e.target.closest('.sus');if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(c.classList.contains('row'))openSus(+c.dataset.i);else pick(+c.dataset.i)}});
 function reveal(){if(st.revealed<C.clues.length){st.newClue=st.revealed;st.revealed++;return true}return false}
 $('moreBtn').onclick=()=>{if(reveal()){sfx('clue');st.log.push('c');save();render();toast('New clue added, −1★');document.querySelector('.clue.new')?.scrollIntoView({behavior:'smooth',block:'center'})}};
 $('tokBtn').onclick=()=>{if(st.done||st.qa)return;tokI=-1;openModal('token')};
+$('sureBtn').onclick=()=>$('accuseBtn').click();$('waitBtn').onclick=()=>{sure=false;sfx('tap');render()};
 $('nudgeBtn').onclick=()=>{const n=nudgeable();if(n.length<=1)return;const i=n[Math.floor(Math.random()*n.length)];st.nudged.push(i);st.log.push('n');sfx('clue');st.flag=(st.flag||[]).filter(x=>x!==i);st.ruled=st.ruled.filter(x=>x!==i);if(sel===i)sel=-1;save();render();toast(`${C.sus[i].n} has a solid alibi, −1★`)};
+let sure=false;
 $('accuseBtn').onclick=()=>{
   if(sel<0||st.done)return;
+  if(left()===1&&!sure){sure=true;sfx('tap');render();return}
+  sure=false;
   if(sel===C.culprit){st.won=true;st.log.push('v');winI=sel;sel=-1;finish();return}
   st.wrong.push(sel);st.log.push('x');st.flag=(st.flag||[]).filter(x=>x!==sel);st.ruled=st.ruled.filter(x=>x!==sel);shakeI=sel;
   try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}
@@ -1264,12 +1312,13 @@ function archHTML(){
 function openModal(kind){
   let h='';const done=st.done;
   if(kind==='help'){h=`<h2 id="mTitle">How to play</h2><p style="margin:0">A new mystery every day. Everyone gets the same case, and it resets at midnight.</p>
-    <ol class="steps"><li>Read the case and check the <b>scene map</b>. It's a bird's-eye view: see who was where, then read the clues. Tip: look for the one person who can't be accounted for.</li><li>Tap <b>Ask more</b> to question a suspect. It's free, and some of them slip up. You also get one <b>question token</b> per case: ask any suspect one extra question.</li><li>Use your notebook: mark people <b>Suspicious</b> or <b>Rule out</b> the ones with an alibi. Your notes are saved.</li><li>Pick who did it and press <b>Accuse</b>. You get 2 tries.<span class="kbd"> On a keyboard, press the suspect's number to pick and Enter to accuse.</span></li><li>You start on ★★★★★. Each extra clue, nudge or wrong guess costs a star.</li><li>Solving cases earns XP. Level up from Rookie all the way to Legend, and collect 15 badges along the way.</li></ol>
+    <ol class="steps"><li>Read the case and look at the <b>scene</b>, a bird's-eye view of who was where. Tap a person to hear what they say, then read the clues. Tip: look for the one person who can't be accounted for.</li><li>Tap <b>Ask more</b> to question a suspect. It's free, and some of them slip up. You also get one <b>question token</b> per case: ask any suspect one extra question.</li><li>Use your notebook: mark people <b>Suspicious</b> or <b>Rule out</b> the ones with an alibi. Your notes are saved.</li><li>Pick who did it and press <b>Accuse</b>. You get <b>one guess</b>, so be sure (Extreme gives you two).<span class="kbd"> On a keyboard, press the suspect's number to pick and Enter to accuse.</span></li><li>You start on ★★★★★. Each extra clue or nudge costs a star. Every case can be solved with pure logic, so reveal clues until you're certain.</li><li>Solving cases earns XP. Level up from Rookie all the way to Legend, and collect 15 badges along the way.</li></ol>
     <p style="margin:0 0 10px"><b>Extreme case:</b> one long, hard case a day from the menu at the top left. Six suspects, ten clues shown at once (some are red herrings), only two guesses and no help.</p>
     <p style="margin:0">The timer only runs while you're playing. Finish fast with all five stars to be a Master detective, then share your result. Missed a day? Open <b>Past cases</b> from the menu at the top left, or tap the ∞ Endless button at the top to play as many extra cases as you like.</p>`}
   else if(kind==='arch')h=archHTML();
   else if(kind==='perks')h=perksHTML();
   else if(kind==='token')h=tokenHTML(tokI);
+  else if(kind==='sus')h=susHTML(susI);
   else if(kind==='league')h=leagueHTML();
   else if(kind==='app'){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);h=`<h2 id="mTitle">Put Mystique on your home screen</h2><p style="margin:0 0 12px">Open it like an app, one tap a day. It's free and takes ten seconds.</p>
     ${installEv?'<p style="margin:0 0 12px"><button class="pill p-berry" id="instBtn">Add to home screen</button></p>':''}
@@ -1279,7 +1328,7 @@ function openModal(kind){
   else if(kind==='stats'&&(!done||extreme||endless)){h=`<h2 id="mTitle">Your record</h2>${statsHTML()}${calHTML()}${xStatsHTML()}<p style="margin:0;color:var(--soft);font-weight:700">${done?'':"Solve today's case to get a result you can share."}</p>`}
   else{const s=C.sus[C.culprit];
     h=`<span class="stamp" style="color:${st.won?'var(--sage)':'var(--berry)'}">${st.won?'CASE SOLVED':'CASE CLOSED'}</span><h2 id="mTitle">${RANKS[starsOf(st)]}</h2><div class="journey">${journey()||'✅'}</div><p style="margin:0 0 4px;color:var(--soft);font-weight:700">${starStr(starsOf(st))} · ${fmt(elapsed())}${isPractice()?' · practice':''}</p><p style="margin:0;color:var(--soft);font-size:14px;font-weight:700">${st.won?'Solved':'Played'} on ${when(st.playedAt||Date.now())}${endless||play===day?'':` · case for ${dateOf(play)}`}</p>
-    <p style="margin:10px 0 0">It was <b>${esc(s.n)}</b>, ${esc(s.r.toLowerCase())}.</p><div class="how">${esc(C.how)}<br><br><b>The clue that cracked it:</b> #${C.key+1}. ${esc(C.clues[C.key])}</div>${xpHTML()}<div class="card" id="shareCard"></div>${endless&&extreme?'':extreme?xStatsHTML():statsHTML()}${endless&&extreme?`<p style="margin:0 0 10px;color:var(--soft);font-weight:700;font-size:14px">Endless Extreme cases solved: ${stats.endlessX||0}</p>`:stats.endless?`<p style="margin:0 0 10px;color:var(--soft);font-weight:700;font-size:14px">Endless cases solved: ${stats.endless}</p>`:''}`}
+    ${!st.won&&!st.x?`<p style="margin:10px 0 0;font-weight:700">One guess makes every case a real test, and this one got away. A new case arrives at midnight.</p>`:''}<p style="margin:10px 0 0">It was <b>${esc(s.n)}</b>, ${esc(s.r.toLowerCase())}.</p><div class="how">${esc(C.how)}<br><br><b>The clue that cracked it:</b> #${C.key+1}. ${esc(C.clues[C.key])}</div>${xpHTML()}<div class="card" id="shareCard"></div>${endless&&extreme?'':extreme?xStatsHTML():statsHTML()}${endless&&extreme?`<p style="margin:0 0 10px;color:var(--soft);font-weight:700;font-size:14px">Endless Extreme cases solved: ${stats.endlessX||0}</p>`:stats.endless?`<p style="margin:0 0 10px;color:var(--soft);font-weight:700;font-size:14px">Endless cases solved: ${stats.endless}</p>`:''}`}
   $('mBody').innerHTML=h;
   if($('shareCard')){const n=starsOf(st);$('shareCard').innerHTML=`<p class="ct">Mystique ${endless?(extreme?'Endless Extreme':'endless'):extreme?'Extreme #'+(play+1):'#'+(play+1)}</p><p class="cs">${esc(C.title)} · ${endless?when(st.playedAt||Date.now()):dateOf(play)}</p><div class="cst">${'★'.repeat(n)}<span style="color:var(--line)">${'★'.repeat(5-n)}</span></div><p class="cr">${RANKS[n]} · ${fmt(elapsed())}</p><div class="cj">${journey()||'✅'}</div><div class="cl">${esc(caseLink().replace('https://',''))}</div>`}
   $('shareBtn').hidden=!(done&&kind==='result'&&!!navigator.share);
@@ -1290,11 +1339,19 @@ function openModal(kind){
   {const tz=$('teaser');tz.hidden=!(kind==='result'&&done&&!endless&&!extreme&&play===day);if(!tz.hidden)tz.innerHTML=`Tomorrow: <b>${esc(caseFor(day+1).title)}</b>`}
   $('closeBtn').textContent=kind==='help'?"Let's go":'Close';
   $('lgBtn').hidden=!(LEAGUE&&kind==='result'&&done&&!endless&&play===day);
+  if(kind!=='sus')susI=-1;$('modal').classList.toggle('sheet',kind==='sus');$('closeBtn').textContent=kind==='sus'?'Back to the scene':$('closeBtn').textContent;
   $('modal').hidden=false;if(kind==='league'&&LEAGUE)leagueLoad();const pn=document.querySelector('.panel');pn.scrollTop=0;try{$('closeBtn').focus({preventScroll:true})}catch(e){}
 }
 $('mBody').addEventListener('input',e=>{if(e.target.id==='profName'){prof.name=e.target.value.slice(0,20);save();render()}});
 let installEv=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e});
 $('mBody').addEventListener('click',async e=>{
+  {const t=e.target.closest('[data-sask],[data-srule],[data-sflag],[data-stok],[data-sacc]');if(t&&susI>=0&&!st.done){const i=susI,d=t.dataset;
+    if(d.sask!=null){if(!st.asked.includes(i))st.asked.push(i);sfx('clue')}
+    else if(d.srule!=null){st.ruled=st.ruled.includes(i)?st.ruled.filter(x=>x!==i):[...st.ruled,i];st.flag=(st.flag||[]).filter(x=>x!==i);if(st.ruled.includes(i)&&sel===i)sel=-1;sfx('tap')}
+    else if(d.sflag!=null){st.flag=st.flag||[];st.flag=st.flag.includes(i)?st.flag.filter(x=>x!==i):[...st.flag,i];st.ruled=st.ruled.filter(x=>x!==i);sfx('tap')}
+    else if(d.stok!=null){tokI=i;$('mBody').innerHTML=tokenHTML(i);$('modal').classList.remove('sheet');sfx('tap');return}
+    else if(d.sacc!=null){sel=i;susI=-1;$('modal').hidden=true;render();$('accuseBtn').click();return}
+    save();render();$('mBody').innerHTML=susHTML(i);return}}
   {const tq=e.target.closest('[data-tq]');if(tq){tokI=+tq.dataset.tq;$('mBody').innerHTML=tokenHTML(tokI);sfx('tap');return}
    const tk=e.target.closest('[data-tk]');if(tk&&!st.qa&&!st.done&&tokI>=0){const s=C.sus[tokI],qs=[...(s.q?[s.q[0]]:[]),QN],q=qs[+tk.dataset.tk];
      st.qa={i:tokI,q,a:q===QN?noticeAns(tokI):s.q[1]};if(!st.asked.includes(tokI))st.asked.push(tokI);save();$('modal').hidden=true;sfx('clue');render();
