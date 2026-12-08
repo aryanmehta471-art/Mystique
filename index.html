@@ -1080,7 +1080,7 @@ const loadDay=d=>{const g=ls.get('mystique-d'+d,null);if(g)return g;const old=ls
 const save=()=>{ls.set(endless?(extreme?'mystique-endless-x':'mystique-endless'):extreme?'mystique-x'+play:'mystique-d'+play,st);ls.set('mystique-stats',stats);ls.set('mystique-profile',prof)};
 const isPractice=()=>endless||play!==day;
 function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
-const maxG=()=>st&&st.x?2:(endless||play>=5)?1:MAXG;
+const maxG=()=>st&&st.x?2:(st&&st.g)||1; // daily = 1 guess; st.g lets a game started under the old rules keep one last guess
 const left=()=>maxG()-st.wrong.length;
 const xFor=d=>d<5?genX(d*104729+7,d+5):genX2(d*104729+7,d+5,d+1);
 const TITLEW=['Dr','Mr','Mrs','Ms','Miss','Lord','Lady','Aunt','Uncle','Mayor','Coach','Chef','Sir','Professor','Captain','Councillor'];
@@ -1110,6 +1110,7 @@ const when=ts=>new Date(ts).toLocaleString('en-GB',{weekday:'short',day:'numeric
 const todayLabel=()=>new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
 
 function render(){
+  if(st&&!st.x&&!st.done&&st.wrong.length&&!st.g)st.g=Math.min(MAXG,st.wrong.length+1);
   if($('modal').hidden)susI=-1;
   $('caseNo').textContent=endless?(extreme?'Endless Extreme':'Endless case'):extreme?`Extreme #${play+1} · ${dateOf(play)}`:`Case #${play+1} · ${dateOf(play)}`;
   document.body.classList.toggle('xmode',extreme);$('practice').classList.toggle('xbar',extreme);$('helpTools').hidden=extreme;
