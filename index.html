@@ -89,6 +89,11 @@ h3 span{font-size:14px;color:var(--soft);font-weight:700}
 .nm{font-weight:800;font-size:16px;line-height:1.2}
 .rl{font-size:13px;color:var(--soft);font-weight:700;margin-bottom:6px}
 .q{font-size:14px;line-height:1.45;font-style:italic}
+.qa{font-size:14px;line-height:1.45;margin-top:6px;padding:8px 10px;border-radius:12px;background:var(--butter);color:#1f1a17;animation:pop .4s ease-out}
+.qa b{display:block;font-size:12px}
+.qlist{display:grid;gap:8px;margin:12px 0}
+.qlist button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px;text-align:left;font:800 15px "Nunito";cursor:pointer;min-height:48px}
+.qlist button small{display:block;font-weight:600;font-size:13px;color:var(--soft)}
 .fu{font-size:14px;line-height:1.45;font-style:italic;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);animation:pop .4s ease-out}
 .minis{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:10px}
 .mini{font:800 13px "Nunito";border:0;border-radius:999px;padding:7px 12px;min-height:38px;cursor:pointer;background:var(--bg);color:var(--ink)}
@@ -294,6 +299,7 @@ footer{color:var(--soft);font-size:13px;text-align:center;padding-block:24px}
   <div class="tools" id="helpTools">
     <button class="pill p-butter" id="moreBtn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.5 12.5l5 5" stroke-linecap="round"/></svg>Reveal a clue <small class="cost">−1★</small></button>
     <button class="pill p-soft" id="nudgeBtn"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a6 6 0 0 0-3.5 10.9V15h7v-2.1A6 6 0 0 0 10 2z"/><rect x="7" y="16" width="6" height="2" rx="1"/></svg>Get a nudge <small class="cost">−1★</small></button>
+    <button class="pill p-ink" id="tokBtn"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm0 12.6a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zM10 4.5c1.9 0 3.3 1.2 3.3 2.9 0 1.3-.8 2-1.7 2.6-.7.5-.9.8-.9 1.4v.4H9.2v-.5c0-1.1.4-1.7 1.3-2.3.7-.5 1.1-.8 1.1-1.5 0-.8-.7-1.3-1.6-1.3-.9 0-1.6.5-1.8 1.4L6.6 7.4C7 5.6 8.3 4.5 10 4.5z"/></svg><span id="tokTx">Question token</span> <small class="cost">free, once</small></button>
   </div>
 
   <h3>The line-up <span id="noteTx">Tap someone to pick them</span></h3>
@@ -376,59 +382,59 @@ clues:["The radio station confirms Bernard was live in their studio across town 
 culprit:1,key:2,how:"Felix was the student practising on the violin, so he knew the code. He took it at about 4:10, hid it in his bag and only reached the library at 4:24. Ms Duarte was in front of 20 students the whole time."},
 
 {title:"Trouble on the Night Train",where:"The sleeper train from Paris to Vienna",story:"Somewhere in the Alps, a passenger in Compartment 7 woke up to find her passport gone. The train's lights had failed for a while in a long tunnel, and someone used the dark.",crime:"The passport was stolen in the tunnel, between 1:10 and 1:25 am.",
-sus:[{n:"Mira Solberg",r:"Newlywed passenger",s:"My husband and I were asleep. We're far too happy to steal anything.",f:"We got married yesterday! There's still confetti in my hair.",l:S("#f4d3bb",1,"#e0b860","#c8102e","none")},
-{n:"Olek Nowak",r:"Train conductor",s:"I was up front, on the radio to the signal box. Tunnels are busy.",f:"In a tunnel I have to report in every few minutes. It's the rules.",l:S("#e8b98f",0,"#4a3426","#24435a","none")},
-{n:"Juno Adeyemi",r:"Backpacker",s:"I couldn't sleep, so I was playing cards in the dining car.",f:"I won three games in a row. Ask the others, they were furious.",l:S("#7a4b2e",2,"#0f0b0a","#e07a2f","none")},
-{n:"Raymond Fisk",r:"Businessman",s:"I was stuck in my own compartment! The door jammed.",f:"I banged on that door for ages. Nobody came until half past one.",l:S("#f1c9a5",3,"#000","#2b2520","glasses")}],
-clues:["Three other passengers say Juno was playing cards with them in the dining car until 1:40 am.","Raymond's door really was jammed. Olek had to force it open for him at 1:30 am.","The signal box radio log has Olek's voice every few minutes from 1:05 to 1:30 am, all from the driver's cab at the front.","Gold wedding confetti was found on the corridor carpet, right outside Compartment 7.","The passport turned up the next morning, tucked inside a brochure for a Vienna honeymoon hotel."],
-culprit:0,key:3,how:"Mira was still covered in wedding confetti, and it fell on the carpet as she slipped into Compartment 7 in the dark. She hid the passport in her own honeymoon brochure. Olek, Juno and Raymond were all stuck somewhere else."},
+sus:[{n:"Mira Solberg",r:"Newlywed passenger",s:"My husband and I were asleep. We're far too happy to steal anything.",f:"We got married yesterday! We're off to Vienna for the honeymoon.",q:["Did you hear anything in the night?","Banging. Someone hammered on a door for ages before half past one. It kept my husband awake."],l:S("#f4d3bb",1,"#e0b860","#c8102e","none")},
+{n:"Olek Nowak",r:"Train conductor",s:"I was up front, on the radio to the signal box. Tunnels are busy.",f:"In a tunnel I have to report in every few minutes. It's the rules.",q:["Who was awake in the night?","The card players in the dining car were noisy until nearly two. I asked them twice to keep it down."],l:S("#e8b98f",0,"#4a3426","#24435a","none")},
+{n:"Juno Adeyemi",r:"Backpacker",s:"I couldn't sleep, so I was playing cards in the dining car.",f:"I won three games in a row. Ask the others, they were furious.",q:["Did anyone walk past the dining car?","The conductor never came back our way. Every time I looked, his cab door at the front was shut."],l:S("#7a4b2e",2,"#0f0b0a","#e07a2f","none")},
+{n:"Raymond Fisk",r:"Businessman",s:"I was stuck in my own compartment! The door jammed.",f:"I banged on that door for ages. Nobody came until half past one.",q:["Did you see anyone in the corridor?","Through the little window in my door, yes. Someone went past just after one. All I saw was a flash of gold."],l:S("#f1c9a5",3,"#000","#2b2520","glasses")}],
+clues:["Raymond was once caught selling fake train tickets, years ago.","Three passengers say the backpacker never left their card game in the dining car until 1:40 am.","Raymond's door jammed at 12:50 am, when the train went over the points. The conductor had to force it open at 1:30 am.","The signal box radio log has the conductor's voice every few minutes from 1:05 to 1:30 am, all from the driver's cab at the front.","Gold confetti was found on the corridor carpet, right outside the compartment the passport was taken from."],
+culprit:0,key:4,how:"Juno, the backpacker, was at the card table, and Olek, the conductor, was on the radio up front the whole time. Raymond's door jammed at 12:50 and only opened at 1:30, after the theft, so his old ticket trouble was a red herring. That leaves the newlywed. Mira still had wedding confetti on her, and it fell on the carpet as she crept in for the passport."},
 
 {title:"The Night Swap",where:"The Greyford Museum of Art",story:"A famous painting, 'Harbour at Dawn', was found to be a fake. Someone swapped the real one for a near-perfect copy during the night, while the gallery alarm was switched off.",crime:"The swap happened on Tuesday night at 2 am, during a 9-minute alarm cut.",
-sus:[{n:"Hector Ruiz",r:"Night guard",s:"I was in the guard room watching the screens, same as every night.",f:"The screens went dark for a few minutes. I phoned it in straight away.",l:S("#b5825a",0,"#1a1412","#24435a","none")},
-{n:"Dr Aiyana Brooks",r:"Head curator",s:"I wasn't even in the city on Tuesday.",f:"I was giving a talk in Edinburgh. It went very well, thank you.",l:S("#8a5a3a",1,"#0f0b0a","#7b3fa0","glasses")},
-{n:"Celeste Wynn",r:"Rich art collector",s:"I've been abroad all month. I only heard the news today.",f:"I've always wanted that painting. But I'd buy it, not steal it.",l:S("#f4d3bb",2,"#c9a35a","#e07a2f","none")},
-{n:"Paolo Ferri",r:"Painting restorer",s:"I spent weeks cleaning that painting. I love it. Why would I steal it?",f:"Every crack, every brushstroke. I know that painting better than anyone.",l:S("#e8b98f",0,"#6a6a6a","#6b8f3a","glasses")}],
-clues:["Passport records show Celeste was abroad for the whole of the past month.","The fake copies tiny cracks you can only see with a magnifying glass. Whoever painted it studied the real one up close for weeks.","Dr Brooks gave a talk in Edinburgh on Tuesday evening, and her hotel there says she stayed the night.","The guard room camera runs on its own power. It shows Hector at his desk for all 9 minutes of the alarm cut.","Fresh paint in the same colours as the fake was found in the restoration studio, next to a timer wired to the alarm."],
-culprit:3,key:4,how:"Paolo had weeks alone with the painting while restoring it, long enough to copy every crack. He set a timer to cut the alarm and swapped the paintings at 2 am. Everyone else was away or on camera."},
+sus:[{n:"Hector Ruiz",r:"Night guard",s:"I was in the guard room watching the screens, same as every night.",f:"The screens went dark for a few minutes. I phoned it in straight away.",q:["How did the alarm cut out?","It didn't just fail. Someone who knew the system well switched it off for exactly nine minutes."],l:S("#b5825a",0,"#1a1412","#24435a","none")},
+{n:"Dr Aiyana Brooks",r:"Head curator",s:"I wasn't even in the city on Tuesday.",f:"I only joined the gallery last Monday. I've hardly had a chance to look at the painting yet.",q:["What do you know about the others?","Celeste rang me from Spain on Tuesday to ask about the painting. I could hear the sea behind her."],l:S("#8a5a3a",1,"#0f0b0a","#7b3fa0","glasses")},
+{n:"Celeste Wynn",r:"Rich art collector",s:"I've been abroad all month. I only heard the news today.",f:"I've always wanted that painting. But I'd buy it, not steal it.",q:["Who knew the painting best?","Whoever has worked with it longest, I suppose. Ask the staff how long they've been there."],l:S("#f4d3bb",2,"#c9a35a","#e07a2f","none")},
+{n:"Paolo Ferri",r:"Painting restorer",s:"I spent weeks cleaning that painting. I love it. Why would I steal it?",f:"Every crack, every brushstroke. I know that painting better than anyone.",q:["Who was in the gallery on Tuesday night?","Only the guard. I saw him at his desk through the guard room window when I left at six."],l:S("#e8b98f",0,"#6a6a6a","#6b8f3a","glasses")}],
+clues:["Passport records show Celeste was abroad for the whole of the past month.","Celeste once offered the gallery a fortune for the painting and was turned down.","The guard room camera runs on its own power. It shows the night guard at his desk for all 9 minutes of the alarm cut.","Dr Brooks gave her talk in Edinburgh at 7 pm on Tuesday. Edinburgh is about a five-hour drive away.","The fake copies tiny cracks you can only see with a magnifying glass. Whoever painted it had studied the real one up close for weeks."],
+culprit:3,key:4,how:"Celeste was abroad, and Hector, the night guard, was on camera the whole time. Dr Brooks could have driven back from Edinburgh by 2 am, but the fake needed weeks of close study, and she only joined the gallery last Monday. Only Paolo, the restorer, had spent weeks up close with the real painting. He painted the copy and swapped it during the alarm cut."},
 {title:"Blackout at the Gaming Final",where:"Northgate School gaming tournament",story:"Team Nova were one point from winning the school's gaming cup when the power to the stage suddenly cut out. Somebody had flipped the switch in the fuse box backstage, and the final had to be replayed.",crime:"The power was cut at exactly 3:40 pm.",
-sus:[{n:"Zoe Hart",r:"Rival player",s:"I was in the crowd watching. Sore loser? Me? Never.",f:"Fine, I wanted Team Nova to lose. But I'd never cheat to make it happen.",l:S("#e8b98f",1,"#a33b1e","#7b3fa0","none")},
-{n:"Marcus Webb",r:"Tournament host",s:"I was on stage with the microphone the whole time.",f:"I talked for an hour straight. My voice is completely gone.",l:S("#7a4b2e",0,"#0f0b0a","#e07a2f","none")},
-{n:"Ollie Grant",r:"Tech volunteer",s:"I was in the canteen fixing the Wi-Fi. It kept dropping out.",f:"My best mate is on the other team. Not that it matters. At all.",l:S("#f1c9a5",0,"#d8b25a","#2a5db0","glasses")},
-{n:"Ms Patel",r:"Teacher in charge",s:"I was at the front desk handing out wristbands.",f:"Hundreds of wristbands, and everyone had to sign for one. My hand still hurts.",l:S("#b5825a",2,"#1a1412","#2b9a7a","glasses")}],
-clues:["The livestream shows Marcus on stage, talking into the microphone, at 3:40 pm.","Zoe can be seen in the crowd on the livestream at 3:40 pm, waving a big homemade sign.","The fuse box backstage is kept locked. Only the tech team carry the key.","The wristband sign-up sheet has a new name signed every minute or two from 3:30 to 3:50 pm, all handed out by Ms Patel.","The canteen Wi-Fi box keeps a log. Nobody touched it after 3 pm."],
-culprit:2,key:2,how:"Ollie was on the tech team, so he had the fuse box key. He said he was fixing the canteen Wi-Fi, but its log shows nobody touched it. He cut the power at 3:40 because his best mate's team was about to lose."},
+sus:[{n:"Zoe Hart",r:"Rival player",s:"I was in the crowd watching. Sore loser? Me? Never.",f:"Fine, I wanted Team Nova to lose. But I'd never cheat to make it happen.",q:["Where was the tech team at 3:40?","No idea, I was watching the match. Ask whoever had the fuse box key."],l:S("#e8b98f",1,"#a33b1e","#7b3fa0","none")},
+{n:"Marcus Webb",r:"Tournament host",s:"I was on stage with the microphone the whole time.",f:"I talked for an hour straight. My voice is completely gone.",q:["Did you see anyone near the stage?","The teacher was at the front desk the whole time. I could see the wristband queue from the stage."],l:S("#7a4b2e",0,"#0f0b0a","#e07a2f","none")},
+{n:"Ollie Grant",r:"Tech volunteer",s:"I was in the canteen fixing the Wi-Fi. It kept dropping out.",f:"My best mate is on the other team. Not that it matters. At all.",q:["Was anyone acting oddly?","Zoe was. She waved that sign right in front of the camera all match."],l:S("#f1c9a5",0,"#d8b25a","#2a5db0","glasses")},
+{n:"Ms Patel",r:"Teacher in charge",s:"I was at the front desk handing out wristbands.",f:"Hundreds of wristbands, and everyone had to sign for one. My hand still hurts.",q:["Did anyone go backstage?","I was far too busy with wristbands to notice. The queue never stopped."],l:S("#b5825a",2,"#1a1412","#2b9a7a","glasses")}],
+clues:["The livestream shows the host on stage, talking into the microphone, at 3:40 pm.","Zoe told her friends that morning she'd 'do anything' to stop Team Nova winning.","The wristband sign-up sheet has a new name signed every minute or two from 3:30 to 3:50 pm, each one handed out by the teacher in charge.","The canteen Wi-Fi box keeps a log. Nobody touched it after 3 pm.","The fuse box backstage is kept locked. Only two people had a key today: the tournament host and the tech volunteer."],
+culprit:2,key:4,how:"The power was cut at the locked fuse box, and only the host and the tech volunteer had keys. Marcus, the host, was live on stage at 3:40. That leaves Ollie, who said he was fixing the canteen Wi-Fi, but the Wi-Fi box shows nobody touched it after 3 pm. Zoe's big talk was a red herring: she had no key. Ollie's best mate was on the other team."},
 
 {title:"The Great Panda Escape",where:"Whitby Wildlife Park, a sunny Sunday",story:"At lunchtime, Mei the red panda was found sitting at the top of an oak tree outside her enclosure. She was safe, but someone had opened her gate on purpose between 11:00 and 11:30 am.",crime:"The panda's gate was opened between 11:00 and 11:30 am.",
-sus:[{n:"Hannah Lowe",r:"Penguin keeper",s:"I was doing the 11 o'clock penguin show.",f:"The penguins were naughty today, but the crowd loved it.",l:S("#f4d3bb",1,"#d8b25a","#24435a","none")},
-{n:"Sid Varma",r:"Ice cream seller",s:"I was at my van all morning. It was a hot day!",f:"I sold 200 ice creams today. A new record!",l:S("#b5825a",0,"#1a1412","#c8102e","bow")},
-{n:"Grace Okafor",r:"Wildlife photographer",s:"I was in the bird hide, waiting to photograph an owl.",f:"Red pandas are so hard to photograph. They hide in their box all day.",l:S("#8a5a3a",2,"#0f0b0a","#6b8f3a","glasses")},
-{n:"Theo Banks",r:"Trainee keeper",s:"I was cleaning out the goat pen with a school group.",f:"Thirty children and twelve goats. Never again.",l:S("#e8b98f",0,"#5a2d1a","#2b9a7a","none")}],
-clues:["Hannah was on stage at the penguin show from 11:00 to 11:30 am, in front of a big crowd.","The school's teacher says Theo was in the goat pen with the children from 11:00 to 11:45 am.","A black camera lens cap was found in the grass right next to the panda's gate.","The ice cream van's till printed a sale every few minutes all morning, each one served by Sid.","The bird hide's sign-in book shows Grace left at 11:05 am and only came back at 11:35 am."],
-culprit:2,key:4,how:"Grace slipped out of the bird hide at 11:05 and opened Mei's gate, hoping the panda would climb a tree for the perfect photo. She dropped her lens cap by the gate. Everyone else was busy in front of other people."},
+sus:[{n:"Hannah Lowe",r:"Penguin keeper",s:"I was doing the 11 o'clock penguin show.",f:"The penguins were naughty today, but the crowd loved it.",q:["Did you see anyone near the pandas?","From the stage I could see the ice cream van. Sid had a queue the whole show."],l:S("#f4d3bb",1,"#d8b25a","#24435a","none")},
+{n:"Sid Varma",r:"Ice cream seller",s:"I was at my van all morning. It was a hot day!",f:"I sold 200 ice creams today. A new record!",q:["Who walked past your van?","Loads of people. A school group with a young keeper went by, all heading for the goats."],l:S("#b5825a",0,"#1a1412","#c8102e","bow")},
+{n:"Grace Okafor",r:"Wildlife photographer",s:"I was in the bird hide, waiting to photograph an owl.",f:"Red pandas are so hard to photograph. They hide in their box all day.",q:["What could you see from the hide?","The owl box and the path. A big crowd walked towards the penguin show just before eleven."],l:S("#8a5a3a",2,"#0f0b0a","#6b8f3a","glasses")},
+{n:"Theo Banks",r:"Trainee keeper",s:"I was cleaning out the goat pen with a school group.",f:"Thirty children and twelve goats. Never again.",q:["Who can open the panda gate?","All the keepers have a key, me included. But anyone could reach over and lift the latch."],l:S("#e8b98f",0,"#5a2d1a","#2b9a7a","none")}],
+clues:["The penguin keeper was on stage at the penguin show from 11:00 to 11:30 am, in front of a big crowd.","Sid's ice cream van is parked right next to the panda enclosure.","The school's teacher says the trainee keeper was in the goat pen with the children from 11:00 to 11:45 am.","The ice cream van's till printed a sale every few minutes all morning, each one served by Sid.","The bird hide's sign-in book shows only one person left it that morning. They went out at 11:05 am and came back at 11:35 am."],
+culprit:2,key:4,how:"Hannah was on stage, Theo was in the goat pen with thirty children, and Sid's till shows he served customers all morning. His van being next to the pandas was a red herring. Grace said she was in the bird hide, but the sign-in book shows the only person in there slipped out from 11:05 to 11:35, right when the gate was opened. Grace let the panda out to get her perfect photo."},
 
 {title:"The Missing Wedding Rings",where:"Larkfield Barn, on a summer wedding day",story:"An hour before the wedding, the best man reached into his jacket for the rings and found the box empty. The jacket had been hanging in the dressing room.",crime:"The rings were taken from the dressing room between 1:00 and 1:20 pm.",
-sus:[{n:"Ellie Shaw",r:"Bridesmaid",s:"I was having my hair done. It took forever.",f:"Seventy hairpins. I counted.",l:S("#f3d2b0",1,"#d8b25a","#c8102e","none")},
-{n:"Danny Price",r:"Best man",s:"They were in my jacket! I'd never lose them.",f:"I was posing by the lake for ages. My face hurts from smiling.",l:S("#d9a77c",0,"#3b2416","#2b2520","bow")},
-{n:"Carlos Mendes",r:"Wedding DJ",s:"I was setting up the speakers in the barn.",f:"Setting up takes ages. Cables everywhere. Very busy.",l:S("#c98d63",3,"#000","#2a5db0","glasses")},
-{n:"Aunt Judy",r:"The bride's aunt",s:"I was in the garden, arranging the flowers.",f:"I could see the dressing room window from the flower beds, you know.",l:S("#f4d3bb",2,"#c9c4c0","#7b3fa0","glasses")}],
-clues:["The hairdresser says Ellie sat in her chair from 12:45 until 1:30 pm.","The wedding planner filmed Aunt Judy arranging flowers in the garden from 1:00 to 1:20 pm.","The photographer took over 80 photos of Danny at the lake between 12:50 and 1:30 pm.","The wedding planner says the speakers in the barn were all set up and tested by 12:30 pm.","Aunt Judy says she saw only one person go into the dressing room: \"the music man\", at about 1:10 pm."],
-culprit:2,key:4,how:"Carlos finished setting up by 12:30, so he had nothing to do. At about 1:10 he slipped into the dressing room and took the rings from Danny's jacket. Aunt Judy saw him through the window. The rings turned up in his speaker case."},
+sus:[{n:"Ellie Shaw",r:"Bridesmaid",s:"I was having my hair done. It took forever.",f:"Seventy hairpins. I counted.",q:["Did anyone come into the hair room?","Only the photographer, asking where Danny was. They were off to the lake together."],l:S("#f3d2b0",1,"#d8b25a","#c8102e","none")},
+{n:"Danny Price",r:"Best man",s:"They were in my jacket! I'd never lose them.",f:"I was posing by the lake for ages. My face hurts from smiling.",q:["When did you last see the rings?","At midday, in my jacket in the dressing room. I took the jacket off for the lake photos."],l:S("#d9a77c",0,"#3b2416","#2b2520","bow")},
+{n:"Carlos Mendes",r:"Wedding DJ",s:"I was setting up the speakers in the barn.",f:"Setting up takes ages. Cables everywhere. Very busy.",q:["Who could see the dressing room?","The garden looks right onto it. Anyone doing the flowers had a perfect view."],l:S("#c98d63",3,"#000","#2a5db0","glasses")},
+{n:"Aunt Judy",r:"The bride's aunt",s:"I was in the garden, arranging the flowers.",f:"I could see the dressing room window from the flower beds, you know.",q:["Were the speakers ready?","Oh yes. I heard them being tested before half past twelve. Very loud."],l:S("#f4d3bb",2,"#c9c4c0","#7b3fa0","glasses")}],
+clues:["The hairdresser says the bridesmaid sat in her chair from 12:45 until 1:30 pm.","Danny had to borrow money from the groom last month.","The wedding planner filmed Aunt Judy arranging flowers in the garden from 1:00 to 1:20 pm.","The photographer took over 80 photos of the best man at the lake between 12:50 and 1:30 pm.","From the flower beds, Aunt Judy saw only one person go into the dressing room, at about 1:10 pm: \"the music man\"."],
+culprit:2,key:4,how:"Ellie was in the hairdresser's chair, Danny was posing for photos at the lake, and Aunt Judy was filmed in the garden. Danny's money trouble was a red herring. From the flower beds, Judy saw \"the music man\" slip into the dressing room at 1:10. That's Carlos, the DJ, who claimed he was busy setting up speakers."},
 
 {title:"The Ghost of Blackwood Castle",where:"Blackwood Castle, on a spooky ghost tour night",story:"At 8 pm, a glowing white ghost floated along the top of the castle tower. Visitors screamed, and the video went viral. But ghosts aren't real, so who was under the sheet?",crime:"The ghost walked the tower from 8:00 to 8:10 pm.",
-sus:[{n:"Lord Fenwick",r:"Castle owner",s:"Ghosts are good for business, but I'd never fake one.",f:"I was at the village dinner all evening. The soup was cold.",l:S("#f1c9a5",3,"#000","#3d2a6b","bow")},
-{n:"Nina Cole",r:"Tour guide",s:"I was leading the 8 o'clock tour down in the dungeon.",f:"The dungeon tour is the best one. People love the rats. The fake ones.",l:S("#e8b98f",1,"#5a2d1a","#2b9a7a","none")},
-{n:"Rob Steele",r:"Gift shop manager",s:"I was counting the money in the gift shop till.",f:"We've just had 500 'I saw the ghost' mugs made. Lucky timing, really.",l:S("#d9a77c",0,"#4a3426","#e07a2f","glasses")},
-{n:"Ivy Marsh",r:"TV ghost hunter",s:"I was filming in the great hall, waiting for the ghost to appear.",f:"I've hunted ghosts for 15 years. I've never actually seen one.",l:S("#f4d3bb",2,"#0f0b0a","#2b2520","none")}],
-clues:["Nina's tour group of 15 people all say she was with them in the dungeon from 7:45 to 8:30 pm.","Lord Fenwick was at a dinner in the village with 40 other guests until 10 pm.","A white sheet covered in glow-in-the-dark paint was found stuffed behind the gift shop's back door.","Ivy's TV camera filmed her in the great hall without a break from 7:30 to 9 pm.","The gift shop till keeps a record. It wasn't opened at all between 7:50 and 8:20 pm."],
-culprit:2,key:4,how:"Rob was never counting the till. He threw on a glowing sheet, walked the tower at 8 pm, then hid the sheet behind his shop. A famous ghost means his 500 ghost mugs would sell out."},
+sus:[{n:"Lord Fenwick",r:"Castle owner",s:"Ghosts are good for business, but I'd never fake one.",f:"I was at the village dinner all evening. The soup was cold.",q:["Who works late at the castle?","The guide runs the evening tours, and the shop stays open until nine for the tour crowds."],l:S("#f1c9a5",3,"#000","#3d2a6b","bow")},
+{n:"Nina Cole",r:"Tour guide",s:"I was leading the 8 o'clock tour down in the dungeon.",f:"The dungeon tour is the best one. People love the rats. The fake ones.",q:["Did you hear anything from the dungeon?","Footsteps on the tower stairs, right above us, just before eight. My group thought it was the ghost!"],l:S("#e8b98f",1,"#5a2d1a","#2b9a7a","none")},
+{n:"Rob Steele",r:"Gift shop manager",s:"I was counting the money in the gift shop till.",f:"We've just had 500 'I saw the ghost' mugs made. Lucky timing, really.",q:["Who wanted a ghost most?","That TV lady, surely. Her whole show depends on it."],l:S("#d9a77c",0,"#4a3426","#e07a2f","glasses")},
+{n:"Ivy Marsh",r:"TV ghost hunter",s:"I was filming in the great hall, waiting for the ghost to appear.",f:"I've hunted ghosts for 15 years. I've never actually seen one.",q:["Did your camera catch anything?","Only the great hall. But my sound man heard the tower door creak at 7:58."],l:S("#f4d3bb",2,"#0f0b0a","#2b2520","none")}],
+clues:["Lord Fenwick was at a dinner in the village with 40 other guests until 10 pm.","Ivy's ghost-hunting show will be cancelled unless she films a real ghost this year.","The 8 o'clock dungeon tour group, all 15 of them, say their guide never left them from 7:45 to 8:30 pm.","Ivy's TV camera filmed her in the great hall without a break from 7:30 to 9 pm.","The gift shop till keeps a record. It wasn't opened at all between 7:50 and 8:20 pm."],
+culprit:2,key:4,how:"Lord Fenwick was at the village dinner, Nina, the guide, was with her tour group, and Ivy's own camera filmed her in the great hall. Ivy's show trouble was a red herring. Rob said he was counting the gift shop till, but it wasn't opened between 7:50 and 8:20. He was up the tower in a glowing sheet, and he'd just had 500 'I saw the ghost' mugs made."},
 
 {title:"The Stolen Christmas Star",where:"Hollybrook town square, during the winter market",story:"On Thursday morning, the town woke up to find the big golden star missing from the top of the Christmas tree. The tree is 12 metres tall, so whoever took it needed help to get up there.",crime:"The star was taken between 9:00 and 10:00 pm.",
-sus:[{n:"Mayor Pippa Lane",r:"Town mayor",s:"I switched the lights on at 6, then went home.",f:"The switch-on was lovely. The choir sang beautifully.",l:S("#f1c9a5",1,"#a33b1e","#8a1730","glasses")},
-{n:"Gus Hale",r:"Decorations stall holder",s:"I packed up my stall at 8 and went to the pub.",f:"Business is slow this year. Nobody wants plain old baubles.",l:S("#e8b98f",3,"#000","#6b8f3a","none")},
-{n:"Freya North",r:"Council electrician",s:"I haven't been up that tree since I put the lights on Monday.",f:"I'm the only one who's supposed to use the lift. Supposed to.",l:S("#c98d63",1,"#1a1412","#e07a2f","none")},
-{n:"Kai Robson",r:"Ice rink helper",s:"I was driving the ice-cleaning machine until 10.",f:"Driving that machine is the best part of the job.",l:S("#7a4b2e",0,"#0f0b0a","#2a5db0","none")}],
-clues:["The town hall camera shows the mayor's car leaving at 6:15 pm, and her neighbour saw her at home all evening.","The ice-cleaning machine records who drives it. Kai drove it from 9:00 to 10:00 pm.","Reaching the star needs the cherry-picker lift. Its key hangs in the market office, and only stall holders and the electrician can get in there.","Freya's van tracker shows she was fixing lights in another town, 50 miles away, all evening.","The pub landlord says Gus didn't arrive at 8. He came in at 10:15 pm, with frost on his hat and a big bag."],
-culprit:1,key:4,how:"Gus took the lift key from the market office, rode the cherry-picker up at about 9:30 and took the star. He was hoping to sell copies of 'the famous missing star'. He only reached the pub at 10:15, covered in frost."},
+sus:[{n:"Mayor Pippa Lane",r:"Town mayor",s:"I switched the lights on at 6, then went home.",f:"The switch-on was lovely. The choir sang beautifully.",q:["Who can get into the market office?","Only the stall holders and the council electrician have the code. I don't even know it myself."],l:S("#f1c9a5",1,"#a33b1e","#8a1730","glasses")},
+{n:"Gus Hale",r:"Decorations stall holder",s:"I packed up my stall at 8 and went to the pub.",f:"Business is slow this year. Nobody wants plain old baubles.",q:["Who uses the lift?","Freya, mostly. But she's been working away all week."],l:S("#e8b98f",3,"#000","#6b8f3a","none")},
+{n:"Freya North",r:"Council electrician",s:"I haven't been up that tree since I put the lights on Monday.",f:"I'm the only one who's supposed to use the lift. Supposed to.",q:["When did you last use the lift?","On Monday. I left it parked behind the market, with the key back on its hook."],l:S("#c98d63",1,"#1a1412","#e07a2f","none")},
+{n:"Kai Robson",r:"Ice rink helper",s:"I was driving the ice-cleaning machine until 10.",f:"Driving that machine is the best part of the job.",q:["Did you see anything from the rink?","The tree was lit until about nine. Then the top went dark, and I thought a bulb had blown."],l:S("#7a4b2e",0,"#0f0b0a","#2a5db0","none")}],
+clues:["The town hall camera shows the mayor's car leaving at 6:15 pm, and her neighbour saw her at home all evening.","Kai was heard saying the star would look great on his bedroom wall.","Reaching the star needs the cherry-picker lift. Its key hangs in the market office, and only stall holders and the electrician can get in there.","Freya's van tracker shows she was fixing lights in another town, 50 miles away, all evening.","The landlord says nobody came into the pub between 7:30 and 10 pm. It was the quietest night of the year."],
+culprit:1,key:4,how:"Only stall holders and the electrician could get the lift key, which rules out Kai and the mayor. Kai's comment was a red herring. Freya was 50 miles away. Gus said he went to the pub at 8, but the landlord says nobody came in between 7:30 and 10. Gus used the lift to take the star."},
 {title:"The Advent Calendar Raid",where:"Greenhill Primary School staffroom",story:"The staff's giant chocolate advent calendar had every single door ripped open and every chocolate eaten. It happened at lunchtime, while the staffroom was empty.",crime:"The chocolates were eaten between 12:15 and 12:45 pm.",
 sus:[{n:"Mr Doyle",r:"Year 6 teacher",s:"I was marking books in my classroom all lunch.",f:"I do love a bit of chocolate. Who doesn't? I skipped breakfast today, actually.",l:S("#f1c9a5",0,"#a33b1e","#24435a","glasses")},
 {n:"Jamie Fletcher",r:"Staffroom monitor, Year 6",s:"I'm the staffroom monitor, but I wasn't even in there at lunch!",f:"I helped in the library. It was really boring, to be honest.",l:S("#d9a77c",0,"#3b2416","#e07a2f","none")},
@@ -828,6 +834,95 @@ function genX(seed,si){
     how:`The alarm shows the theft at exactly ${tm(t)}. Only the ${T.staffWord} and ${V3.first} could open the door. ${S3.first} and ${V3.first} were both seen somewhere else at ${tm(t)}, which leaves ${S2.first} and ${cu.first}. ${S2.first}'s row about pay was a red herring: the ${trace} matched only ${cu.first} and ${V1.first}, and ${V1.first} couldn't get through the door. So it was ${cu.n}.`};
 }
 
+/* Extreme generator v2 (from day 6): five different kinds of puzzle, rotating by day so no two days in a row work the same way.
+   0 trace on the stand · 1 three details (mud + left hand + alibi) · 2 the time window · 3 roles and a lie · 4 who knew the new code.
+   Each clue carries a keep-set (who is still possible if it's true); the keep-sets always meet in exactly one person. */
+function genX2(seed,si,tp){
+  let s=Math.floor(seed)|0;s=Math.imul(s^s>>>16,0x45d9f3b);s=Math.imul(s^s>>>16,0x45d9f3b);s=((s^s>>>16)>>>0)%2147483646+1;
+  const R=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<9;i++)R();
+  const pk=a=>a[Math.floor(R()*a.length)];
+  const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const cap=t=>t[0].toUpperCase()+t.slice(1),an=w=>/^[aeiou]/i.test(w)?'an':'a';
+  const T=SETTINGS[si%SETTINGS.length],item=pk(T.items),rooms=sh(T.rooms),staff=sh(T.staff),guests=sh(T.guests),firsts=sh(FIRST),lasts=sh(LAST),wit=sh(T.wit);
+  const tm=m=>{m=((m%1440)+1440)%1440;const h=Math.floor(m/60),mm=m%60;return `${(h%12)||12}:${String(mm).padStart(2,'0')} ${h<12?'am':'pm'}`};
+  const t=pk(T.hours)*60+pk([0,10,20,30,40])+pk([0,5]);
+  tp=((tp%5)+5)%5;
+  const nStaff=tp===3?4:3;
+  const roles=[...staff.slice(0,nStaff),...guests.slice(0,6-nStaff)];
+  const P=roles.map((r,i)=>({first:firsts[i],n:`${firsts[i]} ${lasts[i]}`,role:r,r:`${r} · ${i<nStaff?'staff':'visitor'}`,room:rooms[i],staff:i<nStaff}));
+  const calm=sh(CALM);
+  P.forEach((p,i)=>{p.s=pk(SAYS)(p.room);p.f=(i<2?R()<.5:R()<.3)?pk(SHIFTY)(p.room):calm[i%calm.length];p.l={skin:pk(SKIN),hair:Math.floor(R()*4),hairC:pk(HAIRC),shirt:pk(SHIRT),acc:pk(['none','none','glasses','bow'])}});
+  const ALL=[0,1,2,3,4,5],not=(...x)=>ALL.filter(i=>!x.includes(i));
+  const I=item.replace(/(^|\s)\w/g,x=>x.toUpperCase());
+  const herr=(a,b,c)=>({
+    h1:[`${P[a].first} was heard complaining about money earlier that day.`,ALL],
+    h2:[`${P[b].first} was seen hanging around near ${T.scene} at ${tm(t-50)}, staring at the ${item}.`,ALL],
+    h3:[`${P[c].first} told a friend last week: "I'd love to own something like that ${item} one day."`,ALL]});
+  let c,key,how,title,crime=`The ${item} disappeared some time between ${tm(t-60)} and ${tm(t+60)}.`;
+  const [A,B,C2,D,E,F]=P;
+  if(tp===0){const tr=pk(TRACES);
+    c={al:[`The alarm log shows the door to ${T.scene} opened at exactly ${tm(t)}. That is when the ${item} was taken.`,ALL],
+      ac:[`The door only opens with ${an(T.key)} ${T.key}. All ${T.staffWord} carry one, and ${F.first}, a visitor, was lent a spare for the day. Nobody else could get in.`,[0,1,2,5]],
+      tr:[`Fresh ${tr} was found on the empty stand. Only two people had ${tr} on their hands today: ${A.first} and ${D.first}.`,[0,3]],
+      s3:[`${cap(wit[0])} was with ${C2.first} in ${C2.room} from ${tm(t-5)} until ${tm(t+40)}.`,not(2)],
+      v3:[`${T.record} shows ${F.first} in ${F.room} from ${tm(t-20)} until ${tm(t+15)}.`,not(5)],
+      s2:[`${cap(wit[1])} saw ${B.first} in ${B.room} from ${tm(t-60)} until ${tm(t-25)}. Nobody saw ${B.first} again until ${tm(t+30)}.`,ALL],
+      cu:[`${cap(wit[2])} saw ${A.first} arrive in ${A.room} at ${tm(t+12)}. Before that, nobody remembers seeing ${A.first} for half an hour.`,ALL],
+      ...herr(1,4,3)};key='tr';title=`The ${I} ${pk(['Mystery','Heist','Puzzle','Affair'])}`;
+    how=`The alarm shows the theft at exactly ${tm(t)}. Only the ${T.staffWord} and ${F.first} could open the door. ${C2.first} and ${F.first} were somewhere else at ${tm(t)}, which leaves ${B.first} and ${A.first}. The ${tr} matched only ${A.first} and ${D.first}, and ${D.first} couldn't get through the door. So it was ${A.n}.`}
+  else if(tp===1){
+    c={cam:[`The camera above the ${item} cut out at exactly ${tm(t)} for four minutes. When it came back on, the ${item} was gone.`,ALL],
+      mud:[`It had poured with rain, and the thief left a muddy footprint by the stand. Only four people had been outside in the last hour: ${sh([A,B,C2,D]).map(p=>p.first).join(', ').replace(/, ([^,]*)$/,' and $1')}.`,[0,1,2,3]],
+      left:[`The glass case has one fresh smudge, on the left of the catch, made by a left hand. Of the six, only ${sh([A,C2,E]).map(p=>p.first).join(', ').replace(/, ([^,]*)$/,' and $1')} are left-handed.`,[0,2,4]],
+      ali:[`${cap(wit[0])} was talking to ${C2.first} in ${C2.room} from ${tm(t-20)} until ${tm(t+20)}.`,not(2)],
+      smk:[`${B.first} was outside on their own, getting soaked in the rain, until ${tm(t-5)}. Nobody saw where ${B.first} went next.`,ALL],
+      fs:[`${T.record} shows ${F.first} in ${F.room} from ${tm(t-30)} until ${tm(t+10)}.`,not(5)],
+      cat:[`The case opens with a push-catch, not a key. Anyone who knew the trick could open it in seconds.`,ALL],
+      ...herr(3,4,1)};key='left';title=`The ${pk(['Left-Handed','Rainy Day','Muddy Footprint'])} ${pk(['Mystery','Case','Puzzle'])}`;
+    how=`Put the details together. The muddy footprint means the thief had been outside: ${A.first}, ${B.first}, ${C2.first} or ${D.first}. The smudge means they were left-handed: ${A.first}, ${C2.first} or ${E.first}. Only ${A.first} and ${C2.first} fit both, and ${C2.first} was with ${wit[0]} when the camera cut out. ${B.first} was soaked and unseen, but right-handed. So it was ${A.n}.`}
+  else if(tp===2){
+    const t0=t-15;crime=`The ${item} vanished some time during the evening.`;
+    c={ls:[`${cap(wit[0])} walked past ${T.scene} at ${tm(t0)} and saw the ${item} still in its place.`,ALL],
+      gn:[`At ${tm(t)}, ${wit[1]} found the ${item} gone. So it was taken between ${tm(t0)} and ${tm(t)}.`,ALL],
+      cu:[`${cap(wit[2])} saw ${A.first} in ${A.room} until ${tm(t-25)}, and again from ${tm(t+5)}.`,ALL],
+      b:[`Nobody saw ${B.first} between ${tm(t-55)} and ${tm(t-20)}. After that, ${B.first} was in ${B.room} with ${wit[3]||wit[0]} until ${tm(t+30)}.`,not(1)],
+      c:[`${C2.first} was in ${C2.room} from ${tm(t-45)} until ${tm(t+1)}, then left on their own. Nobody knows where they went next.`,not(2)],
+      d:[`${T.record} shows ${D.first} in ${D.room} from ${tm(t-30)} until ${tm(t+20)}.`,not(3)],
+      e:[`${E.first} sat with ${wit[1]} in ${E.room} from ${tm(t-20)} until ${wit[1]} left at ${tm(t-2)}. The camera in ${E.room} then shows ${E.first} still at the same table until ${tm(t+25)}.`,not(4)],
+      f:[`${F.first}'s car left the car park at ${tm(t-45)} and didn't come back until ${tm(t+40)}.`,not(5)],
+      ...herr(2,5,1)};delete c.h3;key='ls';title=`The ${pk(['Fifteen Minute','Ticking Clock','Narrow Window'])} ${pk(['Mystery','Puzzle','Case'])}`;
+    how=`The ${item} was seen at ${tm(t0)} and found gone at ${tm(t)}, so only those fifteen minutes matter. ${B.first}'s gap was earlier and ${C2.first}'s came after. ${D.first}, ${F.first} and ${E.first} are all accounted for. Only ${A.n} was missing for the whole window.`}
+  else if(tp===3){
+    A.s=`I was in ${A.room} the whole time. On my own, but I was there.`;
+    B.s=`I was ${pk(['heading upstairs','going to fetch something from upstairs','on my way to the top floor'])} when it happened. I had nothing to do with it.`;
+    c={al:[`The door to ${T.scene} was unlocked with ${an(T.key)} ${T.key} at ${tm(t)}.`,ALL],
+      ac:[`Only ${T.staffWord} carry ${an(T.key)} ${T.key}. Visitors can't get through that door.`,[0,1,2,3]],
+      lift:[`The lift got stuck between floors from ${tm(t-10)} until ${tm(t+15)}. The engineer freed two people: ${wit[0]} and the ${B.role.toLowerCase()}.`,not(1)],
+      cam:[`${T.record} shows ${C2.first} in ${C2.room} for the whole hour around ${tm(t)}.`,not(2)],
+      call:[`${D.first}'s phone shows a video call that started at ${tm(t-12)} and lasted twenty minutes. The other caller saw ${D.first} in ${D.room} the whole time.`,not(3)],
+      lie:[`${cap(A.room)} was locked for a deep clean from ${tm(t-30)} until ${tm(t+30)}. Nobody could have been inside.`,ALL],
+      fl:[`Nothing else in ${T.scene} was touched. The thief knew exactly what they wanted.`,ALL],
+      ...herr(4,5,2)};key='lift';title=`The ${pk(['Stuck Lift','Locked Room','Deep Clean'])} ${pk(['Mystery','Affair','Case'])}`;
+    how=`Only the ${T.staffWord} could open the door: ${A.first}, ${B.first}, ${C2.first} and ${D.first}. The ${B.role.toLowerCase()} in the stuck lift was ${B.first}. ${C2.first} was on camera and ${D.first} was on a video call. That leaves ${A.n}, who said they were in ${A.room}, but it was locked for cleaning.`}
+  else{
+    const nm=sh([A,B,C2]).map(p=>p.first).join(', ').replace(/, ([^,]*)$/,' and $1');
+    c={sf:[`The ${item} was kept in a safe in ${T.scene}. The safe's log shows it was opened with the right code at ${tm(t)}.`,ALL],
+      cd:[`The safe code was changed that morning. The new code was sent by text to only three people: ${nm}.`,[0,1,2]],
+      ph:[`${B.first}'s phone was handed in to lost property at breakfast and stayed there all day. The text was never opened.`,not(1)],
+      st:[`${C2.first} was on a live video call with thirty people from ${tm(t-20)} until ${tm(t+20)}, with their camera on the whole time.`,not(2)],
+      old:[`${D.first} had the old code written on a sticky note. But the old code stopped working that morning.`,ALL],
+      ea:[`${T.record} shows ${E.first} in ${E.room} at ${tm(t)}.`,not(4)],
+      fp:[`There were no fingerprints on the safe. Whoever opened it wore gloves or wiped it clean.`,ALL],
+      ...herr(3,5,1)};key='ph';title=`The ${pk(['Secret Code','Midnight Safe','Changed Code'])} ${pk(['Mystery','Heist','Puzzle'])}`;
+    how=`The safe was opened with the new code, and only ${nm} were sent it. ${B.first} never saw the text, because their phone sat in lost property all day. ${C2.first} was on a live video call at ${tm(t)}. ${D.first}'s old code didn't work any more. So it was ${A.n}.`}
+  const ks=Object.keys(c);let o;do{o=sh(ks)}while(o.indexOf(key)<2);
+  const order=sh([0,1,2,3,4,5]),sus=order.map(i=>P[i]);
+  return {gen:true,x:true,tp,title,where:`${cap(T.name)}, ${T.when}`,
+    story:`The ${item} was the pride of ${T.name}, kept in ${T.scene}. Then it vanished. Six people were in the building, and every one of them has a story. Read every clue carefully: some are red herrings, and you'll need to put clues together to find the thief.`,
+    crime,sus,culprit:order.indexOf(0),key:o.indexOf(key),clues:o.map(k=>c[k][0]),
+    chk:o.map(k=>c[k][1].map(i=>order.indexOf(i))),how};
+}
+
 const START=Date.UTC(2026,11,4),MAXG=3,START_CLUES=2;
 const pad=n=>String(n).padStart(2,'0');
 const today=()=>{const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-START)/864e5)};
@@ -882,7 +977,18 @@ const isPractice=()=>endless||play!==day;
 function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
 const maxG=()=>st&&st.x?2:MAXG;
 const left=()=>maxG()-st.wrong.length;
-const xFor=d=>genX(d*104729+7,d+5);
+const xFor=d=>d<5?genX(d*104729+7,d+5):genX2(d*104729+7,d+5,d+1);
+const TITLEW=['Dr','Mr','Mrs','Ms','Miss','Lord','Lady','Aunt','Uncle','Mayor','Coach','Chef','Sir','Professor','Captain','Councillor'];
+const QN='What did you notice?';
+function noticeAns(i){const w=C.sus[i].n.split(/\s+/).filter(x=>x.length>2&&!TITLEW.includes(x)),me=c=>w.some(x=>c.includes(x));
+  const k=C.clues.map((c,j)=>j).find(j=>j>=st.revealed&&j!==C.key&&!me(C.clues[j]));
+  return k==null?"I've told you everything I know. Look again at the evidence you've got.":`I'll tell you what I know. ${C.clues[k]}`}
+let tokI=-1;
+function tokenHTML(i){if(i<0)return `<h2 id="mTitle">Question token</h2><p style="margin:0">You get one free question for this case. Pick who to ask. Choose wisely: you can only ask one person.</p>
+    <div class="qlist">${C.sus.map((s,j)=>st.wrong.includes(j)?'':`<button data-tq="${j}">${esc(s.n)}<small>${esc(s.r)}</small></button>`).join('')}</div>`;
+  const s=C.sus[i],qs=[...(s.q?[s.q[0]]:[]),QN];
+  return `<h2 id="mTitle">Ask ${esc(s.n)}</h2><p style="margin:0">Pick your one question. Suspects answer honestly, but nobody will confess.</p>
+    <div class="qlist">${qs.map((q,k)=>`<button data-tk="${k}">${esc(q)}</button>`).join('')}<button data-tq="-1" style="background:transparent"><small>Ask someone else</small></button></div>`}
 const nudgeable=()=>C.sus.map((_,i)=>i).filter(i=>i!==C.culprit&&!st.wrong.includes(i)&&!st.nudged.includes(i));
 const penalty=g=>(g.log||[]).filter(x=>x!=='v').length;
 const starsOf=g=>g.done&&!g.won?0:g.x?((g.wrong||[]).length?3:5):Math.max(1,5-penalty(g));
@@ -914,6 +1020,7 @@ function render(){
     :`<li class="clue locked"><b>${i+1}</b>Still locked away</li>`).join('');
   $('moreBtn').disabled=st.done||st.revealed>=C.clues.length;
   $('nudgeBtn').disabled=st.done||nudgeable().length<=1;
+  $('tokBtn').disabled=st.done||!!st.qa;$('tokTx').textContent=st.qa?'Token used':'Question token';$('tokBtn').querySelector('.cost').hidden=!!st.qa;
   $('lineup').innerHTML=C.sus.map((s,i)=>{
     const w=st.wrong.includes(i),r=st.done&&i===C.culprit,o=st.ruled.includes(i)||st.nudged.includes(i),fl=(st.flag||[]).includes(i)&&!st.done&&!w,a=st.asked.includes(i)||st.done;
     const tag=r?(st.won?'Caught!':'It was them'):w?'Innocent':st.nudged.includes(i)?'Has an alibi':'';
@@ -921,6 +1028,7 @@ function render(){
     return `<div class="sus${sel===i?' sel':''}${w?' wrong':''}${r?' right':''}${o&&!w&&!r?' out':''}${fl?' flag':''}${shakeI===i?' shake flash':''}${r&&st.won&&winI===i?' win':''}" role="button" tabindex="0" data-i="${i}" aria-pressed="${sel===i}">
       ${face(s.l,i)}<div class="tx"><div class="nm">${esc(s.n)}</div><div class="rl">${esc(s.r)}</div><div class="q">"${esc(s.s)}"</div>
       ${a?`<div class="fu">"${esc(s.f)}"</div>`:''}
+      ${st.qa&&st.qa.i===i?`<div class="qa"><b>Your question: ${esc(st.qa.q)}</b>"${esc(st.qa.a)}"</div>`:''}
       ${tag?`<span class="tag">${tag}</span>`:''}
       ${live?`<div class="minis">${a?'':`<button class="mini" data-ask="${i}">Ask more</button>`}${st.nudged.includes(i)?'':`<button class="mini${st.ruled.includes(i)?' on':''}" data-rule="${i}" aria-pressed="${st.ruled.includes(i)}">${st.ruled.includes(i)?'Undo rule out':'Rule out'}</button><button class="mini${fl?' flagon':''}" data-flag="${i}" aria-pressed="${fl}">${fl?'Unmark':'Suspicious'}</button>`}</div>`:''}
       </div></div>`}).join('');
@@ -947,6 +1055,7 @@ $('lineup').addEventListener('click',e=>{
 $('lineup').addEventListener('keydown',e=>{const c=e.target.closest('.sus');if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+c.dataset.i)}});
 function reveal(){if(st.revealed<C.clues.length){st.newClue=st.revealed;st.revealed++;return true}return false}
 $('moreBtn').onclick=()=>{if(reveal()){sfx('clue');st.log.push('c');save();render();toast('New clue added, −1★');document.querySelector('.clue.new')?.scrollIntoView({behavior:'smooth',block:'center'})}};
+$('tokBtn').onclick=()=>{if(st.done||st.qa)return;tokI=-1;openModal('token')};
 $('nudgeBtn').onclick=()=>{const n=nudgeable();if(n.length<=1)return;const i=n[Math.floor(Math.random()*n.length)];st.nudged.push(i);st.log.push('n');sfx('clue');st.flag=(st.flag||[]).filter(x=>x!==i);st.ruled=st.ruled.filter(x=>x!==i);if(sel===i)sel=-1;save();render();toast(`${C.sus[i].n} has a solid alibi, −1★`)};
 $('accuseBtn').onclick=()=>{
   if(sel<0||st.done)return;
@@ -1077,11 +1186,12 @@ function archHTML(){
 function openModal(kind){
   let h='';const done=st.done;
   if(kind==='help'){h=`<h2 id="mTitle">How to play</h2><p style="margin:0">A new mystery every day. Everyone gets the same case, and it resets at midnight.</p>
-    <ol class="steps"><li>Read the case and the clues. Tip: look for the one person who can't be accounted for.</li><li>Tap <b>Ask more</b> to question a suspect. It's free, and some of them slip up.</li><li>Use your notebook: mark people <b>Suspicious</b> or <b>Rule out</b> the ones with an alibi. Your notes are saved.</li><li>Pick who did it and press <b>Accuse</b>. You get 3 tries.<span class="kbd"> On a keyboard, press the suspect's number to pick and Enter to accuse.</span></li><li>You start on ★★★★★. Each extra clue, nudge or wrong guess costs a star.</li><li>Solving cases earns XP. Level up from Rookie all the way to Legend, and collect 15 badges along the way.</li></ol>
+    <ol class="steps"><li>Read the case and the clues. Tip: look for the one person who can't be accounted for.</li><li>Tap <b>Ask more</b> to question a suspect. It's free, and some of them slip up. You also get one <b>question token</b> per case: ask any suspect one extra question.</li><li>Use your notebook: mark people <b>Suspicious</b> or <b>Rule out</b> the ones with an alibi. Your notes are saved.</li><li>Pick who did it and press <b>Accuse</b>. You get 3 tries.<span class="kbd"> On a keyboard, press the suspect's number to pick and Enter to accuse.</span></li><li>You start on ★★★★★. Each extra clue, nudge or wrong guess costs a star.</li><li>Solving cases earns XP. Level up from Rookie all the way to Legend, and collect 15 badges along the way.</li></ol>
     <p style="margin:0 0 10px"><b>Extreme case:</b> one long, hard case a day from the menu at the top left. Six suspects, ten clues shown at once (some are red herrings), only two guesses and no help.</p>
     <p style="margin:0">The timer only runs while you're playing. Finish fast with all five stars to be a Master detective, then share your result. Missed a day? Open <b>Past cases</b> from the menu at the top left, or tap the ∞ Endless button at the top to play as many extra cases as you like.</p>`}
   else if(kind==='arch')h=archHTML();
   else if(kind==='perks')h=perksHTML();
+  else if(kind==='token')h=tokenHTML(tokI);
   else if(kind==='league')h=leagueHTML();
   else if(kind==='app'){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);h=`<h2 id="mTitle">Put Mystique on your home screen</h2><p style="margin:0 0 12px">Open it like an app, one tap a day. It's free and takes ten seconds.</p>
     ${installEv?'<p style="margin:0 0 12px"><button class="pill p-berry" id="instBtn">Add to home screen</button></p>':''}
@@ -1107,6 +1217,10 @@ function openModal(kind){
 $('mBody').addEventListener('input',e=>{if(e.target.id==='profName'){prof.name=e.target.value.slice(0,20);save();render()}});
 let installEv=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e});
 $('mBody').addEventListener('click',async e=>{
+  {const tq=e.target.closest('[data-tq]');if(tq){tokI=+tq.dataset.tq;$('mBody').innerHTML=tokenHTML(tokI);sfx('tap');return}
+   const tk=e.target.closest('[data-tk]');if(tk&&!st.qa&&!st.done&&tokI>=0){const s=C.sus[tokI],qs=[...(s.q?[s.q[0]]:[]),QN],q=qs[+tk.dataset.tk];
+     st.qa={i:tokI,q,a:q===QN?noticeAns(tokI):s.q[1]};if(!st.asked.includes(tokI))st.asked.push(tokI);save();$('modal').hidden=true;sfx('clue');render();
+     setTimeout(()=>document.querySelector('.qa')?.scrollIntoView({behavior:'smooth',block:'center'}),80);return}}
   {const ac=e.target.closest('[data-accent]');if(ac&&!ac.disabled){prof.accent=ac.dataset.accent;save();applyAccent();$('mBody').innerHTML=perksHTML();sfx('tap');return}
    const lt=e.target.closest('[data-lg]');if(lt){lgTab=lt.dataset.lg;$('mBody').querySelectorAll('[data-lg]').forEach(b=>{b.classList.toggle('on',b===lt);b.setAttribute('aria-selected',b===lt)});sfx('tap');leagueLoad();return}}
   if(e.target.id==='instBtn'&&installEv){try{installEv.prompt();await installEv.userChoice}catch(err){}installEv=null;$('modal').hidden=true;return}
