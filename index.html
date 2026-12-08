@@ -121,6 +121,17 @@ h3 span{font-size:14px;color:var(--soft);font-weight:700}
 .sus.row .q,.sus.row .fu{font-size:14px}
 .sus.row.sel{transform:none}
 .sus.row::after{top:8px;right:8px;font-size:11px}
+.sus.row.out{opacity:.45;background:var(--bg)}.sus.row.out .av svg{filter:grayscale(1)}
+.sus.row.flag{border-style:solid;border-color:#e9b32a;background:color-mix(in srgb,#f2c14e 14%,var(--card))}
+.sus.row.flag::after{content:"? Suspicious";background:#f2c14e;color:#3d2e00}
+.sus.row.out::after{content:"✕ Ruled out"}
+.marks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.mark{font:800 14px Nunito;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.mark b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:12px}
+.mark.flg b{background:var(--berry);color:#fff}
+.mark.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.mark.on b{background:var(--bg);color:var(--ink)}
+.mark.flg.on{background:#f2c14e;color:#3d2e00;border-color:#e9b32a}.mark.flg.on b{background:var(--berry);color:#fff}
+.stok{width:100%;justify-content:center;margin-top:8px}
 .maptip{margin:2px 0 8px;background:var(--berry);color:#fff;font-weight:800;font-size:14px;padding:8px 12px;border-radius:12px;animation:tipb 1.6s ease-in-out infinite}
 .maptip span{display:inline-block;animation:tipf 1.6s ease-in-out infinite}
 @keyframes tipb{50%{transform:translateY(-2px)}}@keyframes tipf{50%{transform:translateY(3px)}}
@@ -326,14 +337,14 @@ footer{color:var(--soft);font-size:13px;text-align:center;padding-block:24px}
     <p class="story" id="story"></p>
     <div class="crime"><svg viewBox="0 0 22 22" fill="currentColor" aria-hidden="true"><path d="M11 1.5 21 19.5H1z"/><rect x="10" y="8" width="2" height="6" rx="1" fill="var(--card)"/><circle cx="11" cy="16.3" r="1.2" fill="var(--card)"/></svg><span id="crime"></span></div>
   </section>
-  <details class="mapc" id="mapC" open hidden><summary>The scene</summary><p class="maptip" id="mapTip" hidden><span>👆</span> Tap a person on the map to hear their side of the story</p><div id="mapBox"></div><p class="mapk">Everyone is standing where they say they were. Tap a person to hear them out, question them or accuse them.</p></details>
+  <details class="mapc" id="mapC" open hidden><summary>The scene</summary><p class="maptip" id="mapTip" hidden><span>👆</span> Tap a person to hear their story</p><div id="mapBox"></div><p class="mapk">Everyone stands where they say they were. ✕ = ruled out, ? = suspicious.</p></details>
 
   <h3>Evidence <span id="clueCount"></span></h3>
   <ol class="clues" id="clues"></ol>
   <div class="tools" id="helpTools">
     <button class="pill p-butter" id="moreBtn"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.5 12.5l5 5" stroke-linecap="round"/></svg>Reveal a clue <small class="cost">−1★</small></button>
-    <button class="pill p-soft" id="nudgeBtn"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a6 6 0 0 0-3.5 10.9V15h7v-2.1A6 6 0 0 0 10 2z"/><rect x="7" y="16" width="6" height="2" rx="1"/></svg>Get a nudge <small class="cost">−1★</small></button>
-    <button class="pill p-ink" id="tokBtn"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm0 12.6a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zM10 4.5c1.9 0 3.3 1.2 3.3 2.9 0 1.3-.8 2-1.7 2.6-.7.5-.9.8-.9 1.4v.4H9.2v-.5c0-1.1.4-1.7 1.3-2.3.7-.5 1.1-.8 1.1-1.5 0-.8-.7-1.3-1.6-1.3-.9 0-1.6.5-1.8 1.4L6.6 7.4C7 5.6 8.3 4.5 10 4.5z"/></svg><span id="tokTx">Question token</span> <small class="cost">free, once</small></button>
+    <button class="pill p-soft" id="nudgeBtn" hidden><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a6 6 0 0 0-3.5 10.9V15h7v-2.1A6 6 0 0 0 10 2z"/><rect x="7" y="16" width="6" height="2" rx="1"/></svg>Get a nudge <small class="cost">−1★</small></button>
+    <button class="pill p-ink" id="tokBtn"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm0 12.6a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zM10 4.5c1.9 0 3.3 1.2 3.3 2.9 0 1.3-.8 2-1.7 2.6-.7.5-.9.8-.9 1.4v.4H9.2v-.5c0-1.1.4-1.7 1.3-2.3.7-.5 1.1-.8 1.1-1.5 0-.8-.7-1.3-1.6-1.3-.9 0-1.6.5-1.8 1.4L6.6 7.4C7 5.6 8.3 4.5 10 4.5z"/></svg><span id="tokTx">Extra question</span> <small class="cost">free, once</small></button>
   </div>
 
   <h3><span id="lineH">The line-up</span> <span id="noteTx">Tap someone to pick them</span></h3>
@@ -1051,13 +1062,13 @@ function mapSVG(){const M=mapOf();if(!M)return '';
     const who=M.at.map((a,i)=>a===b.k?i:-1).filter(i=>i>=0);let px=b.x+8,py=b.y+ch-15;
     who.forEach(i=>{const s=C.sus[i],l=s.l||{},nm=pname(i),pw=Math.max(26,nm.length*5.7+12);if(px+pw>b.x+b.w-4&&px>b.x+8){px=b.x+8;py-=38}
       const cx=px+pw/2,w=st.wrong.includes(i),o=st.ruled.includes(i)||st.nudged.includes(i),fl=(st.flag||[]).includes(i),on=sel===i||susI===i,cul=st.done&&i===C.culprit;
-      const pf=cul?'var(--sage)':on?'var(--berry)':'var(--card)',tc=cul||on?'#fff':'var(--ink)',head=l.hair===3?l.skin:l.hairC;
-      h+=`<g data-mi="${i}" class="mp${on?' on':''}" style="opacity:${w?.32:o?.5:1};cursor:pointer" role="button" aria-label="${esc(s.n)}"><title>${esc(s.n)}, ${esc(s.r)}</title><rect x="${px-2}" y="${py-34}" width="${pw+4}" height="${48}" fill="transparent"/>
-        <rect x="${px}" y="${py-33}" width="${pw}" height="14" rx="7" style="fill:${pf};stroke:${fl&&!on?'var(--berry)':on||cul?'transparent':'var(--line)'};stroke-width:${fl?1.6:1}${fl&&!on?';stroke-dasharray:3 2':''}"/><text x="${cx}" y="${py-22.6}" text-anchor="middle" style="font:800 9.5px Nunito,sans-serif;fill:${tc};${o||w?'text-decoration:line-through':''}">${esc(nm)}</text>
+      const pf=cul?'var(--sage)':on?'var(--berry)':fl?'#f2c14e':'var(--card)',tc=cul||on?'#fff':fl?'#3d2e00':'var(--ink)',head=l.hair===3?l.skin:l.hairC;
+      h+=`<g data-mi="${i}" class="mp${on?' on':''}" style="opacity:${w?.4:o?.5:1};cursor:pointer" role="button" aria-label="${esc(s.n)}"><title>${esc(s.n)}, ${esc(s.r)}</title><rect x="${px-2}" y="${py-34}" width="${pw+4}" height="${48}" fill="transparent"/>
+        <rect x="${px}" y="${py-33}" width="${pw}" height="14" rx="7" style="fill:${pf};stroke:${fl&&!on?'#b98a10':on||cul?'transparent':'var(--line)'};stroke-width:1"/><text x="${cx}" y="${py-22.6}" text-anchor="middle" style="font:800 9.5px Nunito,sans-serif;fill:${tc};${o||w?'text-decoration:line-through':''}">${esc(nm)}</text>
         <path d="M${cx} ${py-18.5}l-3 -1h6z" style="fill:${pf}"/>
         <ellipse cx="${cx+1.5}" cy="${py+3}" rx="12" ry="8" style="fill:rgba(0,0,0,.14)"/><ellipse cx="${cx}" cy="${py+1}" rx="11.5" ry="7.5" style="fill:${l.shirt||'#888'};stroke:${on?'var(--berry)':'rgba(0,0,0,.18)'};stroke-width:${on?2.2:1}"/>
         <circle cx="${cx}" cy="${py-1}" r="6.3" style="fill:${head||'#333'};stroke:rgba(0,0,0,.2);stroke-width:.8"/>${l.hair!==3?`<ellipse cx="${cx}" cy="${py+4}" rx="3.6" ry="1.9" style="fill:${l.skin||'#e0b090'}"/>`:''}${l.hair===2?`<circle cx="${cx}" cy="${py-6.5}" r="2.6" style="fill:${head}"/>`:''}
-        ${w?`<path d="M${cx-5} ${py-6}l10 10M${cx+5} ${py-6}l-10 10" style="stroke:var(--berry);stroke-width:2.4;stroke-linecap:round"/>`:''}</g>`;px+=pw+6})});
+        ${w||o?`<path d="M${cx-8} ${py-8}l16 16M${cx+8} ${py-8}l-16 16" style="stroke:${w?'var(--berry)':'var(--ink)'};stroke-width:3.2;stroke-linecap:round"/>`:''}${fl&&!w&&!o?`<g><circle cx="${px+pw-1}" cy="${py-33}" r="6.5" style="fill:var(--berry);stroke:var(--card);stroke-width:1.5"/><text x="${px+pw-1}" y="${py-29.6}" text-anchor="middle" style="font:900 9px Nunito,sans-serif;fill:#fff">?</text></g>`:''}</g>`;px+=pw+6})});
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Bird's-eye map of ${esc(M.rooms.join(', '))}. The crime scene is ${esc(M.rooms[M.scene])}.">${h}</svg>`}
 function face(l,i){
   const lines=[20,40,60,80].map(y=>`<line x1="0" x2="125" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1"/>`).join('');
@@ -1132,11 +1143,11 @@ function render(){
     ?`<li class="clue${i===st.newClue?' new':''}${st.done&&i===C.key?' key':''}"><b>${i+1}</b>${esc(c)}</li>`
     :`<li class="clue locked"><b>${i+1}</b>Still locked away</li>`).join('');
   $('moreBtn').disabled=st.done||st.revealed>=C.clues.length;
-  $('nudgeBtn').disabled=st.done||nudgeable().length<=1;
-  $('tokBtn').disabled=st.done||!!st.qa;$('tokTx').textContent=st.qa?'Token used':'Question token';$('tokBtn').querySelector('.cost').hidden=!!st.qa;
+  $('nudgeBtn').disabled=st.done||nudgeable().length<=1;$('nudgeBtn').hidden=true;
+  $('tokBtn').disabled=st.done||!!st.qa;$('tokTx').textContent=st.qa?'Question used':'Extra question';$('tokBtn').querySelector('.cost').hidden=!!st.qa;
   const cmp=!!mapOf();$('lineup').classList.toggle('compact',cmp);$('lineH').textContent=cmp?'What they say':'The line-up';
   if(cmp)$('lineup').innerHTML=C.sus.map((s,i)=>{const w=st.wrong.includes(i),r=st.done&&i===C.culprit,o=st.ruled.includes(i)||st.nudged.includes(i),fl=(st.flag||[]).includes(i)&&!st.done&&!w,a=st.asked.includes(i)||st.done;
-    return `<div class="sus row${sel===i?' sel':''}${w?' wrong':''}${r?' right':''}${o&&!w&&!r?' out':''}${fl?' flag':''}${shakeI===i?' shake flash':''}${r&&st.won&&winI===i?' win':''}" role="button" tabindex="0" data-i="${i}"><div class="av">${face(s.l,i)}</div><div class="tx"><div class="nm">${esc(s.n)} <span>${esc(s.r)}</span></div><div class="q">"${esc(s.s)}"</div>${a?`<div class="fu">"${esc(s.f)}"</div>`:''}${st.qa&&st.qa.i===i?`<div class="qa"><b>Your question: ${esc(st.qa.q)}</b>"${esc(st.qa.a)}"</div>`:''}</div></div>`}).join('');
+    return `<div class="sus row${sel===i?' sel':''}${w?' wrong':''}${r?' right':''}${o&&!w&&!r?' out':''}${fl?' flag':''}${shakeI===i?' shake flash':''}${r&&st.won&&winI===i?' win':''}" role="button" tabindex="0" data-i="${i}"><div class="av">${face(s.l,i)}</div><div class="tx"><div class="nm">${esc(s.n)} <span>${esc(s.r)}</span></div><div class="q">"${esc(s.s)}"</div>${st.qa&&st.qa.i===i?`<div class="qa"><b>Your question: ${esc(st.qa.q)}</b>"${esc(st.qa.a)}"</div>`:''}</div></div>`}).join('');
   else $('lineup').innerHTML=C.sus.map((s,i)=>{
     const w=st.wrong.includes(i),r=st.done&&i===C.culprit,o=st.ruled.includes(i)||st.nudged.includes(i),fl=(st.flag||[]).includes(i)&&!st.done&&!w,a=st.asked.includes(i)||st.done;
     const tag=r?(st.won?'Caught!':'It was them'):w?'Innocent':st.nudged.includes(i)?'Has an alibi':'';
@@ -1172,13 +1183,13 @@ $('lineup').addEventListener('click',e=>{
   const c=e.target.closest('.sus');if(c){if(c.classList.contains('row'))openSus(+c.dataset.i);else pick(+c.dataset.i)}});
 $('mapBox').addEventListener('click',e=>{const g=e.target.closest('[data-mi]');if(g)openSus(+g.dataset.mi)});
 $('mapBox').addEventListener('keydown',e=>{const g=e.target.closest('[data-mi]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openSus(+g.dataset.mi)}});
-function openSus(i){susI=i;ls.set('mystique-maptip',true);if(!st.done&&!st.wrong.includes(i)&&!st.nudged.includes(i)){sel=i;sure=false}sfx('tap');openModal('sus');render()}
+function openSus(i){susI=i;ls.set('mystique-maptip',true);if(!st.done&&!st.asked.includes(i)){st.asked.push(i);save()}if(!st.done&&!st.wrong.includes(i)&&!st.nudged.includes(i)){sel=i;sure=false}sfx('tap');openModal('sus');render()}
 function susHTML(i){const s=C.sus[i],M=mapOf(),w=st.wrong.includes(i),live=!st.done&&!w,a=st.asked.includes(i)||st.done,fl=(st.flag||[]).includes(i),ru=st.ruled.includes(i),nu=st.nudged.includes(i),room=M&&M.at[i]>=0?M.rooms[M.at[i]]:'';
   const tag=st.done&&i===C.culprit?(st.won?'Caught!':'It was them'):w?'Innocent':nu?'Has an alibi':ru?'Ruled out':fl?'Suspicious':'';
   return `<div class="sface">${face(s.l,i)}</div><h2 id="mTitle">${esc(s.n)}</h2><p class="srl">${esc(s.r)}${room?` · says they were in <b>${esc(room)}</b>`:''}</p>${tag?`<span class="stag">${tag}</span>`:''}
-  <div class="say">"${esc(s.s)}"</div>${a?`<div class="say fu">"${esc(s.f)}"</div>`:''}${st.qa&&st.qa.i===i?`<div class="qa"><b>Your question: ${esc(st.qa.q)}</b>"${esc(st.qa.a)}"</div>`:''}
-  ${live?`<div class="tools" style="margin-top:12px">${a?'':`<button class="pill p-butter" data-sask="${i}">Ask more <small class="cost">free</small></button>`}${!st.x&&!st.qa?`<button class="pill p-ink" data-stok="${i}">Use question token</button>`:''}</div>
-  ${nu?'':`<div class="minis" style="margin-top:10px"><button class="mini${ru?' on':''}" data-srule="${i}">${ru?'Undo rule out':'Rule out'}</button><button class="mini${fl?' flagon':''}" data-sflag="${i}">${fl?'Unmark':'Suspicious'}</button></div>
+  <div class="say">"${esc(s.s)}"</div><div class="say fu">"${esc(s.f)}"</div>${st.qa&&st.qa.i===i?`<div class="qa"><b>Your question: ${esc(st.qa.q)}</b>"${esc(st.qa.a)}"</div>`:''}
+  ${live?`${nu?'':`<div class="marks"><button class="mark${ru?' on':''}" data-srule="${i}" aria-pressed="${ru}"><b>✕</b>${ru?'Ruled out':'Rule out'}</button><button class="mark flg${fl?' on':''}" data-sflag="${i}" aria-pressed="${fl}"><b>?</b>${fl?'Suspicious':'Mark suspicious'}</button></div>
+  ${!st.x&&!st.qa?`<button class="pill p-ink stok" data-stok="${i}">Ask one extra question <small class="cost">free</small></button>`:''}
   <button class="pill p-berry sacc" data-sacc="${i}">Accuse ${esc(pname(i))}</button>`}`:''}`}
 $('lineup').addEventListener('keydown',e=>{const c=e.target.closest('.sus');if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(c.classList.contains('row'))openSus(+c.dataset.i);else pick(+c.dataset.i)}});
 function reveal(){if(st.revealed<C.clues.length){st.newClue=st.revealed;st.revealed++;return true}return false}
@@ -1318,9 +1329,9 @@ function archHTML(){
 function openModal(kind){
   let h='';const done=st.done;
   if(kind==='help'){h=`<h2 id="mTitle">How to play</h2><p style="margin:0">A new mystery every day. Everyone gets the same case, and it resets at midnight.</p>
-    <ol class="steps"><li>Read the case and look at the <b>scene</b>, a bird's-eye view of who was where. Tap a person to hear what they say, then read the clues. Tip: look for the one person who can't be accounted for.</li><li>Tap <b>Ask more</b> to question a suspect. It's free, and some of them slip up. You also get one <b>question token</b> per case: ask any suspect one extra question.</li><li>Use your notebook: mark people <b>Suspicious</b> or <b>Rule out</b> the ones with an alibi. Your notes are saved.</li><li>Pick who did it and press <b>Accuse</b>. You get <b>one guess</b>, so be sure (Extreme gives you two).<span class="kbd"> On a keyboard, press the suspect's number to pick and Enter to accuse.</span></li><li>You start on ★★★★★. Each extra clue or nudge costs a star. Every case can be solved with pure logic, so reveal clues until you're certain.</li><li>Solving cases earns XP. Level up from Rookie all the way to Legend, and collect 15 badges along the way.</li></ol>
-    <p style="margin:0 0 10px"><b>Extreme case:</b> one long, hard case a day from the menu at the top left. Six suspects, ten clues shown at once (some are red herrings), only two guesses and no help.</p>
-    <p style="margin:0">The timer only runs while you're playing. Finish fast with all five stars to be a Master detective, then share your result. Missed a day? Open <b>Past cases</b> from the menu at the top left, or tap the ∞ Endless button at the top to play as many extra cases as you like.</p>`}
+    <ol class="steps"><li><b>Tap a person</b> on the map to read what they say.</li><li><b>Read the evidence.</b> Stuck? Reveal another clue (it costs a star). You also get one free extra question per case.</li><li><b>Rule people out</b> as you go. The one left standing did it.</li><li><b>Accuse.</b> You get one guess, so be sure.</li></ol><p style="margin:0 0 10px">You start on ★★★★★ and lose one for each extra clue. Every case can be solved by logic alone.</p>
+    <p style="margin:0 0 10px"><b>Want it harder?</b> Open the menu at the top left for the Extreme case: six suspects, ten clues, two guesses.</p>
+    <p style="margin:0">Missed a day? Open <b>Past cases</b> from the menu.</p>`}
   else if(kind==='arch')h=archHTML();
   else if(kind==='perks')h=perksHTML();
   else if(kind==='token')h=tokenHTML(tokI);
@@ -1353,8 +1364,8 @@ let installEv=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDe
 $('mBody').addEventListener('click',async e=>{
   {const t=e.target.closest('[data-sask],[data-srule],[data-sflag],[data-stok],[data-sacc]');if(t&&susI>=0&&!st.done){const i=susI,d=t.dataset;
     if(d.sask!=null){if(!st.asked.includes(i))st.asked.push(i);sfx('clue')}
-    else if(d.srule!=null){st.ruled=st.ruled.includes(i)?st.ruled.filter(x=>x!==i):[...st.ruled,i];st.flag=(st.flag||[]).filter(x=>x!==i);if(st.ruled.includes(i)&&sel===i)sel=-1;sfx('tap')}
-    else if(d.sflag!=null){st.flag=st.flag||[];st.flag=st.flag.includes(i)?st.flag.filter(x=>x!==i):[...st.flag,i];st.ruled=st.ruled.filter(x=>x!==i);sfx('tap')}
+    else if(d.srule!=null){const on=!st.ruled.includes(i);st.ruled=on?[...st.ruled,i]:st.ruled.filter(x=>x!==i);st.flag=(st.flag||[]).filter(x=>x!==i);if(on&&sel===i)sel=-1;sfx('tap');save();susI=-1;$('modal').hidden=true;render();toast(on?`${pname(i)} ruled out`:`${pname(i)} is back in`);return}
+    else if(d.sflag!=null){st.flag=st.flag||[];const on=!st.flag.includes(i);st.flag=on?[...st.flag,i]:st.flag.filter(x=>x!==i);st.ruled=st.ruled.filter(x=>x!==i);sfx('tap');save();susI=-1;$('modal').hidden=true;render();toast(on?`${pname(i)} marked suspicious`:`${pname(i)} unmarked`);return}
     else if(d.stok!=null){tokI=i;$('mBody').innerHTML=tokenHTML(i);$('modal').classList.remove('sheet');sfx('tap');return}
     else if(d.sacc!=null){sel=i;susI=-1;$('modal').hidden=true;render();$('accuseBtn').click();return}
     save();render();$('mBody').innerHTML=susHTML(i);return}}
