@@ -101,7 +101,6 @@ h3 span{font-size:14px;color:var(--soft);font-weight:700}
 .mapc:not([open]) summary::after{content:"Show"}
 .mapc svg{width:100%;height:auto;display:block;margin-top:8px}
 .mapc svg [data-mi]{cursor:pointer}
-.camv svg{width:100%;height:auto;display:block;border-radius:14px;margin:10px 0}
 .mapk{margin:8px 0 0;font-size:13px;font-weight:700;color:var(--soft)}
 .fu{font-size:14px;line-height:1.45;font-style:italic;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);animation:pop .4s ease-out}
 .minis{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:10px}
@@ -302,7 +301,7 @@ footer{color:var(--soft);font-size:13px;text-align:center;padding-block:24px}
     <p class="story" id="story"></p>
     <div class="crime"><svg viewBox="0 0 22 22" fill="currentColor" aria-hidden="true"><path d="M11 1.5 21 19.5H1z"/><rect x="10" y="8" width="2" height="6" rx="1" fill="var(--card)"/><circle cx="11" cy="16.3" r="1.2" fill="var(--card)"/></svg><span id="crime"></span></div>
   </section>
-  <details class="mapc" id="mapC" open hidden><summary>Scene map</summary><div id="mapBox"></div><p class="mapk">Dots show where each suspect says they were. Tap a dot to pick them, or tap a camera to watch its footage.</p></details>
+  <details class="mapc" id="mapC" open hidden><summary>Scene map</summary><div id="mapBox"></div><p class="mapk">Seen from above. Dots show where each suspect says they were. Tap a dot to pick them.</p></details>
 
   <h3>Evidence <span id="clueCount"></span></h3>
   <ol class="clues" id="clues"></ol>
@@ -319,7 +318,7 @@ footer{color:var(--soft);font-size:13px;text-align:center;padding-block:24px}
 <footer class="gut">All cases and people are made up. Free to play: a new case every day, plus endless mode.<br>No sign-up needed. Your progress is saved on this device.</footer>
 
 <div class="bar gut"><div class="col barin">
-  <div class="bartx" id="barTx">Pick a suspect<small>3 guesses left</small></div>
+  <div class="bartx" id="barTx">Pick a suspect<small>2 guesses left</small></div>
   <div><button class="pill p-berry" id="accuseBtn" disabled>Accuse</button><button class="pill p-sage" id="resultBtn" hidden>See result</button></div>
 </div></div>
 
@@ -328,6 +327,7 @@ footer{color:var(--soft);font-size:13px;text-align:center;padding-block:24px}
   <button class="ditem" data-go="daily"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6" stroke-linecap="round"/></svg><span>Today's case<small>One new mystery every day</small></span><span class="dtag" id="dTag" hidden></span></button>
   <button class="ditem xi" data-go="extreme"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Extreme case<small>6 suspects, 10 clues, 2 guesses, no help</small></span><span class="dtag" id="xTag">NEW</span></button>
   <button class="ditem" data-go="endless"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 12c-2-2.6-3.6-4-5.5-4a4 4 0 0 0 0 8c1.9 0 3.5-1.4 5.5-4zm0 0c2 2.6 3.6 4 5.5 4a4 4 0 0 0 0-8c-1.9 0-3.5 1.4-5.5 4z"/></svg><span>Endless mode<small>As many cases as you like</small></span><span></span></button>
+  <button class="ditem xi" data-go="endlessx"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Endless Extreme<small>Non-stop Extreme cases, 2 guesses each</small></span><span class="dtag">NEW</span></button>
   <button class="ditem" data-go="arch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4" stroke-linecap="round"/></svg><span>Past cases<small>Catch up on days you missed</small></span><span></span></button>
   <button class="ditem" data-go="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" stroke-linecap="round"/></svg><span>My profile and level<small>Your rank, XP and records</small></span><span></span></button>
   <button class="ditem" data-go="league"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>World league<small>See how you rank against everyone</small></span><span class="dtag" id="lgTag"></span></button>
@@ -391,57 +391,57 @@ sus:[{n:"Ines Duarte",r:"Violin teacher",s:"I was teaching a masterclass. I'd ne
 clues:["The radio station confirms Bernard was live in their studio across town from 3:45 to 4:30 pm.","Ms Duarte taught a masterclass of 20 students from 3:30 to 5 pm and never left the hall.","Whoever took the violin knew the case's code. Only Ms Duarte and the one student practising on it this term knew it.","The library entry gate shows Felix arriving at 4:24 pm, not 4:00 pm like he said.","Ruth's mop bucket stayed on the ground floor all afternoon, and the cleaning rota shows she never had a key to Practice Room 4."],
 culprit:1,key:2,how:"Felix was the student practising on the violin, so he knew the code. He took it at about 4:10, hid it in his bag and only reached the library at 4:24. Ms Duarte was in front of 20 students the whole time."},
 
-{title:"Trouble on the Night Train",cams:[{"at": 2, "name": "Corridor by Compartment 7", "t": "1:16 am", "back": "Mira Solberg"}, {"at": 0, "name": "Driver's cab", "t": "1:16 am", "show": ["Olek Nowak"]}],map:{cols:3,rooms:["Driver's cab, at the front", "Dining car", "Compartment 7", "Mira's compartment", "Raymond's compartment"],scene:2},where:"The sleeper train from Paris to Vienna",story:"Somewhere in the Alps, a passenger in Compartment 7 woke up to find her passport gone. The train's lights had failed for a while in a long tunnel, and someone used the dark.",crime:"The passport was stolen in the tunnel, between 1:10 and 1:25 am.",
+{title:"Trouble on the Night Train",map:{cols:3,rooms:["Driver's cab, at the front", "Dining car", "Compartment 7", "Mira's compartment", "Raymond's compartment"],scene:2},where:"The sleeper train from Paris to Vienna",story:"Somewhere in the Alps, a passenger in Compartment 7 woke up to find her passport gone. The train's lights had failed for a while in a long tunnel, and someone used the dark.",crime:"The passport was stolen in the tunnel, between 1:10 and 1:25 am.",
 sus:[{m:3,n:"Mira Solberg",r:"Newlywed passenger",s:"My husband and I were asleep. We're far too happy to steal anything.",f:"We got married yesterday! We're off to Vienna for the honeymoon.",q:["Did you hear anything in the night?","Banging. Someone hammered on a door for ages before half past one. It kept my husband awake."],l:S("#f4d3bb",1,"#e0b860","#c8102e","none")},
-{m:0,n:"Olek Nowak",r:"Train conductor",s:"I was up front, on the radio to the signal box. Tunnels are busy.",f:"In a tunnel I have to report in every few minutes. It's the rules.",q:["Who was awake in the night?","The card players in the dining car were noisy until nearly two. I asked them twice to keep it down."],l:S("#e8b98f",0,"#4a3426","#24435a","none")},
+{m:0,n:"Olek Nowak",r:"Train conductor",s:"I was up front, on the radio to the signal box. Tunnels are busy.",f:"In a tunnel I have to report in every few minutes. It's the rules.",q:["Who was awake in the night?","The card players in the dining car were noisy until nearly two. I asked them twice to keep it down."],l:S("#e8b98f",0,"#4a3426","#c8102e","none")},
 {m:1,n:"Juno Adeyemi",r:"Backpacker",s:"I couldn't sleep, so I was playing cards in the dining car.",f:"I won three games in a row. Ask the others, they were furious.",q:["Did anyone walk past the dining car?","The conductor never came back our way. Every time I looked, his cab door at the front was shut."],l:S("#7a4b2e",2,"#0f0b0a","#e07a2f","none")},
 {m:4,n:"Raymond Fisk",r:"Businessman",s:"I was stuck in my own compartment! The door jammed.",f:"I banged on that door for ages. Nobody came until half past one.",q:["Did you see anyone in the corridor?","Through the little window in my door, yes. Someone went past just after one. All I saw was a flash of gold."],l:S("#f1c9a5",3,"#000","#c8102e","glasses")}],
 clues:["Raymond was once caught selling fake train tickets, years ago.","Three passengers say the backpacker never left their card game in the dining car until 1:40 am.","Raymond's door jammed at 12:50 am, when the train went over the points. The conductor had to force it open at 1:30 am.","The signal box radio log has the conductor's voice every few minutes from 1:05 to 1:30 am, all from the driver's cab at the front.","Gold confetti was found on the corridor carpet, right outside the compartment the passport was taken from."],
 culprit:0,key:4,how:"Juno, the backpacker, was at the card table, and Olek, the conductor, was on the radio up front the whole time. Raymond's door jammed at 12:50 and only opened at 1:30, after the theft, so his old ticket trouble was a red herring. That leaves the newlywed. Mira still had wedding confetti on her, and it fell on the carpet as she crept in for the passport."},
 
-{title:"The Night Swap",cams:[{"at": 2, "name": "Staff entrance", "t": "1:52 am", "back": "Paolo Ferri"}, {"at": 1, "name": "Guard room", "t": "2:03 am", "show": ["Hector Ruiz"]}],map:{cols:2,rooms:["Main gallery", "Guard room", "Restoration studio", "Out of town"],scene:0},where:"The Greyford Museum of Art",story:"A famous painting, 'Harbour at Dawn', was found to be a fake. Someone swapped the real one for a near-perfect copy during the night, while the gallery alarm was switched off.",crime:"The swap happened on Tuesday night at 2 am, during a 9-minute alarm cut.",
-sus:[{m:1,n:"Hector Ruiz",r:"Night guard",s:"I was in the guard room watching the screens, same as every night.",f:"The screens went dark for a few minutes. I phoned it in straight away.",q:["How did the alarm cut out?","It didn't just fail. Someone who knew the system well switched it off for exactly nine minutes."],l:S("#b5825a",0,"#1a1412","#24435a","none")},
+{title:"The Night Swap",map:{cols:2,rooms:["Main gallery", "Guard room", "Restoration studio", "Out of town"],scene:0},where:"The Greyford Museum of Art",story:"A famous painting, 'Harbour at Dawn', was found to be a fake. Someone swapped the real one for a near-perfect copy during the night, while the gallery alarm was switched off.",crime:"The swap happened on Tuesday night at 2 am, during a 9-minute alarm cut.",
+sus:[{m:1,n:"Hector Ruiz",r:"Night guard",s:"I was in the guard room watching the screens, same as every night.",f:"The screens went dark for a few minutes. I phoned it in straight away.",q:["How did the alarm cut out?","It didn't just fail. Someone who knew the system well switched it off for exactly nine minutes."],l:S("#b5825a",0,"#1a1412","#6b8f3a","none")},
 {m:3,n:"Dr Aiyana Brooks",r:"Head curator",s:"I wasn't even in the city on Tuesday.",f:"I only joined the gallery last Monday. I've hardly had a chance to look at the painting yet.",q:["What do you know about the others?","Celeste rang me from Spain on Tuesday to ask about the painting. I could hear the sea behind her."],l:S("#8a5a3a",1,"#0f0b0a","#6b8f3a","glasses")},
 {m:3,n:"Celeste Wynn",r:"Rich art collector",s:"I've been abroad all month. I only heard the news today.",f:"I've always wanted that painting. But I'd buy it, not steal it.",q:["Who knew the painting best?","Whoever has worked with it longest, I suppose. Ask the staff how long they've been there."],l:S("#f4d3bb",2,"#c9a35a","#e07a2f","none")},
 {m:2,n:"Paolo Ferri",r:"Painting restorer",s:"I spent weeks cleaning that painting. I love it. Why would I steal it?",f:"Every crack, every brushstroke. I know that painting better than anyone.",q:["Who was in the gallery on Tuesday night?","Only the guard. I saw him at his desk through the guard room window when I left at six."],l:S("#e8b98f",0,"#6a6a6a","#6b8f3a","glasses")}],
 clues:["Passport records show Celeste was abroad for the whole of the past month.","Celeste once offered the gallery a fortune for the painting and was turned down.","The guard room camera runs on its own power. It shows the night guard at his desk for all 9 minutes of the alarm cut.","Dr Brooks gave her talk in Edinburgh at 7 pm on Tuesday. Edinburgh is about a five-hour drive away.","The fake copies tiny cracks you can only see with a magnifying glass. Whoever painted it had studied the real one up close for weeks."],
 culprit:3,key:4,how:"Celeste was abroad, and Hector, the night guard, was on camera the whole time. Dr Brooks could have driven back from Edinburgh by 2 am, but the fake needed weeks of close study, and she only joined the gallery last Monday. Only Paolo, the restorer, had spent weeks up close with the real painting. He painted the copy and swapped it during the alarm cut."},
-{title:"Blackout at the Gaming Final",cams:[{"at": 0, "name": "Backstage corridor", "t": "3:38 pm", "back": "Ollie Grant"}, {"at": 3, "name": "Front desk", "t": "3:40 pm", "show": ["Ms Patel"]}],map:{cols:3,rooms:["Backstage fuse box", "Stage", "Crowd", "Front desk", "Canteen"],scene:0},where:"Northgate School gaming tournament",story:"Team Nova were one point from winning the school's gaming cup when the power to the stage suddenly cut out. Somebody had flipped the switch in the fuse box backstage, and the final had to be replayed.",crime:"The power was cut at exactly 3:40 pm.",
+{title:"Blackout at the Gaming Final",map:{cols:3,rooms:["Backstage fuse box", "Stage", "Crowd", "Front desk", "Canteen"],scene:0},where:"Northgate School gaming tournament",story:"Team Nova were one point from winning the school's gaming cup when the power to the stage suddenly cut out. Somebody had flipped the switch in the fuse box backstage, and the final had to be replayed.",crime:"The power was cut at exactly 3:40 pm.",
 sus:[{m:2,n:"Zoe Hart",r:"Rival player",s:"I was in the crowd watching. Sore loser? Me? Never.",f:"Fine, I wanted Team Nova to lose. But I'd never cheat to make it happen.",q:["Where was the tech team at 3:40?","No idea, I was watching the match. Ask whoever had the fuse box key."],l:S("#e8b98f",1,"#a33b1e","#2a5db0","none")},
 {m:1,n:"Marcus Webb",r:"Tournament host",s:"I was on stage with the microphone the whole time.",f:"I talked for an hour straight. My voice is completely gone.",q:["Did you see anyone near the stage?","The teacher was at the front desk the whole time. I could see the wristband queue from the stage."],l:S("#7a4b2e",0,"#0f0b0a","#e07a2f","none")},
 {m:4,n:"Ollie Grant",r:"Tech volunteer",s:"I was in the canteen fixing the Wi-Fi. It kept dropping out.",f:"My best mate is on the other team. Not that it matters. At all.",q:["Was anyone acting oddly?","Zoe was. She waved that sign right in front of the camera all match."],l:S("#f1c9a5",0,"#d8b25a","#2a5db0","glasses")},
-{m:3,n:"Ms Patel",r:"Teacher in charge",s:"I was at the front desk handing out wristbands.",f:"Hundreds of wristbands, and everyone had to sign for one. My hand still hurts.",q:["Did anyone go backstage?","I was far too busy with wristbands to notice. The queue never stopped."],l:S("#b5825a",2,"#1a1412","#2b9a7a","glasses")}],
+{m:3,n:"Ms Patel",r:"Teacher in charge",s:"I was at the front desk handing out wristbands.",f:"Hundreds of wristbands, and everyone had to sign for one. My hand still hurts.",q:["Did anyone go backstage?","I was far too busy with wristbands to notice. The queue never stopped."],l:S("#b5825a",2,"#1a1412","#2a5db0","glasses")}],
 clues:["The livestream shows the host on stage, talking into the microphone, at 3:40 pm.","Zoe told her friends that morning she'd 'do anything' to stop Team Nova winning.","The wristband sign-up sheet has a new name signed every minute or two from 3:30 to 3:50 pm, each one handed out by the teacher in charge.","The canteen Wi-Fi box keeps a log. Nobody touched it after 3 pm.","The fuse box backstage is kept locked. Only two people had a key today: the tournament host and the tech volunteer."],
 culprit:2,key:4,how:"The power was cut at the locked fuse box, and only the host and the tech volunteer had keys. Marcus, the host, was live on stage at 3:40. That leaves Ollie, who said he was fixing the canteen Wi-Fi, but the Wi-Fi box shows nobody touched it after 3 pm. Zoe's big talk was a red herring: she had no key. Ollie's best mate was on the other team."},
 
-{title:"The Great Panda Escape",cams:[{"at": 0, "name": "Path to the panda gate", "t": "11:12 am", "back": "Grace Okafor"}, {"at": 3, "name": "Goat pen", "t": "11:15 am", "show": ["Theo Banks"]}],map:{cols:3,rooms:["Panda enclosure", "Ice cream van", "Penguin show", "Goat pen", "Bird hide"],scene:0},where:"Whitby Wildlife Park, a sunny Sunday",story:"At lunchtime, Mei the red panda was found sitting at the top of an oak tree outside her enclosure. She was safe, but someone had opened her gate on purpose between 11:00 and 11:30 am.",crime:"The panda's gate was opened between 11:00 and 11:30 am.",
+{title:"The Great Panda Escape",map:{cols:3,rooms:["Panda enclosure", "Ice cream van", "Penguin show", "Goat pen", "Bird hide"],scene:0},where:"Whitby Wildlife Park, a sunny Sunday",story:"At lunchtime, Mei the red panda was found sitting at the top of an oak tree outside her enclosure. She was safe, but someone had opened her gate on purpose between 11:00 and 11:30 am.",crime:"The panda's gate was opened between 11:00 and 11:30 am.",
 sus:[{m:2,n:"Hannah Lowe",r:"Penguin keeper",s:"I was doing the 11 o'clock penguin show.",f:"The penguins were naughty today, but the crowd loved it.",q:["Did you see anyone near the pandas?","From the stage I could see the ice cream van. Sid had a queue the whole show."],l:S("#f4d3bb",1,"#d8b25a","#24435a","none")},
 {m:1,n:"Sid Varma",r:"Ice cream seller",s:"I was at my van all morning. It was a hot day!",f:"I sold 200 ice creams today. A new record!",q:["Who walked past your van?","Loads of people. A school group with a young keeper went by, all heading for the goats."],l:S("#b5825a",0,"#1a1412","#6b8f3a","bow")},
 {m:4,n:"Grace Okafor",r:"Wildlife photographer",s:"I was in the bird hide, waiting to photograph an owl.",f:"Red pandas are so hard to photograph. They hide in their box all day.",q:["What could you see from the hide?","The owl box and the path. A big crowd walked towards the penguin show just before eleven."],l:S("#8a5a3a",2,"#0f0b0a","#6b8f3a","glasses")},
-{m:3,n:"Theo Banks",r:"Trainee keeper",s:"I was cleaning out the goat pen with a school group.",f:"Thirty children and twelve goats. Never again.",q:["Who can open the panda gate?","All the keepers have a key, me included. But anyone could reach over and lift the latch."],l:S("#e8b98f",0,"#5a2d1a","#2b9a7a","none")}],
+{m:3,n:"Theo Banks",r:"Trainee keeper",s:"I was cleaning out the goat pen with a school group.",f:"Thirty children and twelve goats. Never again.",q:["Who can open the panda gate?","All the keepers have a key, me included. But anyone could reach over and lift the latch."],l:S("#e8b98f",0,"#5a2d1a","#6b8f3a","none")}],
 clues:["The penguin keeper was on stage at the penguin show from 11:00 to 11:30 am, in front of a big crowd.","Sid's ice cream van is parked right next to the panda enclosure.","The school's teacher says the trainee keeper was in the goat pen with the children from 11:00 to 11:45 am.","The ice cream van's till printed a sale every few minutes all morning, each one served by Sid.","The bird hide's sign-in book shows only one person left it that morning. They went out at 11:05 am and came back at 11:35 am."],
 culprit:2,key:4,how:"Hannah was on stage, Theo was in the goat pen with thirty children, and Sid's till shows he served customers all morning. His van being next to the pandas was a red herring. Grace said she was in the bird hide, but the sign-in book shows the only person in there slipped out from 11:05 to 11:35, right when the gate was opened. Grace let the panda out to get her perfect photo."},
 
-{title:"The Missing Wedding Rings",cams:[{"at": 0, "name": "Hallway to the dressing room", "t": "1:09 pm", "back": "Carlos Mendes"}, {"at": 2, "name": "Hair room", "t": "1:10 pm", "show": ["Ellie Shaw"]}],map:{cols:3,rooms:["Dressing room", "Garden flower beds", "Hair room", "Lake", "Barn"],scene:0},where:"Larkfield Barn, on a summer wedding day",story:"An hour before the wedding, the best man reached into his jacket for the rings and found the box empty. The jacket had been hanging in the dressing room.",crime:"The rings were taken from the dressing room between 1:00 and 1:20 pm.",
+{title:"The Missing Wedding Rings",map:{cols:3,rooms:["Dressing room", "Garden flower beds", "Hair room", "Lake", "Barn"],scene:0},where:"Larkfield Barn, on a summer wedding day",story:"An hour before the wedding, the best man reached into his jacket for the rings and found the box empty. The jacket had been hanging in the dressing room.",crime:"The rings were taken from the dressing room between 1:00 and 1:20 pm.",
 sus:[{m:2,n:"Ellie Shaw",r:"Bridesmaid",s:"I was having my hair done. It took forever.",f:"Seventy hairpins. I counted.",q:["Did anyone come into the hair room?","Only the photographer, asking where Danny was. They were off to the lake together."],l:S("#f3d2b0",1,"#d8b25a","#c8102e","none")},
 {m:3,n:"Danny Price",r:"Best man",s:"They were in my jacket! I'd never lose them.",f:"I was posing by the lake for ages. My face hurts from smiling.",q:["When did you last see the rings?","At midday, in my jacket in the dressing room. I took the jacket off for the lake photos."],l:S("#d9a77c",0,"#3b2416","#2a5db0","bow")},
 {m:4,n:"Carlos Mendes",r:"Wedding DJ",s:"I was setting up the speakers in the barn.",f:"Setting up takes ages. Cables everywhere. Very busy.",q:["Who could see the dressing room?","The garden looks right onto it. Anyone doing the flowers had a perfect view."],l:S("#c98d63",3,"#000","#2a5db0","glasses")},
-{m:1,n:"Aunt Judy",r:"The bride's aunt",s:"I was in the garden, arranging the flowers.",f:"I could see the dressing room window from the flower beds, you know.",q:["Were the speakers ready?","Oh yes. I heard them being tested before half past twelve. Very loud."],l:S("#f4d3bb",2,"#c9c4c0","#7b3fa0","glasses")}],
+{m:1,n:"Aunt Judy",r:"The bride's aunt",s:"I was in the garden, arranging the flowers.",f:"I could see the dressing room window from the flower beds, you know.",q:["Were the speakers ready?","Oh yes. I heard them being tested before half past twelve. Very loud."],l:S("#f4d3bb",2,"#c9c4c0","#2a5db0","glasses")}],
 clues:["The hairdresser says the bridesmaid sat in her chair from 12:45 until 1:30 pm.","Danny had to borrow money from the groom last month.","The wedding planner filmed Aunt Judy arranging flowers in the garden from 1:00 to 1:20 pm.","The photographer took over 80 photos of the best man at the lake between 12:50 and 1:30 pm.","From the flower beds, Aunt Judy saw only one person go into the dressing room, at about 1:10 pm: \"the music man\"."],
 culprit:2,key:4,how:"Ellie was in the hairdresser's chair, Danny was posing for photos at the lake, and Aunt Judy was filmed in the garden. Danny's money trouble was a red herring. From the flower beds, Judy saw \"the music man\" slip into the dressing room at 1:10. That's Carlos, the DJ, who claimed he was busy setting up speakers."},
 
-{title:"The Ghost of Blackwood Castle",cams:[{"at": 0, "name": "Tower stairs", "t": "7:58 pm", "back": "Rob Steele"}, {"at": 3, "name": "Dungeon", "t": "8:05 pm", "show": ["Nina Cole"]}],map:{cols:3,rooms:["Tower", "Great hall", "Gift shop", "Dungeon, under the tower", "Village"],scene:0},where:"Blackwood Castle, on a spooky ghost tour night",story:"At 8 pm, a glowing white ghost floated along the top of the castle tower. Visitors screamed, and the video went viral. But ghosts aren't real, so who was under the sheet?",crime:"The ghost walked the tower from 8:00 to 8:10 pm.",
+{title:"The Ghost of Blackwood Castle",map:{cols:3,rooms:["Tower", "Great hall", "Gift shop", "Dungeon, under the tower", "Village"],scene:0},where:"Blackwood Castle, on a spooky ghost tour night",story:"At 8 pm, a glowing white ghost floated along the top of the castle tower. Visitors screamed, and the video went viral. But ghosts aren't real, so who was under the sheet?",crime:"The ghost walked the tower from 8:00 to 8:10 pm.",
 sus:[{m:4,n:"Lord Fenwick",r:"Castle owner",s:"Ghosts are good for business, but I'd never fake one.",f:"I was at the village dinner all evening. The soup was cold.",q:["Who works late at the castle?","The guide runs the evening tours, and the shop stays open until nine for the tour crowds."],l:S("#f1c9a5",3,"#000","#3d2a6b","bow")},
-{m:3,n:"Nina Cole",r:"Tour guide",s:"I was leading the 8 o'clock tour down in the dungeon.",f:"The dungeon tour is the best one. People love the rats. The fake ones.",q:["Did you hear anything from the dungeon?","Footsteps on the tower stairs, right above us, just before eight. My group thought it was the ghost!"],l:S("#e8b98f",1,"#5a2d1a","#2b9a7a","none")},
+{m:3,n:"Nina Cole",r:"Tour guide",s:"I was leading the 8 o'clock tour down in the dungeon.",f:"The dungeon tour is the best one. People love the rats. The fake ones.",q:["Did you hear anything from the dungeon?","Footsteps on the tower stairs, right above us, just before eight. My group thought it was the ghost!"],l:S("#e8b98f",1,"#5a2d1a","#e07a2f","none")},
 {m:2,n:"Rob Steele",r:"Gift shop manager",s:"I was counting the money in the gift shop till.",f:"We've just had 500 'I saw the ghost' mugs made. Lucky timing, really.",q:["Who wanted a ghost most?","That TV lady, surely. Her whole show depends on it."],l:S("#d9a77c",0,"#4a3426","#e07a2f","glasses")},
 {m:1,n:"Ivy Marsh",r:"TV ghost hunter",s:"I was filming in the great hall, waiting for the ghost to appear.",f:"I've hunted ghosts for 15 years. I've never actually seen one.",q:["Did your camera catch anything?","Only the great hall. But my sound man heard the tower door creak at 7:58."],l:S("#f4d3bb",2,"#0f0b0a","#e07a2f","none")}],
 clues:["Lord Fenwick was at a dinner in the village with 40 other guests until 10 pm.","Ivy's ghost-hunting show will be cancelled unless she films a real ghost this year.","The 8 o'clock dungeon tour group, all 15 of them, say their guide never left them from 7:45 to 8:30 pm.","Ivy's TV camera filmed her in the great hall without a break from 7:30 to 9 pm.","The gift shop till keeps a record. It wasn't opened at all between 7:50 and 8:20 pm."],
 culprit:2,key:4,how:"Lord Fenwick was at the village dinner, Nina, the guide, was with her tour group, and Ivy's own camera filmed her in the great hall. Ivy's show trouble was a red herring. Rob said he was counting the gift shop till, but it wasn't opened between 7:50 and 8:20. He was up the tower in a glowing sheet, and he'd just had 500 'I saw the ghost' mugs made."},
 
-{title:"The Stolen Christmas Star",cams:[{"at": 1, "name": "Market office door", "t": "9:20 pm", "back": "Gus Hale"}, {"at": 4, "name": "Town hall steps", "t": "6:15 pm", "show": ["Mayor Pippa Lane"]}],map:{cols:3,rooms:["Christmas tree", "Market office (lift key)", "Ice rink", "Pub", "Away from the market"],scene:0},where:"Hollybrook town square, during the winter market",story:"On Thursday morning, the town woke up to find the big golden star missing from the top of the Christmas tree. The tree is 12 metres tall, so whoever took it needed help to get up there.",crime:"The star was taken between 9:00 and 10:00 pm.",
+{title:"The Stolen Christmas Star",map:{cols:3,rooms:["Christmas tree", "Market office (lift key)", "Ice rink", "Pub", "Away from the market"],scene:0},where:"Hollybrook town square, during the winter market",story:"On Thursday morning, the town woke up to find the big golden star missing from the top of the Christmas tree. The tree is 12 metres tall, so whoever took it needed help to get up there.",crime:"The star was taken between 9:00 and 10:00 pm.",
 sus:[{m:4,n:"Mayor Pippa Lane",r:"Town mayor",s:"I switched the lights on at 6, then went home.",f:"The switch-on was lovely. The choir sang beautifully.",q:["Who can get into the market office?","Only the stall holders and the council electrician have the code. I don't even know it myself."],l:S("#f1c9a5",1,"#a33b1e","#8a1730","glasses")},
 {m:3,n:"Gus Hale",r:"Decorations stall holder",s:"I packed up my stall at 8 and went to the pub.",f:"Business is slow this year. Nobody wants plain old baubles.",q:["Who uses the lift?","Freya, mostly. But she's been working away all week."],l:S("#e8b98f",3,"#000","#6b8f3a","none")},
-{m:4,n:"Freya North",r:"Council electrician",s:"I haven't been up that tree since I put the lights on Monday.",f:"I'm the only one who's supposed to use the lift. Supposed to.",q:["When did you last use the lift?","On Monday. I left it parked behind the market, with the key back on its hook."],l:S("#c98d63",1,"#1a1412","#e07a2f","none")},
+{m:4,n:"Freya North",r:"Council electrician",s:"I haven't been up that tree since I put the lights on Monday.",f:"I'm the only one who's supposed to use the lift. Supposed to.",q:["When did you last use the lift?","On Monday. I left it parked behind the market, with the key back on its hook."],l:S("#c98d63",1,"#1a1412","#6b8f3a","none")},
 {m:2,n:"Kai Robson",r:"Ice rink helper",s:"I was driving the ice-cleaning machine until 10.",f:"Driving that machine is the best part of the job.",q:["Did you see anything from the rink?","The tree was lit until about nine. Then the top went dark, and I thought a bulb had blown."],l:S("#7a4b2e",0,"#0f0b0a","#6b8f3a","none")}],
 clues:["The town hall camera shows the mayor's car leaving at 6:15 pm, and her neighbour saw her at home all evening.","Kai was heard saying the star would look great on his bedroom wall.","Reaching the star needs the cherry-picker lift. Its key hangs in the market office, and only stall holders and the electrician can get in there.","Freya's van tracker shows she was fixing lights in another town, 50 miles away, all evening.","The landlord says nobody came into the pub between 7:30 and 10 pm. It was the quietest night of the year."],
 culprit:1,key:4,how:"Only stall holders and the electrician could get the lift key, which rules out Kai and the mayor. Kai's comment was a red herring. Freya was 50 miles away. Gus said he went to the pub at 8, but the landlord says nobody came in between 7:30 and 10. Gus used the lift to take the star."},
@@ -775,7 +775,7 @@ function gen(seed,si){
   const calm=sh(CALM);
   ppl.forEach((p,i)=>{p.s=pk(SAYS)(p.room);p.f=(p===cu?R()<.6:R()<.25)?pk(SHIFTY)(p.room):calm[i];p.l={skin:pk(SKIN),hair:Math.floor(R()*4),hairC:pk(HAIRC),shirt:pk(SHIRT),acc:pk(['none','none','glasses','bow'])}});
   const order=sh([0,1,2,3]);const sus=order.map(i=>ppl[i]);
-  let clues,keyC,crime,how;
+  let clues,keyC,crime,how,clr=A;
   if(kind==='keys'){
     const tB=tm(t-30),tA=tm(t+30);
     crime=`The ${item} was taken between ${tm(t-10)} and ${tm(t+10)}.`;
@@ -786,6 +786,7 @@ function gen(seed,si){
       k:`${cu.first} says they were in ${cu.room}. But ${broken}`,
       a:`${T.record} shows ${A.first} in ${A.room} at ${tT}, right in the middle of that time.`};
     let o;do{o=sh(['g','v','o','k','a'])}while(o.slice(0,2).includes('k')||(o.slice(0,2).includes('o')&&o.slice(0,2).includes('a')));
+    {const m={v:Cc,a:A,o:Cc},f=o.slice(0,2).find(k=>m[k]);if(f)clr=m[f]}
     clues=o.map(x=>c[x]);keyC=o.indexOf('k');
     how=`${cu.n} lied about being in ${cu.room}. As one of the ${T.staffWord}, ${cu.first} had ${/^[aeiou]/i.test(T.key)?"an":"a"} ${T.key}, slipped into ${T.scene} at about ${tT} and took the ${item}. ${A.first} was seen elsewhere, and the visitors couldn't get through that door.`;
   }else{
@@ -796,11 +797,12 @@ function gen(seed,si){
       v:`${cap(wit[0])} says ${Cc.first} was in ${Cc.room} from ${tm(t-40)} until ${tm(t+20)}.`,
       k:`${cap(wit[1])} saw ${cu.first} in ${cu.room} until ${tm(t-10)}, and again from ${tm(t+10)}. Nobody saw ${cu.first} anywhere in between.`};
     let o;do{o=sh(['al','a','b','v','k'])}while(o.slice(0,2).includes('k'));
+    {const m={a:A,b:B,v:Cc},f=o.slice(0,2).find(k=>m[k]);if(f)clr=m[f]}
     clues=o.map(x=>c[x]);keyC=o.indexOf('k');
     how=`The door opened at exactly ${tT}. ${A.first}, ${B.first} and ${Cc.first} were all seen somewhere else at that minute. Only ${cu.n} has a gap, from ${tm(t-10)} to ${tm(t+10)}: just long enough to slip into ${T.scene}, take the ${item} and get back to ${cu.room}.`;
   }
-  twin(cu,[B],ppl,pk);
-  const cams=[{room:T.scene,name:`Corridor outside ${T.scene}`,t:kind==='keys'?tT:tm(t-1),back:cu.n},{room:A.room,name:cap(A.room.replace(/^the /,'')),t:tT,show:[A.n]}];
+  twin(cu,[A,B,Cc].filter(p=>p!==clr),ppl,pk);
+  const cams=[{room:T.scene,name:`Corridor outside ${T.scene}`,t:kind==='keys'?tT:tm(t-1),back:cu.n},{room:clr.room,name:cap(clr.room.replace(/^the /,'')),t:tT,show:[clr.n]}];
   return {gen:true,kind,cams,title:(I=>pk([`The Missing ${I}`,`The Vanishing ${I}`,`Who Took the ${I}?`,`The ${I} Affair`]))(item.replace(/(^|\s)\w/g,c=>c.toUpperCase())),
     scene:T.scene,where:`${cap(T.name)}, ${T.when}`,
     story:`The ${item} was locked away in ${T.scene}. When someone went to check on it at ${tm(t+30)}, it was gone. Four people were nearby, and each one says they were somewhere else.`,
@@ -928,7 +930,7 @@ function genX2(seed,si,tp){
       fp:[`There were no fingerprints on the safe. Whoever opened it wore gloves or wiped it clean.`,ALL],
       ...herr(3,5,1)};key='ph';title=`The ${pk(['Secret Code','Midnight Safe','Changed Code'])} ${pk(['Mystery','Heist','Puzzle'])}`;
     how=`The safe was opened with the new code, and only ${nm} were sent it. ${B.first} never saw the text, because their phone sat in lost property all day. ${C2.first} was on a live video call at ${tm(t)}. ${D.first}'s old code didn't work any more. So it was ${A.n}.`}
-  const CD=[[[B,D],C2,0],[[C2,D],F,1],[[B,C2],D,7],[[B,E],C2,1],[[B,C2],E,1]][tp];twin(A,CD[0],P,pk);
+  const CD=[[[B,D,E],C2,0],[[B,C2,D],F,1],[[B,C2,E],D,7],[[B,C2,D],E,1],[[B,C2,D],E,1]][tp];twin(A,CD[0],P,pk);
   const cams=[{room:T.scene,name:`Corridor outside ${T.scene}`,t:tm(t-CD[2]),back:A.n},{room:CD[1].room,name:cap(CD[1].room.replace(/^the /,'')),t:tm(t),show:[CD[1].n]}];
   const ks=Object.keys(c);let o;do{o=sh(ks)}while(o.indexOf(key)<2);
   const order=sh([0,1,2,3,4,5]),sus=order.map(i=>P[i]);
@@ -969,45 +971,60 @@ function mapOf(){const L=x=>{x=String(x).replace(/^the /i,'');return x[0].toUppe
   if(C.map){rooms=C.map.rooms;scene=C.map.scene;cols=C.map.cols}
   else if(C.scene){rooms=[L(C.scene)];C.sus.forEach(s=>{if(s.room&&!rooms.includes(L(s.room)))rooms.push(L(s.room))});(C.extra||[]).forEach(r=>rooms.push(r))}
   else return null;
-  const cams=(C.cams||[]).map(c=>Object.assign({},c,{at:c.at!=null?c.at:rooms.indexOf(L(c.room))}));
-  return {rooms,scene,cams,cols:cols||(rooms.length<=4?2:3),at:C.sus.map(s=>s.m!=null?s.m:s.room?rooms.indexOf(L(s.room)):-1)}}
+  return {rooms,scene,cols:cols||(rooms.length<=4?2:3),at:C.sus.map(s=>s.m!=null?s.m:s.room?rooms.indexOf(L(s.room)):-1)}}
+const ROOMK=[['out',/garden|park|yard|lawn|enclosure|pen\b|field|grounds|flower|crowd|stands|village|square|tree|market|car park|outside|rooftop|path|hide/i],
+  ['water',/lake|pool|tub|rink|tunnel|penguin|jellyfish|turtle|aquarium|spa\b/i],
+  ['away',/out of town|away from|spain|abroad/i],
+  ['eat',/dining|canteen|caf|restaurant|pub|bar\b|kitchen|catering|bakehouse|galley|lounge|ice cream/i],
+  ['bed',/compartment|cabin|bedroom|dorm|suite|trailer|dressing|make-up|hair|costume|physio/i],
+  ['desk',/office|booth|desk|press|study|computer|guard|control|box office|cab\b|fuse|rig/i],
+  ['shelf',/library|archive|stock|shop|gift|store|cloak|reading|children|boot|laundry/i],
+  ['stage',/stage|show|cinema|planetarium|casino|games|gym|great hall|gallery|studio|dinosaur/i],
+  ['car',/van|truck|lift/i]];
+const kindOf=n=>{for(const [k,re] of ROOMK)if(re.test(n))return k;return 'rug'};
+function furn(k,cx,cy,id){const F='style="fill:var(--card);stroke:var(--soft);stroke-width:1.1"',chair=(x,y)=>`<circle cx="${x}" cy="${y}" r="2.6" ${F}/>`;
+  const tbl=(x,y)=>chair(x-9,y)+chair(x+9,y)+chair(x,y-9)+chair(x,y+9)+`<circle cx="${x}" cy="${y}" r="6" ${F}/>`;
+  if(k==='eat')return tbl(cx-12,cy-4)+tbl(cx+12,cy+8);
+  if(k==='bed')return `<rect x="${cx-14}" y="${cy-16}" width="22" height="32" rx="3" ${F}/><rect x="${cx-11}" y="${cy-13}" width="16" height="7" rx="2" ${F}/><path d="M${cx-14} ${cy-2}h22" style="stroke:var(--soft);stroke-width:1"/><rect x="${cx+12}" y="${cy-16}" width="9" height="9" rx="2" ${F}/>`;
+  if(k==='desk')return `<rect x="${cx-16}" y="${cy-12}" width="32" height="13" rx="2" ${F}/><rect x="${cx-8}" y="${cy-10}" width="10" height="6" rx="1" style="fill:var(--line)"/><circle cx="${cx}" cy="${cy+8}" r="4.5" ${F}/>`;
+  if(k==='shelf')return [0,1,2].map(z=>`<rect x="${cx-18}" y="${cy-15+z*11}" width="36" height="6" rx="1.5" ${F}/>`).join('');
+  if(k==='stage')return `<path d="M${cx-20} ${cy-16}h40v16q-20 10-40 0z" ${F}/>`+[-12,0,12].map(z=>`<rect x="${cx+z-4}" y="${cy+8}" width="8" height="5" rx="1.5" ${F}/>`).join('');
+  if(k==='car')return `<rect x="${cx-11}" y="${cy-17}" width="22" height="34" rx="6" ${F}/><rect x="${cx-8}" y="${cy-10}" width="16" height="7" rx="2" style="fill:var(--line)"/><rect x="${cx-8}" y="${cy+5}" width="16" height="6" rx="2" style="fill:var(--line)"/>`;
+  if(k==='out')return [[-12,-6,9],[8,-12,7],[12,8,8]].map(([a,b,r])=>`<circle cx="${cx+a}" cy="${cy+b}" r="${r}" style="fill:color-mix(in srgb,#5aa55a 45%,var(--card));stroke:color-mix(in srgb,#3d7d3d 60%,var(--card));stroke-width:1.1"/><circle cx="${cx+a-r/3}" cy="${cy+b-r/3}" r="${r/3}" style="fill:color-mix(in srgb,#8fd08f 50%,var(--card))"/>`).join('');
+  if(k==='water')return `<path d="M${cx-20} ${cy-6}q4-12 18-11t22 9q2 12-12 15t-24-1q-6-5-4-12z" style="fill:color-mix(in srgb,#5fa8d8 40%,var(--card));stroke:color-mix(in srgb,#3a7fb0 55%,var(--card));stroke-width:1.1"/><path d="M${cx-10} ${cy-2}q4-3 8 0t8 0" style="fill:none;stroke:var(--card);stroke-width:1.2"/>`;
+  if(k==='away')return `<path d="M${cx-20} ${cy+14}q14-10 8-22t14-12" style="fill:none;stroke:var(--soft);stroke-width:5;stroke-linecap:round;opacity:.5"/><path d="M${cx-20} ${cy+14}q14-10 8-22t14-12" style="fill:none;stroke:var(--card);stroke-width:1.2;stroke-dasharray:3 3"/>`;
+  return `<rect x="${cx-18}" y="${cy-12}" width="36" height="24" rx="5" style="fill:none;stroke:var(--soft);stroke-width:1;stroke-dasharray:3 2"/><rect x="${cx-12}" y="${cy-6}" width="24" height="12" rx="3" ${F}/>`}
 function mapSVG(){const M=mapOf();if(!M)return '';
-  const bare=n=>n.replace(/^(Dr|Mr|Mrs|Ms|Miss|Lord|Lady|Aunt|Uncle|Mayor|Coach|Chef|Councillor) /,''),ini=C.sus.map(x=>bare(x.n)[0]),tag=i=>ini.filter(x=>x===ini[i]).length>1?bare(C.sus[i].n).slice(0,2):ini[i];const n=M.rooms.length,c=M.cols,r=Math.ceil(n/c),W=320,g=6,cw=(W-g*(c+1))/c,ch=78,H=g+r*(ch+g);
+  const bare=n=>n.replace(/^(Dr|Mr|Mrs|Ms|Miss|Lord|Lady|Aunt|Uncle|Mayor|Coach|Chef|Councillor) /,''),ini=C.sus.map(x=>bare(x.n)[0]),tag=i=>ini.filter(x=>x===ini[i]).length>1?bare(C.sus[i].n).slice(0,2):ini[i];
+  const n=M.rooms.length,c=M.cols,r=Math.ceil(n/c),W=320,G=8,T=22,cw=(W-2*G)/c,ch=94,H=T+r*ch+24;
   const wrap=(t,max)=>{const w=t.split(' '),out=[];let cur='';w.forEach(x=>{const y=cur?cur+' '+x:x;if(y.length>max&&cur){out.push(cur);cur=x}else cur=y});out.push(cur);return out.slice(0,3)};
-  const max=Math.floor(cw/6.2);let h='';
-  M.rooms.forEach((name,k)=>{const x=g+(k%c)*(cw+g),y=g+Math.floor(k/c)*(ch+g),sc=k===M.scene;
-    h+=`<rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="10" style="fill:${sc?'color-mix(in srgb,var(--berry) 14%,var(--card))':'var(--bg)'};stroke:${sc?'var(--berry)':'var(--line)'};stroke-width:${sc?2:1.2}${sc?';stroke-dasharray:5 4':''}"/>`;
-    const cm=M.cams.map((q,j)=>q.at===k?j:-1).filter(j=>j>=0);
-    const ls=wrap(name,cm.length?max-6:max);ls.forEach((t,j)=>{h+=`<text x="${x+8}" y="${y+16+j*12}" style="font:800 10.5px Nunito,sans-serif;fill:${sc?'var(--berry)':'var(--ink)'}">${esc(t)}</text>`});
-    if(sc)h+=`<text x="${x+8}" y="${y+ch-11}" style="font:800 9.5px Nunito,sans-serif;fill:var(--berry);letter-spacing:.6px">✕ CRIME SCENE</text>`;
-    cm.forEach((j,z)=>{const cx=x+cw-26-z*24,cy=y+6,seen=(st.cams||[]).includes(j);
-      h+=`<g data-cam="${j}"><title>Camera: ${esc(M.cams[j].name)}</title><rect x="${cx-4}" y="${cy-3}" width="26" height="22" fill="transparent"/><rect x="${cx}" y="${cy+3}" width="14" height="10" rx="2.5" style="fill:${seen?'var(--soft)':'var(--ink)'}"/><path d="M${cx+14} ${cy+6} l5 -3 v10 l-5 -3z" style="fill:${seen?'var(--soft)':'var(--ink)'}"/><circle cx="${cx+4}" cy="${cy+8}" r="1.8" style="fill:${seen?'var(--card)':'#e0464a'}"/></g>`});
-    const who=M.at.map((a,i)=>a===k?i:-1).filter(i=>i>=0);
-    who.forEach((i,j)=>{const s=C.sus[i],cx=x+18+j*24,cy=y+ch-16,w=st.wrong.includes(i);
-      h+=`<g data-mi="${i}" style="opacity:${w?.3:1}"><title>${esc(s.n)}</title><circle cx="${cx}" cy="${cy}" r="10.5" style="fill:${s.l&&s.l.shirt||'#888'};stroke:${sel===i?'var(--ink)':'var(--card)'};stroke-width:${sel===i?3:2}"/><text x="${cx}" y="${cy+4}" text-anchor="middle" style="font:800 10px Nunito,sans-serif;fill:#fff">${esc(tag(i))}</text></g>`})});
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of ${esc(M.rooms.join(', '))}. The crime scene is ${esc(M.rooms[M.scene])}.">${h}</svg>`}
-let camI=0;
-function camSVG(cm,n){const W=320,H=200,nameOf=x=>C.sus.findIndex(s=>s.n===x);let ppl='';
-  (cm.show||[]).forEach((x,k)=>{const i=nameOf(x);if(i<0)return;const f=face(C.sus[i].l,i).replace(/<rect width="125" height="100" fill="var\(--mug\)"\/>/,'').replace(/<line [^>]*\/>/g,'').replace('<svg ',`<svg x="${110+k*70}" y="70" width="125" height="100" `);ppl+=f});
-  if(cm.back){const i=nameOf(cm.back),sh=i>=0?C.sus[i].l.shirt:'#555';
-    ppl+=`<g filter="url(#blr)" opacity=".92"><path d="M128 200 q0-46 32-50 q32 4 32 50z" fill="${sh}"/><circle cx="160" cy="128" r="17" fill="#141414"/><path d="M143 122 q17-14 34 0 v8 q-17-7-34 0z" fill="#0c0c0c"/></g>`}
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="CCTV still: ${esc(cm.name)}, ${esc(cm.t)}${cm.show?'. It shows '+esc(cm.show.join(', ')):''}${cm.back?'. A blurry figure from behind':''}">
-  <defs><filter id="blr"><feGaussianBlur stdDeviation="2.2"/></filter><pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="rgba(0,0,0,.18)"/></pattern><radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".65"/></radialGradient></defs>
-  <rect width="${W}" height="${H}" fill="#3b4540"/><path d="M0 200 L70 120 H250 L320 200z" fill="#4c5751"/><rect x="70" y="30" width="180" height="90" fill="#56625b"/>
-  ${cm.back?'<rect x="134" y="50" width="52" height="70" rx="2" fill="#2c332f"/><circle cx="178" cy="88" r="2.4" fill="#9aa39e"/>':'<rect x="95" y="52" width="46" height="30" rx="2" fill="#6d7a73"/><rect x="190" y="60" width="38" height="56" rx="2" fill="#46514b"/>'}
-  <path d="M70 120 L0 200 M250 120 L320 200" stroke="#2f3733" stroke-width="2"/>
-  ${ppl}
-  <rect width="${W}" height="${H}" fill="url(#scan)"/><rect width="${W}" height="${H}" fill="url(#vig)"/>
-  <circle cx="16" cy="16" r="5" fill="#e0464a"><animate attributeName="opacity" values="1;.2;1" dur="1.4s" repeatCount="indefinite"/></circle>
-  <text x="26" y="20" style="font:700 11px ui-monospace,Menlo,monospace;fill:#f2f2f2">REC  CAM ${n+1}</text>
-  <text x="${W-10}" y="20" text-anchor="end" style="font:700 11px ui-monospace,Menlo,monospace;fill:#f2f2f2">${esc(play>=0?dateOf(play).toUpperCase():'')}</text>
-  <text x="10" y="${H-10}" style="font:700 11px ui-monospace,Menlo,monospace;fill:#f2f2f2">${esc(cm.name.toUpperCase().slice(0,34))}</text>
-  <text x="${W-10}" y="${H-10}" text-anchor="end" style="font:700 13px ui-monospace,Menlo,monospace;fill:#f2c14e">${esc(cm.t.toUpperCase())}</text></svg>`}
-function camHTML(){const M=mapOf(),cm=M&&M.cams[camI];if(!cm)return '';
-  const cap2=cm.back?`Someone heading towards the scene at ${esc(cm.t)}, seen from behind. It's too blurry to see a face, but you can make out the colour of their top. Compare it with the line-up.`
-    :`${esc(cm.show.map(x=>x).join(' and '))} on camera at ${esc(cm.t)}.`;
-  return `<h2 id="mTitle">Camera ${camI+1}: ${esc(cm.name[0].toUpperCase()+cm.name.slice(1))}</h2><div class="camv">${camSVG(cm,camI)}</div><p style="margin:0">${cap2}</p>
-  ${M.cams.length>1?`<div class="tools" style="margin-top:12px">${M.cams.map((c,j)=>j===camI?'':`<button class="pill p-soft" data-camgo="${j}">Watch camera ${j+1}</button>`).join('')}</div>`:''}`}
+  const box=M.rooms.map((name,k)=>{const x=G+(k%c)*cw,y=T+Math.floor(k/c)*ch;return {name,k,x,y,w:k===n-1?W-G-x:cw,kind:kindOf(name),sc:k===M.scene}});
+  const floor=b=>b.sc?'color-mix(in srgb,var(--berry) 10%,var(--card))':b.kind==='out'?'color-mix(in srgb,#7bbf6a 16%,var(--card))':b.kind==='water'?'color-mix(in srgb,#6fb3e0 12%,var(--card))':b.kind==='away'?'var(--card)':'var(--bg)';
+  const pat=b=>b.kind==='out'?'url(#mGrass)':b.kind==='away'?'url(#mHatch)':b.kind==='water'||b.kind==='bed'||b.kind==='eat'?'url(#mTile)':'url(#mWood)';
+  let h=`<defs><pattern id="mWood" width="40" height="7" patternUnits="userSpaceOnUse"><path d="M0 6.5h40M14 0v6.5" style="stroke:var(--line);stroke-width:.8"/></pattern><pattern id="mTile" width="11" height="11" patternUnits="userSpaceOnUse"><path d="M0 10.5h11M10.5 0v11" style="stroke:var(--line);stroke-width:.8"/></pattern><pattern id="mGrass" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M3 4l1-2.5M9 10l1-2.5" style="stroke:color-mix(in srgb,#5aa55a 55%,var(--card));stroke-width:1;stroke-linecap:round"/></pattern><pattern id="mHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v8" style="stroke:var(--line);stroke-width:1.2"/></pattern></defs>`;
+  h+=`<text x="${G}" y="14" style="font:800 9.5px Nunito,sans-serif;fill:var(--soft);letter-spacing:.8px">BIRD'S-EYE VIEW</text><g transform="translate(${W-G-8} 11)"><path d="M0 -8l4 9-4-2.4-4 2.4z" style="fill:var(--ink)"/><text x="-14" y="3" text-anchor="middle" style="font:900 10px Nunito,sans-serif;fill:var(--ink)">N</text></g>`;
+  box.forEach(b=>{h+=`<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${ch}" style="fill:${floor(b)}"/><rect x="${b.x}" y="${b.y}" width="${b.w}" height="${ch}" fill="${pat(b)}" opacity="${b.kind==='out'?1:.7}"/>`;
+    h+=`<g opacity=".85">${furn(b.kind,b.x+b.w-30,b.y+ch/2+2)}</g>`;
+    if(b.sc)h+=`<rect x="${b.x+5}" y="${b.y+5}" width="${b.w-10}" height="${ch-10}" rx="3" style="fill:none;stroke:#e9b32a;stroke-width:3;stroke-dasharray:9 5"/><g transform="translate(${b.x+b.w-54} ${b.y+ch-24})"><path d="M0 12l6-12 6 12z" style="fill:#f2c14e;stroke:#b98a10;stroke-width:1"/><text x="6" y="10.5" text-anchor="middle" style="font:900 7px Nunito,sans-serif;fill:#5a4300">1</text></g>`});
+  // walls with doorways
+  const dark='var(--ink)',wl=(x1,y1,x2,y2,w)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:${dark};stroke-width:${w};stroke-linecap:square"/>`,arc=d=>`<path d="${d}" style="fill:none;stroke:var(--soft);stroke-width:1"/>`;
+  const D=9;
+  box.forEach(b=>{const nx=box[b.k+1];if(nx&&nx.y===b.y){const bx=b.x+b.w,my=b.y+ch/2;
+      if(b.kind==='away'||nx.kind==='away')h+=wl(bx,b.y,bx,b.y+ch,2.2);
+      else h+=wl(bx,b.y,bx,my-D,2.2)+wl(bx,my+D,bx,b.y+ch,2.2)+arc(`M${bx} ${my-D}a${2*D} ${2*D} 0 0 1 ${2*D} ${2*D}`)+`<line x1="${bx}" y1="${my+D}" x2="${bx+2*D}" y2="${my+D}" style="stroke:var(--soft);stroke-width:1.3"/>`}});
+  for(let row=1;row<r;row++){const y=T+row*ch,gaps=box.filter(b=>b.y===y&&b.kind!=='away').map(b=>{const above=box.filter(a=>a.y===y-ch&&a.x<b.x+b.w*0.5+D&&a.x+a.w>b.x+b.w*0.5-D)[0];return above&&above.kind!=='away'?b.x+b.w*0.5:null}).filter(v=>v!=null).sort((a,b)=>a-b);
+    let x0=G;gaps.forEach(m=>{h+=wl(x0,y,m-D,y,2.2)+arc(`M${m+D} ${y}a${2*D} ${2*D} 0 0 1 ${-2*D} ${2*D}`)+`<line x1="${m-D}" y1="${y}" x2="${m-D}" y2="${y+2*D}" style="stroke:var(--soft);stroke-width:1.3"/>`;x0=m+D});h+=wl(x0,y,W-G,y,2.2)}
+  const Hb=T+r*ch;h+=`<rect x="${G}" y="${T}" width="${W-2*G}" height="${r*ch}" rx="3" style="fill:none;stroke:${dark};stroke-width:4"/>`;
+  const fr=box.find(b=>b.y===Hb-ch&&b.kind!=='away');if(fr){const mx=fr.x+Math.min(34,fr.w/2);h+=`<rect x="${mx-10}" y="${Hb-3}" width="20" height="6" style="fill:var(--card)"/><path d="M${mx} ${Hb+16}v-9m-4 4l4-4 4 4" style="fill:none;stroke:var(--soft);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/><text x="${mx+9}" y="${Hb+17}" style="font:800 9px Nunito,sans-serif;fill:var(--soft)">WAY IN</text>`}
+  // labels and people
+  const max=Math.floor((b=>b)(cw)/6.4);
+  box.forEach(b=>{const ls=wrap(b.name,Math.floor(b.w/6.4)-1);
+    if(b.sc)h+=`<g transform="translate(${b.x+b.w-82} ${b.y-7})"><rect width="76" height="14" rx="3" style="fill:#f2c14e;stroke:#b98a10;stroke-width:1"/><text x="38" y="10.2" text-anchor="middle" style="font:900 8px Nunito,sans-serif;fill:#3d2e00;letter-spacing:.6px">CRIME SCENE</text></g>`;
+    ls.forEach((t,j)=>{h+=`<text x="${b.x+9}" y="${b.y+19+j*12}" style="font:800 10.5px Nunito,sans-serif;fill:${b.sc?'var(--berry)':'var(--ink)'};paint-order:stroke;stroke:${floor(b)};stroke-width:3px;stroke-linejoin:round">${esc(t)}</text>`});
+    const who=M.at.map((a,i)=>a===b.k?i:-1).filter(i=>i>=0);
+    who.forEach((i,j)=>{const s=C.sus[i],cx=b.x+20+j*25,cy=b.y+ch-19,w=st.wrong.includes(i);
+      h+=`<g data-mi="${i}" style="opacity:${w?.3:1};cursor:pointer"><title>${esc(s.n)}</title><ellipse cx="${cx+1.5}" cy="${cy+2.5}" rx="11" ry="10" style="fill:rgba(0,0,0,.14)"/><circle cx="${cx}" cy="${cy}" r="11" style="fill:${s.l&&s.l.shirt||'#888'};stroke:${sel===i?'var(--ink)':'var(--card)'};stroke-width:${sel===i?3:2}"/><text x="${cx}" y="${cy+3.6}" text-anchor="middle" style="font:800 10px Nunito,sans-serif;fill:#fff">${esc(tag(i))}</text></g>`})});
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Bird's-eye map of ${esc(M.rooms.join(', '))}. The crime scene is ${esc(M.rooms[M.scene])}.">${h}</svg>`}
 function face(l,i){
   const lines=[20,40,60,80].map(y=>`<line x1="0" x2="125" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1"/>`).join('');
   const top=[`<path d="M44 44 q0-22 18.5-22 t18.5 22 q-4-12-18.5-12 t-18.5 12z" fill="${l.hairC}"/>`,
@@ -1031,10 +1048,10 @@ function face(l,i){
 let day,play,C,st,stats,sel=-1,shakeI=-1,endless=false,extreme=false,prof,lastStars=null,winI=-1;
 const fresh=()=>({day:play,revealed:START_CLUES,wrong:[],ruled:[],flag:[],asked:[],nudged:[],log:[],done:false,won:false,newClue:-1,t0:Date.now(),t1:null,ms:0,startedAt:null,playedAt:null});
 const loadDay=d=>{const g=ls.get('mystique-d'+d,null);if(g)return g;const old=ls.get('mystique-game',null);return old&&old.day===d?old:null};
-const save=()=>{ls.set(endless?'mystique-endless':extreme?'mystique-x'+play:'mystique-d'+play,st);ls.set('mystique-stats',stats);ls.set('mystique-profile',prof)};
+const save=()=>{ls.set(endless?(extreme?'mystique-endless-x':'mystique-endless'):extreme?'mystique-x'+play:'mystique-d'+play,st);ls.set('mystique-stats',stats);ls.set('mystique-profile',prof)};
 const isPractice=()=>endless||play!==day;
 function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
-const maxG=()=>st&&st.x?2:MAXG;
+const maxG=()=>st&&st.x?2:(endless||play>=5)?2:MAXG;
 const left=()=>maxG()-st.wrong.length;
 const xFor=d=>d<5?genX(d*104729+7,d+5):genX2(d*104729+7,d+5,d+1);
 const TITLEW=['Dr','Mr','Mrs','Ms','Miss','Lord','Lady','Aunt','Uncle','Mayor','Coach','Chef','Sir','Professor','Captain','Councillor'];
@@ -1064,7 +1081,7 @@ const when=ts=>new Date(ts).toLocaleString('en-GB',{weekday:'short',day:'numeric
 const todayLabel=()=>new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
 
 function render(){
-  $('caseNo').textContent=endless?'Endless case':extreme?`Extreme #${play+1} · ${dateOf(play)}`:`Case #${play+1} · ${dateOf(play)}`;
+  $('caseNo').textContent=endless?(extreme?'Endless Extreme':'Endless case'):extreme?`Extreme #${play+1} · ${dateOf(play)}`:`Case #${play+1} · ${dateOf(play)}`;
   document.body.classList.toggle('xmode',extreme);$('practice').classList.toggle('xbar',extreme);$('helpTools').hidden=extreme;
   $('practiceTx').textContent=endless?'Endless mode, just for fun.':extreme?`Extreme case: ${C.sus.length} suspects, ${C.clues.length} clues, only 2 guesses and no help.${play!==day?" It won't change your streak.":''}`:"Practice case, it won't change your streak.";
   const lv=lvlOf(prof.xp);$('menuLvl').textContent=lv;
@@ -1112,7 +1129,7 @@ $('lineup').addEventListener('click',e=>{
   if(f){const i=+f.dataset.flag;st.flag=st.flag||[];st.flag=st.flag.includes(i)?st.flag.filter(x=>x!==i):[...st.flag,i];st.ruled=st.ruled.filter(x=>x!==i);sfx('tap');save();render();return}
   if(q){st.asked.push(+q.dataset.ask);sfx('tap');save();render();return}
   const c=e.target.closest('.sus');if(c)pick(+c.dataset.i)});
-$('mapBox').addEventListener('click',e=>{const cg=e.target.closest('[data-cam]');if(cg){camI=+cg.dataset.cam;st.cams=st.cams||[];if(!st.cams.includes(camI)){st.cams.push(camI);save()}sfx('clue');openModal('cam');render();return}const g=e.target.closest('[data-mi]');if(g){pick(+g.dataset.mi);document.querySelector(`.sus[data-i="${g.dataset.mi}"]`)?.scrollIntoView({behavior:'smooth',block:'center'})}});
+$('mapBox').addEventListener('click',e=>{const g=e.target.closest('[data-mi]');if(g){pick(+g.dataset.mi);document.querySelector(`.sus[data-i="${g.dataset.mi}"]`)?.scrollIntoView({behavior:'smooth',block:'center'})}});
 $('lineup').addEventListener('keydown',e=>{const c=e.target.closest('.sus');if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+c.dataset.i)}});
 function reveal(){if(st.revealed<C.clues.length){st.newClue=st.revealed;st.revealed++;return true}return false}
 $('moreBtn').onclick=()=>{if(reveal()){sfx('clue');st.log.push('c');save();render();toast('New clue added, −1★');document.querySelector('.clue.new')?.scrollIntoView({behavior:'smooth',block:'center'})}};
@@ -1186,18 +1203,18 @@ function leagueHTML(){if(!LEAGUE)return `<h2 id="mTitle">World league</h2><p sty
   <p style="margin:0;color:var(--soft);font-size:13px;font-weight:700">Only your league name and score are shared. Your name updates on your next case.</p>`}
 function finish(){
   st.done=true;st.t1=Date.now();st.playedAt=Date.now();
-  if(extreme){if(play===day){const x=stats.x;x.played++;if(st.won){x.solved++;x.streak=x.last===day-1?x.streak+1:1;x.best=Math.max(x.best,x.streak);x.last=day}else x.streak=0}}
+  if(extreme&&!endless){if(play===day){const x=stats.x;x.played++;if(st.won){x.solved++;x.streak=x.last===day-1?x.streak+1:1;x.best=Math.max(x.best,x.streak);x.last=day}else x.streak=0}}
   else if(!isPractice()){
     stats.played++;stats.dist=stats.dist||[0,0,0,0,0,0];stats.dist[starsOf(st)]++;
     if(st.won){stats.solved++;stats.streak=stats.last===day-1?stats.streak+1:1;stats.best=Math.max(stats.best,stats.streak);stats.last=day;if(stats.streak%7===0&&(stats.freeze||0)<2){stats.freeze=(stats.freeze||0)+1;setTimeout(()=>toast('You earned a streak freeze!'),3400)}}
     else stats.streak=0;
   }
-  if(endless&&st.won){stats.endless=(stats.endless||0)+1}
+  if(endless&&st.won){if(extreme)stats.endlessX=(stats.endlessX||0)+1;else stats.endless=(stats.endless||0)+1}
   if(!endless&&!extreme&&play!==day&&st.won){stats.past=(stats.past||0)+1}
   if(!st.badgeDone){st.badgeDone=1;st.newBadges=checkBadges().map(b=>b[0]);if(st.newBadges.length)setTimeout(()=>{toast(`New badge: ${BADGES.find(b=>b[0]===st.newBadges[0])[2]}!`);sfx('stamp')},1500)}
   if(st.won){confetti();sfx('win')}else sfx('lose');
   if(st.xpGiven==null){const n=starsOf(st),pastHalf=play!==day&&!endless;
-    let g=endless?(st.won?n*4:0):extreme?(st.won?(n===5?70:40):10):(st.won?10+n*10:5);if(pastHalf)g=Math.round(g/2);
+    let g=endless?(extreme?(st.won?(n===5?30:15):0):(st.won?n*4:0)):extreme?(st.won?(n===5?70:40):10):(st.won?10+n*10:5);if(pastHalf)g=Math.round(g/2);
     const before=lvlOf(prof.xp);prof.xp+=g;st.xpGiven=g;const after=lvlOf(prof.xp);
     if(g)setTimeout(()=>toast(`+${g} XP`),400);
     if(after>before)setTimeout(()=>{{const nu=ACCENTS.find(a=>a[1]>before&&a[1]<=after);toast(`Level up! You're now Lv ${after}: ${titleOf(after)}`+(nu?`. New colour: ${nu[2]}`:''))};sfx('win');confetti()},2600)}
@@ -1209,7 +1226,7 @@ const SITE='https://mystique-daily.netlify.app';
 const caseLink=()=>endless?SITE:extreme?`${SITE}/#extreme-${play+1}`:`${SITE}/#case-${play+1}`;
 function shareText(){
   const played=st.playedAt?new Date(st.playedAt).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}):todayLabel();
-  const head=endless?`Mystique endless · ${played}`:extreme?`Mystique EXTREME #${play+1} · ${dateOf(play)}`:`Mystique #${play+1} · ${dateOf(play)}${isPractice()?` (played ${played})`:''}`;
+  const head=endless?`Mystique ${extreme?'ENDLESS EXTREME':'endless'} · ${played}`:extreme?`Mystique EXTREME #${play+1} · ${dateOf(play)}`:`Mystique #${play+1} · ${dateOf(play)}${isPractice()?` (played ${played})`:''}`;
   return `${head}\n${starStr(starsOf(st))} ${RANKS[starsOf(st)]} · ${fmt(elapsed())}\n${journey()||'✅'}\nDetective Lv ${lvlOf(prof.xp)} ${titleOf(lvlOf(prof.xp))}\n${endless?'Play Mystique: ':extreme?'Dare to try it? ':'Try this case: '}${caseLink()}`;
 }
 function statsHTML(){const pct=stats.played?Math.round(stats.solved/stats.played*100):0;const d=stats.dist||[0,0,0,0,0,0],mx=Math.max(1,...d);
@@ -1247,13 +1264,12 @@ function archHTML(){
 function openModal(kind){
   let h='';const done=st.done;
   if(kind==='help'){h=`<h2 id="mTitle">How to play</h2><p style="margin:0">A new mystery every day. Everyone gets the same case, and it resets at midnight.</p>
-    <ol class="steps"><li>Read the case and check the <b>scene map</b>. Tap the cameras on it to watch the footage, then read the clues. Tip: look for the one person who can't be accounted for.</li><li>Tap <b>Ask more</b> to question a suspect. It's free, and some of them slip up. You also get one <b>question token</b> per case: ask any suspect one extra question.</li><li>Use your notebook: mark people <b>Suspicious</b> or <b>Rule out</b> the ones with an alibi. Your notes are saved.</li><li>Pick who did it and press <b>Accuse</b>. You get 3 tries.<span class="kbd"> On a keyboard, press the suspect's number to pick and Enter to accuse.</span></li><li>You start on ★★★★★. Each extra clue, nudge or wrong guess costs a star.</li><li>Solving cases earns XP. Level up from Rookie all the way to Legend, and collect 15 badges along the way.</li></ol>
+    <ol class="steps"><li>Read the case and check the <b>scene map</b>. It's a bird's-eye view: see who was where, then read the clues. Tip: look for the one person who can't be accounted for.</li><li>Tap <b>Ask more</b> to question a suspect. It's free, and some of them slip up. You also get one <b>question token</b> per case: ask any suspect one extra question.</li><li>Use your notebook: mark people <b>Suspicious</b> or <b>Rule out</b> the ones with an alibi. Your notes are saved.</li><li>Pick who did it and press <b>Accuse</b>. You get 2 tries.<span class="kbd"> On a keyboard, press the suspect's number to pick and Enter to accuse.</span></li><li>You start on ★★★★★. Each extra clue, nudge or wrong guess costs a star.</li><li>Solving cases earns XP. Level up from Rookie all the way to Legend, and collect 15 badges along the way.</li></ol>
     <p style="margin:0 0 10px"><b>Extreme case:</b> one long, hard case a day from the menu at the top left. Six suspects, ten clues shown at once (some are red herrings), only two guesses and no help.</p>
     <p style="margin:0">The timer only runs while you're playing. Finish fast with all five stars to be a Master detective, then share your result. Missed a day? Open <b>Past cases</b> from the menu at the top left, or tap the ∞ Endless button at the top to play as many extra cases as you like.</p>`}
   else if(kind==='arch')h=archHTML();
   else if(kind==='perks')h=perksHTML();
   else if(kind==='token')h=tokenHTML(tokI);
-  else if(kind==='cam')h=camHTML();
   else if(kind==='league')h=leagueHTML();
   else if(kind==='app'){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);h=`<h2 id="mTitle">Put Mystique on your home screen</h2><p style="margin:0 0 12px">Open it like an app, one tap a day. It's free and takes ten seconds.</p>
     ${installEv?'<p style="margin:0 0 12px"><button class="pill p-berry" id="instBtn">Add to home screen</button></p>':''}
@@ -1263,13 +1279,13 @@ function openModal(kind){
   else if(kind==='stats'&&(!done||extreme||endless)){h=`<h2 id="mTitle">Your record</h2>${statsHTML()}${calHTML()}${xStatsHTML()}<p style="margin:0;color:var(--soft);font-weight:700">${done?'':"Solve today's case to get a result you can share."}</p>`}
   else{const s=C.sus[C.culprit];
     h=`<span class="stamp" style="color:${st.won?'var(--sage)':'var(--berry)'}">${st.won?'CASE SOLVED':'CASE CLOSED'}</span><h2 id="mTitle">${RANKS[starsOf(st)]}</h2><div class="journey">${journey()||'✅'}</div><p style="margin:0 0 4px;color:var(--soft);font-weight:700">${starStr(starsOf(st))} · ${fmt(elapsed())}${isPractice()?' · practice':''}</p><p style="margin:0;color:var(--soft);font-size:14px;font-weight:700">${st.won?'Solved':'Played'} on ${when(st.playedAt||Date.now())}${endless||play===day?'':` · case for ${dateOf(play)}`}</p>
-    <p style="margin:10px 0 0">It was <b>${esc(s.n)}</b>, ${esc(s.r.toLowerCase())}.</p><div class="how">${esc(C.how)}<br><br><b>The clue that cracked it:</b> #${C.key+1}. ${esc(C.clues[C.key])}</div>${xpHTML()}<div class="card" id="shareCard"></div>${extreme?xStatsHTML():statsHTML()}${stats.endless?`<p style="margin:0 0 10px;color:var(--soft);font-weight:700;font-size:14px">Endless cases solved: ${stats.endless}</p>`:''}`}
+    <p style="margin:10px 0 0">It was <b>${esc(s.n)}</b>, ${esc(s.r.toLowerCase())}.</p><div class="how">${esc(C.how)}<br><br><b>The clue that cracked it:</b> #${C.key+1}. ${esc(C.clues[C.key])}</div>${xpHTML()}<div class="card" id="shareCard"></div>${endless&&extreme?'':extreme?xStatsHTML():statsHTML()}${endless&&extreme?`<p style="margin:0 0 10px;color:var(--soft);font-weight:700;font-size:14px">Endless Extreme cases solved: ${stats.endlessX||0}</p>`:stats.endless?`<p style="margin:0 0 10px;color:var(--soft);font-weight:700;font-size:14px">Endless cases solved: ${stats.endless}</p>`:''}`}
   $('mBody').innerHTML=h;
-  if($('shareCard')){const n=starsOf(st);$('shareCard').innerHTML=`<p class="ct">Mystique ${endless?'endless':extreme?'Extreme #'+(play+1):'#'+(play+1)}</p><p class="cs">${esc(C.title)} · ${endless?when(st.playedAt||Date.now()):dateOf(play)}</p><div class="cst">${'★'.repeat(n)}<span style="color:var(--line)">${'★'.repeat(5-n)}</span></div><p class="cr">${RANKS[n]} · ${fmt(elapsed())}</p><div class="cj">${journey()||'✅'}</div><div class="cl">${esc(caseLink().replace('https://',''))}</div>`}
+  if($('shareCard')){const n=starsOf(st);$('shareCard').innerHTML=`<p class="ct">Mystique ${endless?(extreme?'Endless Extreme':'endless'):extreme?'Extreme #'+(play+1):'#'+(play+1)}</p><p class="cs">${esc(C.title)} · ${endless?when(st.playedAt||Date.now()):dateOf(play)}</p><div class="cst">${'★'.repeat(n)}<span style="color:var(--line)">${'★'.repeat(5-n)}</span></div><p class="cr">${RANKS[n]} · ${fmt(elapsed())}</p><div class="cj">${journey()||'✅'}</div><div class="cl">${esc(caseLink().replace('https://',''))}</div>`}
   $('shareBtn').hidden=!(done&&kind==='result'&&!!navigator.share);
   if(kind==='result'&&done)setTimeout(()=>sfx('stamp'),120);
   $('copyBtn').hidden=!(done&&kind==='result');$('imgBtn').hidden=!(done&&kind==='result');
-  const xs=ls.get('mystique-x'+day,null);$('xBtn').hidden=!(kind==='result'&&done&&!extreme&&!(xs&&xs.done));
+  $('endlessBtn').textContent=endless&&extreme?'Next Endless Extreme case':'Play an endless case';const xs=ls.get('mystique-x'+day,null);$('xBtn').hidden=!(kind==='result'&&done&&!extreme&&!(xs&&xs.done));
   $('endlessBtn').hidden=!(kind==='arch'||(kind==='result'&&done));
   {const tz=$('teaser');tz.hidden=!(kind==='result'&&done&&!endless&&!extreme&&play===day);if(!tz.hidden)tz.innerHTML=`Tomorrow: <b>${esc(caseFor(day+1).title)}</b>`}
   $('closeBtn').textContent=kind==='help'?"Let's go":'Close';
@@ -1279,7 +1295,6 @@ function openModal(kind){
 $('mBody').addEventListener('input',e=>{if(e.target.id==='profName'){prof.name=e.target.value.slice(0,20);save();render()}});
 let installEv=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e});
 $('mBody').addEventListener('click',async e=>{
-  {const cg=e.target.closest('[data-camgo]');if(cg){camI=+cg.dataset.camgo;st.cams=st.cams||[];if(!st.cams.includes(camI)){st.cams.push(camI);save()}$('mBody').innerHTML=camHTML();sfx('tap');render();return}}
   {const tq=e.target.closest('[data-tq]');if(tq){tokI=+tq.dataset.tq;$('mBody').innerHTML=tokenHTML(tokI);sfx('tap');return}
    const tk=e.target.closest('[data-tk]');if(tk&&!st.qa&&!st.done&&tokI>=0){const s=C.sus[tokI],qs=[...(s.q?[s.q[0]]:[]),QN],q=qs[+tk.dataset.tk];
      st.qa={i:tokI,q,a:q===QN?noticeAns(tokI):s.q[1]};if(!st.asked.includes(tokI))st.asked.push(tokI);save();$('modal').hidden=true;sfx('clue');render();
@@ -1299,7 +1314,7 @@ $('menuBtn').onclick=()=>{lgTagSet();openDrawer()};
 const THEMES=['auto','light','dark'],TNAME={auto:'Auto',light:'Light',dark:'Dark'};
 function applyTheme(){const t=ls.get('mystique-theme','auto');if(t==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;$('themeTag').textContent=TNAME[t]||'Auto'}
 $('drawer').addEventListener('click',e=>{if(e.target.id==='drawer'){closeDrawer();return}const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;if(g==='theme'){const t=ls.get('mystique-theme','auto');ls.set('mystique-theme',THEMES[(THEMES.indexOf(t)+1)%3]);applyTheme();sfx('tap');return}closeDrawer();
-  if(g==='daily'){load(day);window.scrollTo({top:0,behavior:'smooth'})}else if(g==='extreme'){loadExtreme(day);window.scrollTo({top:0,behavior:'smooth'})}else if(g==='endless'){newEndless()}else openModal(g)});
+  if(g==='daily'){load(day);window.scrollTo({top:0,behavior:'smooth'})}else if(g==='extreme'){loadExtreme(day);window.scrollTo({top:0,behavior:'smooth'})}else if(g==='endless'){newEndless()}else if(g==='endlessx'){newEndlessX();toast('Endless Extreme. Good luck, detective!')}else openModal(g)});
 $('promoBtn').onclick=()=>{loadExtreme(day);window.scrollTo({top:0,behavior:'smooth'});toast('Extreme case. Good luck, detective!')};
 $('lgBtn').onclick=()=>{lgTab=extreme?'extreme':'daily';openModal('league')};
 $('xBtn').onclick=()=>{$('modal').hidden=true;loadExtreme(day);window.scrollTo({top:0,behavior:'smooth'});toast('Extreme case. Good luck, detective!')};
@@ -1307,7 +1322,8 @@ $('archBtn').onclick=()=>openModal('arch');$('helpBtn').onclick=()=>openModal('h
 $('backBtn').onclick=()=>load(day);
 $('endTop').onclick=()=>{newEndless();toast('New endless case, just for fun')};
 const newEndless=()=>{$('modal').hidden=true;loadEndless(Math.floor(Math.random()*1e9));window.scrollTo({top:0,behavior:'smooth'})};
-$('newBtn').onclick=newEndless;$('endlessBtn').onclick=newEndless;
+const newEndlessX=()=>{$('modal').hidden=true;loadEndlessX(Math.floor(Math.random()*1e9));window.scrollTo({top:0,behavior:'smooth'})};
+$('newBtn').onclick=()=>endless&&extreme?newEndlessX():newEndless();$('endlessBtn').onclick=()=>endless&&extreme?newEndlessX():newEndless();
 $('closeBtn').onclick=()=>{$('modal').hidden=true;try{document.activeElement.blur()}catch(e){};ls.set('mystique-seen-help',true)};
 $('modal').addEventListener('click',e=>{if(e.target.id==='modal')$('closeBtn').click()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('drawer').hidden){closeDrawer();$('menuBtn').focus();return}if(e.key==='Escape'&&!$('modal').hidden){$('closeBtn').click();return}
@@ -1323,7 +1339,7 @@ async function makeImage(){
   g.strokeStyle=cream;g.lineCap='round';g.lineWidth=16;g.beginPath();g.arc(170,118,44,0,7);g.stroke();g.lineWidth=22;g.beginPath();g.moveTo(203,152);g.lineTo(240,190);g.stroke();
   g.fillStyle=cream;g.font='700 108px Fraunces, Georgia, serif';g.textBaseline='middle';g.textAlign='left';g.fillText('Mystique',275,128);
   g.textAlign='center';g.fillStyle=acc;g.font='800 40px Nunito, Arial, sans-serif';
-  g.fillText(endless?'ENDLESS CASE':(extreme?`EXTREME #${play+1}`:`CASE #${play+1}`)+' · '+dateOf(play).toUpperCase(),W/2,340);
+  g.fillText(endless?(extreme?'ENDLESS EXTREME':'ENDLESS CASE'):(extreme?`EXTREME #${play+1}`:`CASE #${play+1}`)+' · '+dateOf(play).toUpperCase(),W/2,340);
   g.fillStyle=dark;g.font='700 74px Fraunces, Georgia, serif';
   const lines=[];let cur='';C.title.split(' ').forEach(w=>{const t=cur?cur+' '+w:w;if(g.measureText(t).width>920&&cur){lines.push(cur);cur=w}else cur=t});lines.push(cur);
   const L=lines.slice(0,3);L.forEach((l,i)=>g.fillText(l,W/2,440+i*88));
@@ -1354,6 +1370,9 @@ function loadExtreme(d,saved){
   ls.set('mystique-mode',{day:today(),m:'x',d});endless=false;extreme=true;play=d;C=xFor(d);const g=saved||ls.get('mystique-x'+d,null);
   st=g&&g.day===d?Object.assign(fresh(),g):fresh();st.x=true;st.revealed=C.clues.length;st.newClue=-1;sel=-1;render();
 }
+function loadEndlessX(seed,saved){
+  ls.set('mystique-mode',{day:today(),m:'ex'});extreme=true;endless=true;play=-1;C=genX2(seed,seed%97,seed%5);st=saved||Object.assign(fresh(),{seed});st.x=true;st.revealed=C.clues.length;st.newClue=-1;sel=-1;if(!saved)save();render();
+}
 function loadEndless(seed,saved){
   ls.set('mystique-mode',{day:today(),m:'e'});extreme=false;endless=true;play=-1;C=gen(seed);st=saved||Object.assign(fresh(),{seed});st.newClue=-1;sel=-1;if(!saved)save();render();
 }
@@ -1372,8 +1391,8 @@ function start(data){
   applySeason();applyTheme();applyAccent();if(froze)setTimeout(()=>toast(`Streak freeze used. Your ${stats.streak}-day streak is safe!`),1200);
   const hm=(location.hash||'').match(/^#(case|extreme)-(\d+)$/),hd=hm?+hm[2]-1:null,ok=hd!=null&&hd>=0&&hd<=day&&!data.st;
   if(data.st&&data.st.seed!=null)loadEndless(data.st.seed,data.st);else if(data.st&&data.st.x)loadExtreme(data.st.day,data.st);
-  else if(ok&&hm[1]==='extreme')loadExtreme(hd);else if(ok)load(hd);else if(data.st)load(data.st.day,data.st);else{const md=ls.get('mystique-mode',null),es=ls.get('mystique-endless',null);
-    if(md&&md.day===day&&md.m==='x')loadExtreme(md.d);else if(md&&md.day===day&&md.m==='e'&&es&&es.seed!=null)loadEndless(es.seed,es);else if(md&&md.day===day&&md.m==='d'&&md.d>=0&&md.d<=day)load(md.d);else load(day)}
+  else if(ok&&hm[1]==='extreme')loadExtreme(hd);else if(ok)load(hd);else if(data.st)load(data.st.day,data.st);else{const md=ls.get('mystique-mode',null),es=ls.get('mystique-endless',null),ex=ls.get('mystique-endless-x',null);
+    if(md&&md.day===day&&md.m==='x')loadExtreme(md.d);else if(md&&md.day===day&&md.m==='ex'&&ex&&ex.seed!=null)loadEndlessX(ex.seed,ex);else if(md&&md.day===day&&md.m==='e'&&es&&es.seed!=null)loadEndless(es.seed,es);else if(md&&md.day===day&&md.m==='d'&&md.d>=0&&md.d<=day)load(md.d);else load(day)}
   if(!ls.get('mystique-seen-help',false)&&!data.st)openModal('help');
 }
 window.addEventListener('hashchange',()=>{const m=(location.hash||'').match(/^#(case|extreme)-(\d+)$/);if(m){const d=+m[2]-1;if(d>=0&&d<=day){$('modal').hidden=true;closeDrawer();m[1]==='extreme'?loadExtreme(d):load(d);window.scrollTo({top:0})}}});
