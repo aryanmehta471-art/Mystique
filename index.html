@@ -393,7 +393,7 @@ const S=(skin,hair,hairC,shirt,acc)=>({skin,hair,hairC,shirt,acc});
 /* LIVE = how many hand-written cases are switched on. Days 1..LIVE use them in order;
    every day after that gets a generated case (same for everyone that day), so it never runs out.
    To add hand-written cases, append them to CASES and raise LIVE. */
-const LIVE=53;
+const LIVE=57;
 const CASES=[
 {title:"The Missing Sapphire",map:{cols:2,rooms:["Study (brooch case)", "Ballroom", "Garden", "Cellar"],scene:0},where:"Hartwell Manor, during the winter gala",story:"Halfway through the Hartwell gala, Lady Edith's sapphire brooch vanished from the display case in the study. The case was opened with its tiny key, which hangs on a hook in the hallway.",crime:"The brooch was taken between 9:00 and 9:30 pm.",
 sus:[{m:1,n:"Edith Hartwell",r:"The hostess",s:"I was in the ballroom giving my toast. Ask any of the guests.",f:"The toast ran long. I thanked everyone, even the gardener!",q:["Who knew where the little key was kept?","Only the family and the staff. Guests never go near that hallway."],l:S("#f1c9a5",1,"#c9c4c0","#3d2a6b","none")},
@@ -809,7 +809,35 @@ sus:[{m:1,n:"Hamish Reid",r:"Piper",s:"I was tuning my bagpipes in the cloakroom
 {m:3,n:"Mrs Dunlop",r:"Guest of honour",s:"I was at the top table with the mayor.",f:"Forty Burns suppers I've been to. I've never once lost the haggis.",q:["Who went into the kitchen?","No idea, dear. I was stuck listening to the mayor's stories."],l:S("#e8b98f",2,"#c9c4c0","#8a1730","glasses")},
 {m:4,n:"Callum Fraser",r:"Waiter",s:"I was laying the tables in the dining hall.",f:"All that fuss over a veggie haggis? Burns would be spinning in his grave.",q:["Did you go into the kitchen?","Once or twice, for cutlery. I never touched the haggis."],l:S("#c98d63",0,"#0f0b0a","#2b2520","none")}],
 clues:["The kitchen door was propped open all evening. Anyone could have walked in.","Mrs Dunlop sat at the top table from 6:45 pm, and the mayor says she never left his side.","Hamish has told everyone he can't stand haggis.","Isla practised her poem on stage from 7:00 to 7:20 pm. The sound check recording has every word.","This year, for the first time, the chef made a vegetarian haggis. She told nobody, not even the staff, so it would be a surprise."],
-culprit:3,key:4,how:"Mrs Dunlop was at the top table, and Isla was on stage with every word recorded. Hamish hating haggis was a red herring. The chef told nobody the haggis was vegetarian, yet Callum called it 'a veggie haggis'. He could only know that if he'd tasted it. Callum sneaked it out for his own supper."}
+culprit:3,key:4,how:"Mrs Dunlop was at the top table, and Isla was on stage with every word recorded. Hamish hating haggis was a red herring. The chef told nobody the haggis was vegetarian, yet Callum called it 'a veggie haggis'. He could only know that if he'd tasted it. Callum sneaked it out for his own supper."},
+{title:"The Raffle Money Mystery",map:{cols:2,rooms:["Activity room", "Lounge", "Top floor", "Basement"],scene:0},where:"Sunnyside Care Home, on raffle day",story:"The residents of Sunnyside raised £300 for their raffle and kept it in a biscuit tin in the activity room. When the raffle was about to start, the tin was empty.",crime:"The money was taken between 3:00 and 3:30 pm, while most people were at afternoon tea.",
+sus:[{m:1,n:"Ada Wells",r:"Resident, aged 91",s:"I was in the lounge, watching the television.",f:"Those news people went on and on. I nodded off in my chair, and I can't get out of it without help these days.",q:["Was anyone else in the lounge?","Someone came in and out. I had my eyes shut, dear."],l:S("#f1c9a5",2,"#c9c4c0","#8a1730","glasses")},
+{m:3,n:"Gary Pike",r:"Handyman",s:"I was fixing the boiler in the basement.",f:"That cash in my van was my wages. Funny how everyone looks at the handyman.",q:["Who knew where the money was kept?","Everyone. The residents told every visitor about that biscuit tin."],l:S("#d9a77c",0,"#3b2416","#2b9a7a","none")},
+{m:2,n:"Tasha Bloom",r:"Nurse",s:"I was doing the medicine round upstairs.",f:"Every dose gets signed and timed. Check my chart.",q:["Did you see anyone go into the activity room?","I was upstairs the whole time. I couldn't see a thing from there."],l:S("#7a4b2e",1,"#0f0b0a","#24435a","none")},
+{m:1,n:"Rob Finch",r:"Visiting grandson",s:"I was in the lounge with Gran, watching the quiz show.",f:"Great episode. The last question was so hard, nobody got it.",q:["What was the last question?","Er, something about rivers. Or capital cities. It was hard, anyway."],l:S("#e8b98f",0,"#5a2d1a","#e07a2f","none")}],
+clues:["The activity room was left unlocked while everyone went to afternoon tea.","Nurse Bloom did the medicine round upstairs from 2:45 to 3:45 pm. Every dose is signed and timed.","Gary was seen counting a big pile of cash in his van that morning.","The boiler log shows Gary working on it in the basement from 2:50 to 3:40 pm, on the phone to the boiler engineer the whole time.","The quiz show was cancelled that afternoon for a news special. There was no quiz on any channel from 3:00 to 4:00 pm."],
+culprit:3,key:4,how:"Nurse Bloom was on her medicine round, and Gary was on the phone to the boiler engineer. His cash was a red herring: it was his wages. Rob said he watched the quiz show with his gran, but the quiz was cancelled for a news special, which Ada dozed through. Rob was never in the lounge. Ada can't leave her chair without help, so it wasn't her. Rob emptied the biscuit tin while everyone was at tea."},
+{title:"The Cupcake Catastrophe",map:{cols:3,rooms:["Food tech room", "Hall", "Tuck shop", "Changing room", "Library"],scene:0},where:"Brookside School bake sale",story:"The Year 9 cupcakes were meant to be the star of the bake sale. But when the doors opened, every single one had been iced with minty toothpaste. Not one was sold.",crime:"The cupcakes sat alone in the food tech room between 11:00 and 11:30 am.",
+sus:[{m:1,n:"Mrs Grey",r:"Food tech teacher",s:"I was teaching Year 7 in the hall.",f:"Forty Year 7s and a fire drill. I needed a cupcake more than anyone.",q:["Who could get into food tech?","Anyone. It's never locked during the day."],l:S("#f3d2b0",1,"#3b2416","#6b8f3a","glasses")},
+{m:2,n:"Lily Shaw",r:"Year 9 pupil",s:"I was running the tuck shop.",f:"Fine, those cupcakes beat mine in last year's bake-off. I've moved on. Mostly.",q:["When did you leave the tuck shop?","When Mr Ali took over, at about twenty past."],l:S("#f1c9a5",1,"#d8b25a","#c8102e","none")},
+{m:3,n:"Kai Morgan",r:"Year 9 pupil",s:"I was at football practice, then in the showers.",f:"Toothpaste on a cupcake? Gross. I'd never waste a cupcake.",q:["When did practice finish?","Ten past eleven. Then a shower. The changing room camera will show you."],l:S("#b5825a",0,"#0f0b0a","#2a5db0","none")},
+{m:4,n:"Sam Price",r:"Year 9 pupil",s:"I was in the library, revising.",f:"I left a bit early to help set up the stalls. Is that a crime?",q:["When did you leave the library?","About five past eleven. I signed out like you're supposed to."],l:S("#e8b98f",3,"#000","#7b3fa0","none")}],
+clues:["Someone iced all 24 cupcakes with minty toothpaste, using a proper piping bag.","Mrs Grey taught Year 7 in the hall from 11:00 to 11:30 am, in front of forty children.","Lily lost last year's bake-off to the Year 9 cupcakes and told everyone she'd 'get even'.","Mr Ali says Lily ran the tuck shop until 11:20 am. The changing room camera shows Kai in the showers until 11:21 am. The library sheet shows Sam signing out at 11:05 am. Food tech is a 2-minute walk from all three.","Piping toothpaste onto 24 cupcakes takes at least 15 minutes, even for an expert."],
+culprit:3,key:4,how:"Mrs Grey was teaching in the hall. Lily's grudge was a red herring. Icing 24 cupcakes takes at least 15 minutes. Lily couldn't reach food tech before 11:22, and Kai not before 11:23, so neither had more than 8 minutes. Sam signed out of the library at 11:05 and had over 20 minutes. Sam swapped the icing as a prank."},
+{title:"The Kidnapped Parrot",map:{cols:3,rooms:["Parrot perch", "Till", "Hamster corner", "Fish tanks", "Yard"],scene:0},where:"Feathers & Fins pet shop, on a Tuesday afternoon",story:"Captain, the pet shop's famous talking parrot, vanished from his perch while the shop was busy. His cage door was left swinging open.",crime:"Captain was taken between 4:00 and 4:30 pm.",
+sus:[{m:1,n:"Dan Kirby",r:"Shop assistant",s:"I was at the till all afternoon.",f:"That bird has bitten me twice this week. I'm not his biggest fan.",q:["Did anyone leave with a big box?","Loads of people. It's a pet shop. Everything comes in a big box."],l:S("#f3d2b0",0,"#a33b1e","#2b9a7a","none")},
+{m:2,n:"Polly Ash",r:"Customer",s:"I was looking at the hamsters.",f:"I've always wanted a parrot. But I'd buy one, not steal one!",q:["Did you hear Captain talking today?","Just his usual 'Hello sailor!' He says it to everyone."],l:S("#c98d63",2,"#1a1412","#e07a2f","glasses")},
+{m:3,n:"Jade Rowe",r:"Teenage customer",s:"I was choosing a fish tank for my goldfish.",f:"I don't even like parrots. That one wouldn't stop squawking 'Bananas!' at me.",q:["Did you buy a fish tank?","Yes, a big one. It's in a box in my mum's car. Please don't open it."],l:S("#e8b98f",1,"#5a2d1a","#3d2a6b","none")},
+{m:4,n:"Mr Huxley",r:"Delivery driver",s:"I was out the back unloading sacks of bird seed.",f:"Forty sacks, and every one of them heavy.",q:["Did anyone come out to the yard?","Nobody. I had the yard to myself all afternoon."],l:S("#8a5a3a",3,"#000","#24435a","none")}],
+clues:["Captain's cage was opened by hand. Parrots can't undo that kind of latch.","The yard camera shows Mr Huxley unloading his lorry from 3:50 to 4:40 pm. He never came inside.","Dan was heard calling Captain 'that feathered menace' after being bitten.","The till shows Dan serving a customer every few minutes from 4:00 to 4:30 pm.","Captain learned a new word at the owner's house last weekend: 'Bananas!' He's too shy to say new words in front of strangers, and nobody has heard him say it in the shop."],
+culprit:2,key:4,how:"Mr Huxley never came inside, and Dan was serving at the till the whole time. Dan's grudge was a red herring. Captain had never said 'Bananas!' in the shop, yet Jade complained he kept squawking it at her. She could only have heard it once she had him to herself. Jade smuggled Captain out in her fish tank box."},
+{title:"Footprints in the Snow",map:{cols:3,rooms:["Garden shed", "Kitchen", "Living room", "Upstairs", "Taxi, away from the house"],scene:0},where:"Holly Cottage, at Grandpa Joe's 80th birthday party",story:"Grandpa Joe's birthday present, a gold watch, was hidden in the garden shed until the big moment. When his family went to fetch it, the box was empty.",crime:"The watch was taken from the shed between 7:30 and 8:00 pm.",
+sus:[{m:1,n:"Aunt Rosa",r:"Grandpa's daughter",s:"I was in the kitchen icing the cake.",f:"I even wore my best shoes for once. Dad deserves a proper party.",q:["Did anyone go out the back?","Someone opened the back door. I felt the draught. I was too busy with the cake to look."],l:S("#c98d63",1,"#1a1412","#c8102e","none")},
+{m:2,n:"Uncle Mike",r:"Grandpa's son",s:"I was in the living room sorting out the music.",f:"I got here at half six in my red wellies. You never know with the weather out here.",q:["What do you think the watch is worth?","A lot. A fortune, probably. Not that I've thought about it."],l:S("#e8b98f",0,"#6a6a6a","#24435a","glasses")},
+{m:3,n:"Ellie Fox",r:"Grandpa's granddaughter",s:"I was upstairs on my phone. Parties are boring.",f:"Dad drove me over at six. I wore my green wellies, it's always muddy here.",q:["Did you come downstairs at all?","Maybe once, for crisps. I don't remember."],l:S("#f4d3bb",1,"#a33b1e","#2b9a7a","none")},
+{m:4,n:"Mr Cole",r:"Neighbour",s:"I only got here at quarter past eight.",f:"My taxi got stuck in the snow twice!",q:["Did you see anyone in the garden?","Just footprints going to the shed and back. I thought nothing of it."],l:S("#7a4b2e",3,"#000","#6b8f3a","none")}],
+clues:["It started snowing at 7:00 pm. One set of welly prints goes from the back door to the shed and back. Nobody else went outside.","Mr Cole's taxi dropped him off at 8:15 pm, after the watch had gone.","Mike was overheard saying the watch would 'fetch a fortune'.","Three guests helped Rosa ice the cake in the kitchen from 7:15 to 8:10 pm. She never left the room.","Two pairs of wellies stand in the porch, a red pair and a green pair. Only the green pair is covered in fresh snow."],
+culprit:2,key:4,how:"Mr Cole arrived after the watch was gone, and Rosa was icing the cake with three helpers. Mike's talk of a fortune was a red herring. Someone walked to the shed in wellies after the snow started at 7. Only the green wellies had fresh snow on them, and they're Ellie's: she wore them over at six, before it snowed. Ellie crept out to the shed and took the watch."}
 ];
 
 /* Case generator: builds a fair, solvable case from a seed. Two puzzle types:
@@ -836,17 +864,17 @@ const SAYS=[r=>`I was in ${r} the whole time. Ask anyone.`,r=>`I was in ${r}. I 
 const CALM=["I did hear a door bang at some point. No idea who it was.","Honestly, I just want to go home.","I'd never steal anything. I'd be far too scared of getting caught!","Have you asked the others where they were?","Someone did look a bit jumpy earlier, now I think about it.","I was so busy I barely looked up.","I'll help however I can. This is awful.","Check the cameras. They'll show you where I was."];
 const SHIFTY=[r=>`Why do you keep asking about ${r}? I told you, I was there.`,()=>`I've got nothing to hide. Nothing at all.`,()=>`Can we hurry this up? I've got things to do.`,r=>`${r[0].toUpperCase()+r.slice(1)}? Yes. Definitely. Why?`,()=>`I might have popped out for a minute. Or not. I can't remember.`];
 function twin(cu,dec,all,pk){const X=cu.l.shirt;dec.forEach(p=>p.l.shirt=X);all.forEach(p=>{if(p!==cu&&!dec.includes(p)&&p.l.shirt===X)p.l.shirt=pk(SHIRT.filter(c=>c!==X))})}
-function gen(seed,si){
+function gen(seed,si,v){
   let s=Math.floor(seed)|0;s=Math.imul(s^s>>>16,0x45d9f3b);s=Math.imul(s^s>>>16,0x45d9f3b);s=((s^s>>>16)>>>0)%2147483646+1;
   const R=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<5;i++)R();
   const pk=a=>a[Math.floor(R()*a.length)];
   const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const cap=t=>t[0].toUpperCase()+t.slice(1);
   const T0=pk(SETTINGS),T=si==null?T0:SETTINGS[si%SETTINGS.length],item=pk(T.items),rooms=sh(T.rooms),staff=sh(T.staff),guests=sh(T.guests),firsts=sh(FIRST),lasts=sh(LAST),wit=sh(T.wit);
-  const kind=R()<.5?'keys':'timeline';
+  let kind=R()<.5?'keys':'timeline';if(v>=2){const r2=R();kind=r2<.25?'keys':r2<.5?'timeline':r2<.75?'slip':'lie'}
   const tm=m=>{m=((m%1440)+1440)%1440;const h=Math.floor(m/60),mm=m%60;return `${(h%12)||12}:${String(mm).padStart(2,'0')} ${h<12?'am':'pm'}`};
   const t=pk(T.hours)*60+pk([0,15,30])+pk([0,5,10]);
-  const tT=tm(t);
+  const tT=tm(t),isP=/[^s]s$/.test(item),wz=isP?'were':'was',itw=isP?'they were':'it was';
   const roles=kind==='keys'?[staff[0],staff[1],guests[0],guests[1]]:[staff[0],guests[0],staff[1],pk([staff[2],guests[1]])];
   const ppl=roles.map((r,i)=>({first:firsts[i],n:`${firsts[i]} ${lasts[i]}`,r:kind==='keys'?`${r} · ${i<2?'staff':'visitor'}`:r,room:rooms[i],staff:i<2}));
   const [cu,A,B,Cc]=ppl;
@@ -856,9 +884,9 @@ function gen(seed,si){
   let clues,keyC,crime,how,clr=A;
   if(kind==='keys'){
     const tB=tm(t-30),tA=tm(t+30);
-    crime=`The ${item} was taken between ${tm(t-10)} and ${tm(t+10)}.`;
+    crime=`The ${item} ${wz} taken between ${tm(t-10)} and ${tm(t+10)}.`;
     const broken=R()<.5?`the camera in ${cu.room} shows no sign of ${cu.first} there at all from ${tB} to ${tA}.`:`${wit[1]} was in ${cu.room} from ${tB} to ${tA} and never saw ${cu.first} there once.`;
-    const c={g:`There was no sign of a break-in. Whoever took the ${item} knew exactly where it was kept.`,
+    const c={g:`There was no sign of a break-in. Whoever took the ${item} knew exactly where ${itw} kept.`,
       v:`${cap(wit[0])} confirms ${Cc.first} was in ${Cc.room} from ${tB} until ${tA} without leaving once.`,
       o:`The door to ${T.scene} only opens with ${/^[aeiou]/i.test(T.key)?"an":"a"} ${T.key}, and only ${T.staffWord} have one. Visitors can't get in.`,
       k:`${cu.first} says they were in ${cu.room}. But ${broken}`,
@@ -867,7 +895,7 @@ function gen(seed,si){
     {const m={v:Cc,a:A,o:Cc},f=o.slice(0,2).find(k=>m[k]);if(f)clr=m[f]}
     clues=o.map(x=>c[x]);keyC=o.indexOf('k');
     how=`${cu.n} lied about being in ${cu.room}. As one of the ${T.staffWord}, ${cu.first} had ${/^[aeiou]/i.test(T.key)?"an":"a"} ${T.key}, slipped into ${T.scene} at about ${tT} and took the ${item}. ${A.first} was seen elsewhere, and the visitors couldn't get through that door.`;
-  }else{
+  }else if(kind==='timeline'){
     crime=`The ${item} went missing some time between ${tm(t-30)} and ${tm(t+30)}.`;
     const c={al:`The alarm on ${T.scene} logged the door opening at exactly ${tT}. That's when the ${item} was taken.`,
       a:`${T.record} shows ${A.first} in ${A.room} from ${tm(t-15)} until ${tm(t+25)}.`,
@@ -878,12 +906,31 @@ function gen(seed,si){
     {const m={a:A,b:B,v:Cc},f=o.slice(0,2).find(k=>m[k]);if(f)clr=m[f]}
     clues=o.map(x=>c[x]);keyC=o.indexOf('k');
     how=`The door opened at exactly ${tT}. ${A.first}, ${B.first} and ${Cc.first} were all seen somewhere else at that minute. Only ${cu.n} has a gap, from ${tm(t-10)} to ${tm(t+10)}: just long enough to slip into ${T.scene}, take the ${item} and get back to ${cu.room}.`;
+  }else{
+    crime=`The ${item} went missing between ${tm(t-20)} and ${tm(t+20)}.`;
+    const c={g:`There was no sign of a break-in. Whoever took the ${item} knew exactly where ${itw} kept.`,
+      a:`${T.record} shows ${A.first} in ${A.room} from ${tm(t-30)} until ${tm(t+30)}.`,
+      v:`${cap(wit[0])} confirms ${Cc.first} was in ${Cc.room} from ${tm(t-25)} until ${tm(t+25)}, without leaving once.`,
+      r:`${B.first} was overheard saying they'd love to get their hands on the ${item}.`};
+    let sec,why;
+    if(kind==='slip'){sec=pk([[`the ${item} on show ${isP?"were only copies. The real ones are":"was only a copy. The real one is"} locked in a bank`,`All this fuss over a copy? Honestly.`],
+      [`a tiny name, "Bluebell", is engraved underneath the ${item}`,`I've never heard of anyone called Bluebell, so don't ask me.`],
+      [`the ${item} had been hidden in an old biscuit tin that morning, to keep it safe`,`Why would I go rummaging through a biscuit tin?`],
+      [`the ${item} ${wz} wrapped in a bright red scarf`,`I never touched that red scarf, or what was in it.`]]);
+      cu.f=sec[1];c.k=`Here's something nobody was told: ${sec[0]}. Only the owner, the police and the thief know that.`}
+    else{why=pk(['a deep clean','painting','a burst pipe','repairs']);
+      c.k=`${cap(cu.room)} was locked for ${why} from ${tm(t-60)} until ${tm(t+60)}. Nobody could have been in there.`}
+    let o;do{o=sh(['g','a','v','r','k'])}while(o.slice(0,2).includes('k')||(o.slice(0,2).includes('a')&&o.slice(0,2).includes('v')));
+    {const m={a:A,v:Cc},f=o.slice(0,2).find(k=>m[k]);if(f)clr=m[f]}
+    clues=o.map(x=>c[x]);keyC=o.indexOf('k');
+    how=kind==='slip'?`${A.first} and ${Cc.first} were seen somewhere else. ${B.first} wanting the ${item} was a red herring. Nobody was told that ${sec[0]}, yet ${cu.first} said: "${sec[1]}" Only the thief could know that. ${cu.n} took the ${item}.`
+      :`${A.first} and ${Cc.first} were seen somewhere else. ${B.first} wanting the ${item} was a red herring. ${cu.first} said they were in ${cu.room}, but it was locked for ${why} the whole time. ${cu.n} lied about where they were, and used that time to take the ${item}.`;
   }
   twin(cu,[A,B,Cc].filter(p=>p!==clr),ppl,pk);
   const cams=[{room:T.scene,name:`Corridor outside ${T.scene}`,t:kind==='keys'?tT:tm(t-1),back:cu.n},{room:clr.room,name:cap(clr.room.replace(/^the /,'')),t:tT,show:[clr.n]}];
   return {gen:true,kind,cams,title:(I=>pk([`The Missing ${I}`,`The Vanishing ${I}`,`Who Took the ${I}?`,`The ${I} Affair`]))(item.replace(/(^|\s)\w/g,c=>c.toUpperCase())),
     scene:T.scene,where:`${cap(T.name)}, ${T.when}`,
-    story:`The ${item} was locked away in ${T.scene}. When someone went to check on it at ${tm(t+30)}, it was gone. Four people were nearby, and each one says they were somewhere else.`,
+    story:`The ${item} ${wz} locked away in ${T.scene}. When someone went to check on ${isP?"them":"it"} at ${tm(t+30)}, it was gone. Four people were nearby, and each one says they were somewhere else.`,
     crime,sus,culprit:order.indexOf(0),key:keyC,clues,how};
 }
 
@@ -1029,7 +1076,7 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
    so the culprit isn't always in the same spot. Days 1-2 keep their original order so saved games still match. */
 const mixCase=(c,d)=>{if(d<2)return c;let x=(d*2654435761)>>>0;const o=[0,1,2,3];for(let i=3;i>0;i--){x=(Math.imul(x,1103515245)+12345)>>>0;const j=x%(i+1);[o[i],o[j]]=[o[j],o[i]]}
   return Object.assign({},c,{sus:o.map(i=>c.sus[i]),culprit:o.indexOf(c.culprit)})};
-const caseFor=d=>d>=0&&d<Math.min(LIVE,CASES.length)?mixCase(CASES[d],d):gen(d*7919+101,d);
+const caseFor=d=>d>=0&&d<Math.min(LIVE,CASES.length)?mixCase(CASES[d],d):gen(d*7919+101,d,2);
 
 const seasonOf=()=>{const q=(location.search.match(/[?&]season=(\w+)/)||[])[1];if(q)return q==='none'?'':q;const d=new Date(),m=d.getMonth(),dd=d.getDate();
   if(m===11&&dd>=18&&dd<=26)return'xmas';if((m===11&&dd===31)||(m===0&&dd===1))return'ny';return''};
@@ -1489,7 +1536,7 @@ function loadEndlessX(seed,saved){
   ls.set('mystique-mode',{day:today(),m:'ex'});extreme=true;endless=true;play=-1;C=genX2(seed,seed%97,seed%5);st=saved||Object.assign(fresh(),{seed});st.x=true;st.revealed=C.clues.length;st.newClue=-1;sel=-1;if(!saved)save();render();
 }
 function loadEndless(seed,saved){
-  ls.set('mystique-mode',{day:today(),m:'e'});extreme=false;endless=true;play=-1;C=gen(seed);st=saved||Object.assign(fresh(),{seed});st.newClue=-1;sel=-1;if(!saved)save();render();
+  ls.set('mystique-mode',{day:today(),m:'e'});extreme=false;endless=true;play=-1;C=gen(seed,undefined,saved&&!saved.v2?1:2);st=saved||Object.assign(fresh(),{seed,v2:true});st.newClue=-1;sel=-1;if(!saved)save();render();
 }
 function load(d,saved){
   ls.set('mystique-mode',{day:today(),m:'d',d});endless=false;extreme=false;play=d;C=caseFor(d);const g=saved||loadDay(d);st=g&&g.day===d?Object.assign(fresh(),g):fresh();st.newClue=-1;
