@@ -56,6 +56,9 @@ main{padding-block:22px 10px}
 h2{font:700 clamp(28px,5vw,36px)/1.08 "Fraunces",serif;letter-spacing:-.02em;margin:0 0 4px}
 .where{color:var(--soft);font-weight:700;margin:0 0 12px;font-size:15px}
 .story{margin:0 0 14px}
+.story.clamp{display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.more{display:block;background:none;border:0;padding:0;margin:-10px 0 12px;font:800 14px Nunito,sans-serif;color:var(--berry);cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:28px}
+@media(max-width:480px){.case{padding:16px 18px}#title{font-size:27px}.where{margin-bottom:8px;font-size:14px}.crime{padding:8px 12px;font-size:15px}.mapc{margin-top:12px;padding:10px 12px}.maptip{margin-bottom:4px}}
 .crime{background:var(--bg);border-radius:14px;padding:10px 14px;font-weight:700;display:flex;gap:10px;align-items:flex-start}
 .crime svg{flex:none;width:22px;height:22px;margin-top:1px;color:var(--berry)}
 h3{font:800 18px "Nunito";margin:28px 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
@@ -136,6 +139,7 @@ h3 span{font-size:14px;color:var(--soft);font-weight:700}
 .maptip span{display:inline-block;animation:tipf 1.6s ease-in-out infinite}
 @keyframes tipb{50%{transform:translateY(-2px)}}@keyframes tipf{50%{transform:translateY(3px)}}
 @media(prefers-reduced-motion:reduce){.maptip,.maptip span{animation:none}}
+.how3{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:8px}.how3 li{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;background:var(--bg);border-radius:14px;padding:10px 12px}.how3 svg{width:64px;height:48px;display:block}.how3 b{display:block;font-size:16px}.how3 span{font-size:14px;color:var(--soft);font-weight:700}.how3 span b{color:var(--ink)}
 .mapk{margin:8px 0 0;font-size:13px;font-weight:700;color:var(--soft)}
 .fu{font-size:14px;line-height:1.45;font-style:italic;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);animation:pop .4s ease-out}
 .minis{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:10px}
@@ -242,6 +246,7 @@ pre.share{font:15px/1.5 "Nunito";background:var(--card);border-radius:14px;paddi
 .dhead small{color:var(--soft);font-weight:700}
 .ditem{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:11px 12px;font:800 16px "Nunito";cursor:pointer;min-height:56px;transition:transform .15s}
 .ditem:hover{transform:translateX(3px)}
+.dmore summary{list-style:none;cursor:pointer}.dmore summary::-webkit-details-marker{display:none}.dmore .chev{font-size:22px;color:var(--soft);transition:transform .15s}.dmore[open] .chev{transform:rotate(90deg)}.dpanel>*{flex:none}.dmore{display:block}.dmore>.ditem{width:100%;margin-top:8px}.dmore>.ditem[hidden]{display:none}.dmore[open]{margin-bottom:6px}
 .ditem small{display:block;font-weight:600;font-size:13px;color:var(--soft)}
 .ditem svg{width:24px;height:24px}
 .ditem.xi{background:#1f1a17;color:#f7f1e6;border-color:#1f1a17}
@@ -311,11 +316,11 @@ header>.col{position:relative;z-index:1}
 .perk:disabled{opacity:.55;cursor:default}
 .freeze{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;margin:8px 0 14px;font-weight:700}
 .freeze b{font:700 26px "Fraunces",serif;min-width:1.2em;text-align:center}
-.lg{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px}
-.lg li{display:grid;grid-template-columns:2.2em 1fr auto;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:700}
-.lg li.me{box-shadow:inset 0 0 0 2px var(--berry)}
-.lg li span:first-child{font:700 18px "Fraunces",serif;color:var(--soft)}
-.lg li small{color:var(--soft);font-weight:700;text-align:right;white-space:nowrap}
+.lgl{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px}
+.lgl li{display:grid;grid-template-columns:2.2em 1fr auto;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:700}
+.lgl li.me{box-shadow:inset 0 0 0 2px var(--berry)}
+.lgl li span:first-child{font:700 18px "Fraunces",serif;color:var(--soft)}
+.lgl li small{color:var(--soft);font-weight:700;text-align:right;white-space:nowrap}
 .lgsum{display:flex;gap:8px;margin:6px 0}.lgsum div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}.lgsum b{display:block;font:700 22px "Fraunces",serif}.lgsum span{font-size:12px;font-weight:700;color:var(--soft)}
 footer{color:var(--soft);font-size:13px;text-align:center;padding-block:24px}
 </style>
@@ -334,7 +339,7 @@ footer{color:var(--soft);font-size:13px;text-align:center;padding-block:24px}
   <section class="case">
     <h2 id="title">Opening today's case</h2>
     <p class="where" id="where"></p>
-    <p class="story" id="story"></p>
+    <p class="story clamp" id="story"></p><button class="more" id="storyMore" hidden>Read the full story</button>
     <div class="crime"><svg viewBox="0 0 22 22" fill="currentColor" aria-hidden="true"><path d="M11 1.5 21 19.5H1z"/><rect x="10" y="8" width="2" height="6" rx="1" fill="var(--card)"/><circle cx="11" cy="16.3" r="1.2" fill="var(--card)"/></svg><span id="crime"></span></div>
   </section>
   <details class="mapc" id="mapC" open hidden><summary>The scene</summary><p class="maptip" id="mapTip" hidden><span>👆</span> Tap a person to hear their story</p><div id="mapBox"></div><p class="mapk">Everyone stands where they say they were. ✕ = ruled out, ? = suspicious.</p></details>
@@ -361,17 +366,19 @@ footer{color:var(--soft);font-size:13px;text-align:center;padding-block:24px}
 <div class="drawer" id="drawer" hidden><nav class="dpanel" aria-label="Menu">
   <button class="dhead" data-go="profile"><div class="lvl" id="dLvl"><span>1</span></div><div><b id="dName">Detective</b><small id="dTitle">Rookie</small></div></button>
   <button class="ditem" data-go="daily"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6" stroke-linecap="round"/></svg><span>Today's case<small>One new mystery every day</small></span><span class="dtag" id="dTag" hidden></span></button>
-  <button class="ditem xi" data-go="extreme"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Extreme case<small>6 suspects, 10 clues, 2 guesses, no help</small></span><span class="dtag" id="xTag">NEW</span></button>
-  <button class="ditem" data-go="endless"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 12c-2-2.6-3.6-4-5.5-4a4 4 0 0 0 0 8c1.9 0 3.5-1.4 5.5-4zm0 0c2 2.6 3.6 4 5.5 4a4 4 0 0 0 0-8c-1.9 0-3.5 1.4-5.5 4z"/></svg><span>Endless mode<small>As many cases as you like</small></span><span></span></button>
-  <button class="ditem xi" data-go="endlessx"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Endless Extreme<small>Non-stop Extreme cases, 2 guesses each</small></span><span class="dtag">NEW</span></button>
+  <button class="ditem xi" data-go="extreme"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Extreme case<small>6 suspects, 2 guesses</small></span><span class="dtag" id="xTag">NEW</span></button>
   <button class="ditem" data-go="arch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4" stroke-linecap="round"/></svg><span>Past cases<small>Catch up on days you missed</small></span><span></span></button>
-  <button class="ditem" data-go="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" stroke-linecap="round"/></svg><span>My profile and level<small>Your rank, XP and records</small></span><span></span></button>
-  <button class="ditem" data-go="league"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>World league<small>See how you rank against everyone</small></span><span class="dtag" id="lgTag"></span></button>
-  <button class="ditem" data-go="perks"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 16.9 6.3 20l1.2-6.4L2.8 9.2l6.4-.8z"/></svg><span>Perks<small>Colour themes and streak freezes</small></span><span></span></button>
   <button class="ditem" data-go="stats"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="12" width="4.5" height="9" rx="1.5"/><rect x="9.75" y="7" width="4.5" height="14" rx="1.5"/><rect x="16.5" y="3" width="4.5" height="18" rx="1.5"/></svg><span>Stats<small>Streaks and star history</small></span><span></span></button>
   <button class="ditem" data-go="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.6" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.1" fill="currentColor" stroke="none"/></svg><span>How to play<small>Rules, stars and XP</small></span><span></span></button>
+  <details class="dmore"><summary class="ditem"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg><span>More<small>Endless, profile, themes</small></span><span class="chev">›</span></summary>
+  <button class="ditem" data-go="endless"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 12c-2-2.6-3.6-4-5.5-4a4 4 0 0 0 0 8c1.9 0 3.5-1.4 5.5-4zm0 0c2 2.6 3.6 4 5.5 4a4 4 0 0 0 0-8c-1.9 0-3.5 1.4-5.5 4z"/></svg><span>Endless mode<small>As many cases as you like</small></span><span></span></button>
+  <button class="ditem xi" data-go="endlessx"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Endless Extreme<small>Non-stop hard cases</small></span><span class="dtag">NEW</span></button>
+  <button class="ditem" data-go="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" stroke-linecap="round"/></svg><span>My profile and level<small>Your rank, XP and records</small></span><span></span></button>
+  <button class="ditem" data-go="perks"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 16.9 6.3 20l1.2-6.4L2.8 9.2l6.4-.8z"/></svg><span>Perks<small>Colour themes and streak freezes</small></span><span></span></button>
+  <button class="ditem" data-go="league"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>World league<small>See how you rank against everyone</small></span><span class="dtag" id="lgTag"></span></button>
   <button class="ditem" data-go="theme"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span>Light or dark<small>Tap to switch the look</small></span><span class="dtag" id="themeTag">Auto</span></button>
   <button class="ditem" data-go="app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3" stroke-linecap="round"/></svg><span>Get the app<small>Add Mystique to your home screen</small></span><span></span></button>
+  </details>
 </nav></div>
 <div class="modal" id="modal" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div id="mBody"></div>
@@ -1034,7 +1041,7 @@ const pname=i=>{const bare=x=>x.replace(/^(Dr|Mr|Mrs|Ms|Miss|Lord|Lady|Aunt|Uncl
 let susI=-1;
 function mapSVG(){const M=mapOf();if(!M)return '';
   const bare=n=>n.replace(/^(Dr|Mr|Mrs|Ms|Miss|Lord|Lady|Aunt|Uncle|Mayor|Coach|Chef|Councillor) /,''),ini=C.sus.map(x=>bare(x.n)[0]),tag=i=>ini.filter(x=>x===ini[i]).length>1?bare(C.sus[i].n).slice(0,2):ini[i];
-  const n=M.rooms.length,c=M.cols,r=Math.ceil(n/c),W=320,G=8,T=22,cw=(W-2*G)/c,ch=108,H=T+r*ch+24;
+  const n=M.rooms.length,c=M.cols,r=Math.ceil(n/c),W=320,G=8,T=22,cw=(W-2*G)/c,ch=124,H=T+r*ch+24;
   const wrap=(t,max)=>{const w=t.split(' '),out=[];let cur='';w.forEach(x=>{const y=cur?cur+' '+x:x;if(y.length>max&&cur){out.push(cur);cur=x}else cur=y});out.push(cur);return out.slice(0,3)};
   const box=M.rooms.map((name,k)=>{const x=G+(k%c)*cw,y=T+Math.floor(k/c)*ch;return {name,k,x,y,w:k===n-1?W-G-x:cw,kind:kindOf(name),sc:k===M.scene}});
   const floor=b=>b.sc?'color-mix(in srgb,var(--berry) 10%,var(--card))':b.kind==='out'?'color-mix(in srgb,#7bbf6a 16%,var(--card))':b.kind==='water'?'color-mix(in srgb,#6fb3e0 12%,var(--card))':b.kind==='away'?'var(--card)':'var(--bg)';
@@ -1059,16 +1066,16 @@ function mapSVG(){const M=mapOf();if(!M)return '';
   box.forEach(b=>{const ls=wrap(b.name,Math.floor(b.w/6.4)-1);
     if(b.sc)h+=`<g transform="translate(${b.x+b.w-82} ${b.y-7})"><rect width="76" height="14" rx="3" style="fill:#f2c14e;stroke:#b98a10;stroke-width:1"/><text x="38" y="10.2" text-anchor="middle" style="font:900 8px Nunito,sans-serif;fill:#3d2e00;letter-spacing:.6px">CRIME SCENE</text></g>`;
     ls.forEach((t,j)=>{h+=`<text x="${b.x+9}" y="${b.y+19+j*12}" style="font:800 10.5px Nunito,sans-serif;fill:${b.sc?'var(--berry)':'var(--ink)'};paint-order:stroke;stroke:${floor(b)};stroke-width:3px;stroke-linejoin:round">${esc(t)}</text>`});
-    const who=M.at.map((a,i)=>a===b.k?i:-1).filter(i=>i>=0);let px=b.x+8,py=b.y+ch-15;
-    who.forEach(i=>{const s=C.sus[i],l=s.l||{},nm=pname(i),pw=Math.max(26,nm.length*5.7+12);if(px+pw>b.x+b.w-4&&px>b.x+8){px=b.x+8;py-=38}
+    const who=M.at.map((a,i)=>a===b.k?i:-1).filter(i=>i>=0);let px=b.x+7,py=b.y+ch-16;
+    who.forEach(i=>{const s=C.sus[i],l=s.l||{},nm=pname(i),pw=Math.max(30,nm.length*6.6+14);if(px+pw>b.x+b.w-3&&px>b.x+7){px=b.x+7;py-=42}
       const cx=px+pw/2,w=st.wrong.includes(i),o=st.ruled.includes(i)||st.nudged.includes(i),fl=(st.flag||[]).includes(i),on=sel===i||susI===i,cul=st.done&&i===C.culprit;
       const pf=cul?'var(--sage)':on?'var(--berry)':fl?'#f2c14e':'var(--card)',tc=cul||on?'#fff':fl?'#3d2e00':'var(--ink)',head=l.hair===3?l.skin:l.hairC;
-      h+=`<g data-mi="${i}" class="mp${on?' on':''}" style="opacity:${w?.4:o?.5:1};cursor:pointer" role="button" aria-label="${esc(s.n)}"><title>${esc(s.n)}, ${esc(s.r)}</title><rect x="${px-2}" y="${py-34}" width="${pw+4}" height="${48}" fill="transparent"/>
-        <rect x="${px}" y="${py-33}" width="${pw}" height="14" rx="7" style="fill:${pf};stroke:${fl&&!on?'#b98a10':on||cul?'transparent':'var(--line)'};stroke-width:1"/><text x="${cx}" y="${py-22.6}" text-anchor="middle" style="font:800 9.5px Nunito,sans-serif;fill:${tc};${o||w?'text-decoration:line-through':''}">${esc(nm)}</text>
-        <path d="M${cx} ${py-18.5}l-3 -1h6z" style="fill:${pf}"/>
+      h+=`<g data-mi="${i}" class="mp${on?' on':''}" style="opacity:${w?.4:o?.5:1};cursor:pointer" role="button" aria-label="${esc(s.n)}"><title>${esc(s.n)}, ${esc(s.r)}</title><rect x="${px-3}" y="${py-38}" width="${pw+6}" height="${50}" fill="transparent"/>
+        <rect x="${px}" y="${py-37}" width="${pw}" height="18" rx="9" style="fill:${pf};stroke:${fl&&!on?'#b98a10':on||cul?'transparent':'var(--line)'};stroke-width:1"/><text x="${cx}" y="${py-24.2}" text-anchor="middle" style="font:800 11.5px Nunito,sans-serif;fill:${tc};${o||w?'text-decoration:line-through':''}">${esc(nm)}</text>
+        <path d="M${cx} ${py-16}l-3.5 -3.2h7z" style="fill:${pf}"/>
         <ellipse cx="${cx+1.5}" cy="${py+3}" rx="12" ry="8" style="fill:rgba(0,0,0,.14)"/><ellipse cx="${cx}" cy="${py+1}" rx="11.5" ry="7.5" style="fill:${l.shirt||'#888'};stroke:${on?'var(--berry)':'rgba(0,0,0,.18)'};stroke-width:${on?2.2:1}"/>
         <circle cx="${cx}" cy="${py-1}" r="6.3" style="fill:${head||'#333'};stroke:rgba(0,0,0,.2);stroke-width:.8"/>${l.hair!==3?`<ellipse cx="${cx}" cy="${py+4}" rx="3.6" ry="1.9" style="fill:${l.skin||'#e0b090'}"/>`:''}${l.hair===2?`<circle cx="${cx}" cy="${py-6.5}" r="2.6" style="fill:${head}"/>`:''}
-        ${w||o?`<path d="M${cx-8} ${py-8}l16 16M${cx+8} ${py-8}l-16 16" style="stroke:${w?'var(--berry)':'var(--ink)'};stroke-width:3.2;stroke-linecap:round"/>`:''}${fl&&!w&&!o?`<g><circle cx="${px+pw-1}" cy="${py-33}" r="6.5" style="fill:var(--berry);stroke:var(--card);stroke-width:1.5"/><text x="${px+pw-1}" y="${py-29.6}" text-anchor="middle" style="font:900 9px Nunito,sans-serif;fill:#fff">?</text></g>`:''}</g>`;px+=pw+6})});
+        ${w||o?`<path d="M${cx-8} ${py-8}l16 16M${cx+8} ${py-8}l-16 16" style="stroke:${w?'var(--berry)':'var(--ink)'};stroke-width:3.2;stroke-linecap:round"/>`:''}${fl&&!w&&!o?`<g><circle cx="${px+pw-1}" cy="${py-37}" r="7" style="fill:var(--berry);stroke:var(--card);stroke-width:1.5"/><text x="${px+pw-1}" y="${py-33.6}" text-anchor="middle" style="font:900 10px Nunito,sans-serif;fill:#fff">?</text></g>`:''}</g>`;px+=pw+6})});
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Bird's-eye map of ${esc(M.rooms.join(', '))}. The crime scene is ${esc(M.rooms[M.scene])}.">${h}</svg>`}
 function face(l,i){
   const lines=[20,40,60,80].map(y=>`<line x1="0" x2="125" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="1"/>`).join('');
@@ -1125,6 +1132,7 @@ const elapsed=()=>st.ms||0;
 const when=ts=>new Date(ts).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true}).replace(',',' at');
 const todayLabel=()=>new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
 
+let storyFor=null,storyOpen=false;
 function render(){
   if(st&&!st.x&&!st.done&&st.wrong.length&&!st.g)st.g=Math.min(MAXG,st.wrong.length+1);
   if($('modal').hidden)susI=-1;
@@ -1136,7 +1144,7 @@ function render(){
   const n=starsOf(st);if(lastStars!=null&&n<lastStars&&!st.done){const e=$('stars');e.classList.remove('drop');void e.offsetWidth;e.classList.add('drop')}lastStars=n;$('stars').innerHTML='★'.repeat(n)+`<span class="off">${'★'.repeat(5-n)}</span>`;
   $('practice').hidden=!(isPractice()||extreme);
   {const mp=mapSVG();$('mapC').hidden=!mp;$('mapBox').innerHTML=mp;$('mapTip').hidden=!(mp&&!st.done&&!ls.get('mystique-maptip',false))}
-  $('title').textContent=C.title;$('where').textContent=C.where;$('story').textContent=C.story;$('crime').textContent=C.crime;
+  $('title').textContent=C.title;$('where').textContent=C.where;$('story').textContent=C.story;if(storyFor!==C.title){storyFor=C.title;storyOpen=false}$('story').classList.toggle('clamp',!storyOpen);requestAnimationFrame(()=>{const so=$('story');$('storyMore').hidden=storyOpen||so.scrollHeight<=so.clientHeight+2});$('crime').textContent=C.crime;
   const shown=st.done?C.clues.length:st.revealed;
   $('clueCount').textContent=`${shown} of ${C.clues.length}`;
   $('clues').innerHTML=C.clues.map((c,i)=>i<shown
@@ -1258,7 +1266,7 @@ async function leagueLoad(){const box=$('lgBox');if(!box)return;box.innerHTML='<
     const me=pid(),idx=rows.findIndex(x=>x.player===me),solved=rows.filter(x=>x.stars>0).length;
     const sum=`<div class="lgsum"><div><b>${rows.length}</b><span>detectives</span></div><div><b>${rows.length?Math.round(solved/rows.length*100):0}%</b><span>${week?'scored':'solved it'}</span></div><div><b>${idx<0?'–':'#'+(idx+1)}</b><span>your rank</span></div></div>`;
     const li=(x,i)=>`<li class="${x.player===me?'me':''}"><span>${i+1}</span><span>${esc(x.name)}</span><small>${week?x.stars+'★ · '+x.days+' day'+(x.days>1?'s':''):(x.stars?'★'.repeat(x.stars)+' · '+fmt(x.ms):'Unsolved')}</small></li>`;
-    box.innerHTML=sum+(rows.length?`<ol class="lg">${rows.slice(0,25).map(li).join('')}${idx>=25?li(rows[idx],idx):''}</ol>`:`<p style="font-weight:700">Nobody has finished yet. Be the first!</p>`)+(idx<0?`<p style="color:var(--soft);font-size:14px;font-weight:700;margin:0">${week?'Solve daily cases to join this week\'s table.':'Finish today\'s '+(lgTab==='extreme'?'Extreme ':'')+'case to join the table.'}</p>`:'')}
+    box.innerHTML=sum+(rows.length?`<ol class="lgl">${rows.slice(0,25).map(li).join('')}${idx>=25?li(rows[idx],idx):''}</ol>`:`<p style="font-weight:700">Nobody has finished yet. Be the first!</p>`)+(idx<0?`<p style="color:var(--soft);font-size:14px;font-weight:700;margin:0">${week?'Solve daily cases to join this week\'s table.':'Finish today\'s '+(lgTab==='extreme'?'Extreme ':'')+'case to join the table.'}</p>`:'')}
   catch(e){box.innerHTML='<p style="font-weight:700">Couldn\'t load the league just now. Check your connection and try again.</p>'}}
 function leagueHTML(){if(!LEAGUE)return `<h2 id="mTitle">World league</h2><p style="margin:0 0 12px">Coming very soon: a live table of everyone who plays the same case as you each day, plus a weekly table for the most stars.</p><div class="freeze"><b>🌍</b><span>Keep your streak going. Your results from launch day will count.</span></div>`;
   const tb=(k,l)=>`<button role="tab" data-lg="${k}" class="${lgTab===k?'on':''}" aria-selected="${lgTab===k}">${l}</button>`;
@@ -1286,13 +1294,13 @@ function finish(){
   save();sendScore();render();setTimeout(()=>openModal('result'),st.won?900:500);
 }
 const ICON={c:'🔎',n:'💡',x:'❌',v:'✅'};
-const journey=()=>st.log.map(x=>ICON[x]).join('')+(st.won?'':'🧊');
+const journey=()=>{const res=st.won?'🎯':'🧊';if(st.x)return '⚡'+'❌'.repeat((st.wrong||[]).length)+res;const n=C.clues.length,r=Math.min(n,START_CLUES+(st.log||[]).filter(x=>x==='c').length);return '🔍'.repeat(r)+'🔒'.repeat(n-r)+' '+res};
 const SITE='https://mystique-daily.netlify.app';
 const caseLink=()=>endless?SITE:extreme?`${SITE}/#extreme-${play+1}`:`${SITE}/#case-${play+1}`;
 function shareText(){
   const played=st.playedAt?new Date(st.playedAt).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}):todayLabel();
-  const head=endless?`Mystique ${extreme?'ENDLESS EXTREME':'endless'} · ${played}`:extreme?`Mystique EXTREME #${play+1} · ${dateOf(play)}`:`Mystique #${play+1} · ${dateOf(play)}${isPractice()?` (played ${played})`:''}`;
-  return `${head}\n${starStr(starsOf(st))} ${RANKS[starsOf(st)]} · ${fmt(elapsed())}\n${journey()||'✅'}\nDetective Lv ${lvlOf(prof.xp)} ${titleOf(lvlOf(prof.xp))}\n${endless?'Play Mystique: ':extreme?'Dare to try it? ':'One guess only. Can you crack it? '}${caseLink()}`;
+  const head=endless?`Mystique ${extreme?'Endless Extreme':'Endless'}`:extreme?`Mystique Extreme #${play+1}`:`Mystique #${play+1}${isPractice()?' (late)':''}`;
+  return `${head} ${starStr(starsOf(st))}\n${journey()} ${fmt(elapsed())}\n${endless?'Play Mystique':extreme?'Two guesses. Dare to try it?':'One guess only. Can you crack it?'}\n${caseLink()}`;
 }
 function statsHTML(){const pct=stats.played?Math.round(stats.solved/stats.played*100):0;const d=stats.dist||[0,0,0,0,0,0],mx=Math.max(1,...d);
   return `<div class="stats">${[['Played',stats.played],['Solved',pct+'%'],['Streak',stats.streak],['Best',stats.best]].map(([a,b])=>`<div><b>${b}</b><span>${a}</span></div>`).join('')}</div>
@@ -1328,10 +1336,7 @@ function archHTML(){
     return `<li><button data-day="${d}"><span>#${d+1} ${esc(c.title)}<br><small>${dateOf(d)}${d===day?' · today':''}</small></span><small style="text-align:right">${status}</small></button></li>`}).join('')}</ul>`}
 function openModal(kind){
   let h='';const done=st.done;
-  if(kind==='help'){h=`<h2 id="mTitle">How to play</h2><p style="margin:0">A new mystery every day. Everyone gets the same case, and it resets at midnight.</p>
-    <ol class="steps"><li><b>Tap a person</b> on the map to read what they say.</li><li><b>Read the evidence.</b> Stuck? Reveal another clue (it costs a star). You also get one free extra question per case.</li><li><b>Rule people out</b> as you go. The one left standing did it.</li><li><b>Accuse.</b> You get one guess, so be sure.</li></ol><p style="margin:0 0 10px">You start on ★★★★★ and lose one for each extra clue. Every case can be solved by logic alone.</p>
-    <p style="margin:0 0 10px"><b>Want it harder?</b> Open the menu at the top left for the Extreme case: six suspects, ten clues, two guesses.</p>
-    <p style="margin:0">Missed a day? Open <b>Past cases</b> from the menu.</p>`}
+  if(kind==='help'){h=`<h2 id="mTitle">How to play</h2><ol class="how3"><li><svg viewBox="0 0 64 48" aria-hidden="true"><rect x="2" y="2" width="60" height="44" rx="5" style="fill:var(--card);stroke:var(--ink);stroke-width:2.5"/><rect x="14" y="8" width="36" height="12" rx="6" style="fill:var(--berry)"/><text x="32" y="17" text-anchor="middle" style="font:900 8px Nunito,sans-serif;fill:#fff">Mira</text><ellipse cx="32" cy="35" rx="10" ry="6.5" style="fill:#7a9cc6"/><circle cx="32" cy="33" r="5.5" style="fill:#4a3426"/><text x="50" y="46" style="font-size:15px">👆</text></svg><span><b>Tap people on the map</b>Each one says where they were.</span></li><li><svg viewBox="0 0 64 48" aria-hidden="true"><rect x="4" y="4" width="44" height="38" rx="5" style="fill:var(--card);stroke:var(--line);stroke-width:2"/><path d="M11 15h30M11 23h30M11 31h20" style="stroke:var(--soft);stroke-width:3;stroke-linecap:round"/><circle cx="46" cy="30" r="9" style="fill:var(--bg);stroke:var(--ink);stroke-width:3.5"/><path d="M52.5 36.5l7 7" style="stroke:var(--berry);stroke-width:4.5;stroke-linecap:round"/></svg><span><b>Read the evidence</b>Stuck? Each extra clue costs a star.</span></li><li><svg viewBox="0 0 64 48" aria-hidden="true"><rect x="2" y="12" width="60" height="24" rx="12" style="fill:var(--berry)"/><text x="32" y="28.5" text-anchor="middle" style="font:900 12px Nunito,sans-serif;fill:#fff">Accuse</text><circle cx="56" cy="11" r="8" style="fill:var(--ink);stroke:var(--card);stroke-width:2"/><text x="56" y="15" text-anchor="middle" style="font:900 11px Nunito,sans-serif;fill:var(--bg)">1</text></svg><span><b>Accuse</b>One guess. Make it count.</span></li></ol><p style="margin:0;color:var(--soft);font-weight:700;font-size:14px">A new case every midnight, the same for everyone. Want it harder? Extreme is in the menu.</p>`}
   else if(kind==='arch')h=archHTML();
   else if(kind==='perks')h=perksHTML();
   else if(kind==='token')h=tokenHTML(tokI);
@@ -1382,13 +1387,14 @@ const openDrawer=()=>{const n=lvlOf(prof.xp);$('dLvl').style.setProperty('--p',l
   const xs=ls.get('mystique-x'+day,null);$('xTag').textContent=xs&&xs.done?(xs.won?starStr(starsOf(xs)):'Unsolved'):'NEW';
   const ds=loadDay(day);$('dTag').hidden=!(ds&&ds.done);$('dTag').textContent=ds&&ds.done?(ds.won?'Solved':'Closed'):'';
   $('drawer').hidden=false;sfx('tap');setTimeout(()=>document.querySelector('.ditem').focus({preventScroll:true}),50)};
-const lgTagSet=()=>{$('lgTag').textContent=LEAGUE?'':'SOON';$('lgTag').hidden=LEAGUE};
+const lgTagSet=()=>{$('lgTag').textContent='';$('lgTag').hidden=true;document.querySelector('.ditem[data-go="league"]').hidden=!LEAGUE};
 const closeDrawer=()=>{$('drawer').hidden=true};
 $('menuBtn').onclick=()=>{lgTagSet();openDrawer()};
 const THEMES=['auto','light','dark'],TNAME={auto:'Auto',light:'Light',dark:'Dark'};
 function applyTheme(){const t=ls.get('mystique-theme','auto');if(t==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;$('themeTag').textContent=TNAME[t]||'Auto'}
 $('drawer').addEventListener('click',e=>{if(e.target.id==='drawer'){closeDrawer();return}const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;if(g==='theme'){const t=ls.get('mystique-theme','auto');ls.set('mystique-theme',THEMES[(THEMES.indexOf(t)+1)%3]);applyTheme();sfx('tap');return}closeDrawer();
   if(g==='daily'){load(day);window.scrollTo({top:0,behavior:'smooth'})}else if(g==='extreme'){loadExtreme(day);window.scrollTo({top:0,behavior:'smooth'})}else if(g==='endless'){newEndless()}else if(g==='endlessx'){newEndlessX();toast('Endless Extreme. Good luck, detective!')}else openModal(g)});
+$('storyMore').onclick=()=>{storyOpen=true;$('story').classList.remove('clamp');$('storyMore').hidden=true;sfx('tap')};
 $('promoBtn').onclick=()=>{loadExtreme(day);window.scrollTo({top:0,behavior:'smooth'});toast('Extreme case. Good luck, detective!')};
 $('lgBtn').onclick=()=>{lgTab=extreme?'extreme':'daily';openModal('league')};
 $('xBtn').onclick=()=>{$('modal').hidden=true;loadExtreme(day);window.scrollTo({top:0,behavior:'smooth'});toast('Extreme case. Good luck, detective!')};
