@@ -325,6 +325,9 @@ header>.col{position:relative;z-index:1}
 .lgsum{display:flex;gap:8px;margin:6px 0}.lgsum div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}.lgsum b{display:block;font:700 22px "Fraunces",serif}.lgsum span{font-size:12px;font-weight:700;color:var(--soft)}
 footer{color:var(--soft);font-size:13px;text-align:center;padding-block:24px}
 :root:not(.kb) .pill:focus-visible,:root:not(.kb) .ib:focus-visible{outline:none}
+@media(max-width:400px){.sub{flex-wrap:nowrap;align-items:center;font-size:13px;gap:4px}.sub>*{white-space:nowrap}.stars{letter-spacing:0;font-size:14px}}
+@media(max-width:340px){.stars{font-size:12px}#caseNo{font-size:12px}}
+@media(max-width:480px){.mapc summary{min-height:24px;font-size:15px}.crime{padding:6px 10px;background:transparent;border:1px solid var(--line)}.bar{padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}}
 /* v87 polish: tighter phone layout so the whole map fits on the first screen; two columns on wide screens */
 @media(max-width:480px){header{padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-bottom:8px}.sub{margin-top:6px}main{padding-top:12px}.case{padding:14px 16px}.story{margin-bottom:12px}.crime{font-size:14px;line-height:1.4;padding:8px 12px}.crime svg{width:18px;height:18px}.mapc{margin-top:10px;padding:8px 10px}.maptip{font-size:13px;padding:6px 10px;margin:0 0 4px}}
 @media(min-width:980px){header .col,.bar .col,main .col{max-width:1120px}main .col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:28px;align-items:start}main .col>*{grid-column:1}main .col>.mapc{grid-column:2;grid-row:1/span 12;position:sticky;top:16px;margin-top:0}main .col>h3:first-of-type{margin-top:22px}}
@@ -4541,7 +4544,7 @@ function shareText(){
 }
 function statsHTML(){const pct=stats.played?Math.round(stats.solved/stats.played*100):0;const d=stats.dist||[0,0,0,0,0,0],mx=Math.max(1,...d);
   return `<div class="stats">${[['Played',stats.played],['Solved',pct+'%'],['Streak',stats.streak],['Best',stats.best]].map(([a,b])=>`<div><b>${b}</b><span>${a}</span></div>`).join('')}</div>
-  <div style="display:grid;gap:5px;margin-bottom:8px">${[5,4,3,2,1,0].map(k=>`<div style="display:grid;grid-template-columns:5.2em 1fr;gap:8px;align-items:center;font-size:13px;font-weight:700"><span style="color:var(--berry);white-space:nowrap">${k?'★'.repeat(k):'Unsolved'}</span><span style="display:block;height:18px;border-radius:6px;background:${k?'var(--ink)':'var(--line)'};width:${Math.max(6,d[k]/mx*100)}%;color:var(--bg);font-size:12px;padding-left:6px;line-height:18px">${d[k]}</span></div>`).join('')}</div>`}
+  <div style="display:grid;gap:5px;margin-bottom:8px">${[5,4,3,2,1,0].map(k=>`<div style="display:grid;grid-template-columns:5.2em 1fr;gap:8px;align-items:center;font-size:13px;font-weight:700"><span style="color:var(--berry);white-space:nowrap">${k?'★'.repeat(k):'Unsolved'}</span><span style="display:block;height:18px;border-radius:6px;background:${d[k]?(k?'var(--ink)':'var(--soft)'):'var(--line)'};width:${d[k]?Math.max(8,d[k]/mx*100):8}%;color:${d[k]?'var(--bg)':'var(--soft)'};font-size:12px;padding-left:6px;line-height:18px">${d[k]}</span></div>`).join('')}</div>`}
 function calHTML(){const pad=(new Date(START).getUTCDay()+6)%7,from=Math.max(0,day-(pad+day)%7-28);
   let h='';for(let k=0;k<(pad+from)%7;k++)h+='<i class="e"></i>';
   for(let d=from;d<=day;d++){const g=loadDay(d),dt=new Date(START+d*864e5).getUTCDate(),c=g&&g.done?(g.won?'w':'l'):'';
@@ -4590,9 +4593,9 @@ function openModal(kind){
     ${!st.won&&!st.x?`<p style="margin:10px 0 0;font-weight:700">One guess makes every case a real test, and this one got away. A new case arrives at midnight.</p>`:''}<p style="margin:10px 0 0">It was <b>${esc(s.n)}</b>, ${esc(s.r.toLowerCase())}.</p><div class="how">${esc(C.how)}<br><br><b>The clue that cracked it:</b> #${C.key+1}. ${esc(C.clues[C.key])}</div>${xpHTML()}<div class="card" id="shareCard"></div>${endless&&extreme?'':extreme?xStatsHTML():statsHTML()}${endless&&extreme?`<p style="margin:0 0 10px;color:var(--soft);font-weight:700;font-size:14px">Endless Extreme cases solved: ${stats.endlessX||0}</p>`:stats.endless?`<p style="margin:0 0 10px;color:var(--soft);font-weight:700;font-size:14px">Endless cases solved: ${stats.endless}</p>`:''}`}
   $('mBody').innerHTML=h;
   if($('shareCard')){const n=starsOf(st);$('shareCard').innerHTML=`<p class="ct">Mystique ${endless?(extreme?'Endless Extreme':'endless'):extreme?'Extreme #'+(play+1):'#'+(play+1)}</p><p class="cs">${esc(C.title)} · ${endless?when(st.playedAt||Date.now()):dateOf(play)}</p><div class="cst">${'★'.repeat(n)}<span style="color:var(--line)">${'★'.repeat(5-n)}</span></div><p class="cr">${RANKS[n]} · ${fmt(elapsed())}</p><div class="cj">${journey()||'✅'}</div><div class="cl">${esc(caseLink().replace('https://',''))}</div>`}
-  $('shareBtn').hidden=!(done&&kind==='result'&&!!navigator.share);
+  $('shareBtn').hidden=true;
   if(kind==='result'&&done)setTimeout(()=>sfx('stamp'),120);
-  $('copyBtn').hidden=!(done&&kind==='result');$('imgBtn').hidden=!(done&&kind==='result');
+  $('copyBtn').hidden=true;$('imgBtn').hidden=!(done&&kind==='result');
   $('endlessBtn').textContent=endless&&extreme?'Next Endless Extreme case':'Play an endless case';const xs=ls.get('mystique-x'+day,null);$('xBtn').hidden=!(kind==='result'&&done&&!extreme&&!(xs&&xs.done));
   $('endlessBtn').hidden=!(kind==='arch'||(kind==='result'&&done));
   {const tz=$('teaser');tz.hidden=!(kind==='result'&&done&&!endless&&!extreme&&play===day);if(!tz.hidden)tz.innerHTML=`Tomorrow: <b>${esc(caseFor(day+1).title)}</b>`}
