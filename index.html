@@ -4387,9 +4387,7 @@ function render(){
   $('title').textContent=C.title;$('where').textContent=C.where;$('story').textContent=C.story;if(storyFor!==C.title){storyFor=C.title;storyOpen=false}$('story').classList.toggle('clamp',!storyOpen);requestAnimationFrame(()=>{const so=$('story');$('storyMore').hidden=storyOpen||so.scrollHeight<=so.clientHeight+2});$('crime').textContent=C.crime;
   const shown=st.done?C.clues.length:st.revealed;
   $('clueCount').textContent=`${shown} of ${C.clues.length}`;
-  $('clues').innerHTML=C.clues.map((c,i)=>i<shown
-    ?`<li class="clue${i===st.newClue?' new':''}${st.done&&i===C.key?' key':''}"><b>${i+1}</b>${esc(c)}</li>`
-    :`<li class="clue locked"><b>${i+1}</b>Still locked away</li>`).join('');
+  {const lk=C.clues.length-shown;$('clues').innerHTML=C.clues.slice(0,shown).map((c,i)=>`<li class="clue${i===st.newClue?' new':''}${st.done&&i===C.key?' key':''}"><b>${i+1}</b>${esc(c)}</li>`).join('')+(lk>0?`<li class="clue locked"><b>${shown+1}</b>${lk===1?'1 more clue is':lk+' more clues are'} still locked</li>`:'')}
   $('moreBtn').disabled=st.done||st.revealed>=C.clues.length;
   $('nudgeBtn').disabled=st.done||nudgeable().length<=1;$('nudgeBtn').hidden=true;
   $('tokBtn').disabled=st.done||!!st.qa;$('tokTx').textContent=st.qa?'Question used':'Extra question';$('tokBtn').querySelector('.cost').hidden=!!st.qa;
