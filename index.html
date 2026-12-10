@@ -324,6 +324,10 @@ header>.col{position:relative;z-index:1}
 .lgl li small{color:var(--soft);font-weight:700;text-align:right;white-space:nowrap}
 .lgsum{display:flex;gap:8px;margin:6px 0}.lgsum div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}.lgsum b{display:block;font:700 22px "Fraunces",serif}.lgsum span{font-size:12px;font-weight:700;color:var(--soft)}
 footer{color:var(--soft);font-size:13px;text-align:center;padding-block:24px}
+:root:not(.kb) .pill:focus-visible,:root:not(.kb) .ib:focus-visible{outline:none}
+/* v87 polish: tighter phone layout so the whole map fits on the first screen; two columns on wide screens */
+@media(max-width:480px){header{padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-bottom:8px}.sub{margin-top:6px}main{padding-top:12px}.case{padding:14px 16px}.story{margin-bottom:12px}.crime{font-size:14px;line-height:1.4;padding:8px 12px}.crime svg{width:18px;height:18px}.mapc{margin-top:10px;padding:8px 10px}.maptip{font-size:13px;padding:6px 10px;margin:0 0 4px}}
+@media(min-width:980px){header .col,.bar .col,main .col{max-width:1120px}main .col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:28px;align-items:start}main .col>*{grid-column:1}main .col>.mapc{grid-column:2;grid-row:1/span 12;position:sticky;top:16px;margin-top:0}main .col>h3:first-of-type{margin-top:22px}}
 </style>
 
 <header class="gut"><div class="col">
@@ -4592,7 +4596,7 @@ function openModal(kind){
   $('endlessBtn').textContent=endless&&extreme?'Next Endless Extreme case':'Play an endless case';const xs=ls.get('mystique-x'+day,null);$('xBtn').hidden=!(kind==='result'&&done&&!extreme&&!(xs&&xs.done));
   $('endlessBtn').hidden=!(kind==='arch'||(kind==='result'&&done));
   {const tz=$('teaser');tz.hidden=!(kind==='result'&&done&&!endless&&!extreme&&play===day);if(!tz.hidden)tz.innerHTML=`Tomorrow: <b>${esc(caseFor(day+1).title)}</b>`}
-  $('closeBtn').textContent=kind==='help'?"Let's go":'Close';
+  $('closeBtn').textContent=kind==='help'?"Let's go":'Close';$('closeBtn').classList.toggle('p-berry',kind==='help');$('closeBtn').classList.toggle('p-soft',kind!=='help');
   $('lgBtn').hidden=!(LEAGUE&&kind==='result'&&done&&!endless&&play===day);
   if(kind!=='sus')susI=-1;$('modal').classList.toggle('sheet',kind==='sus');$('closeBtn').textContent=kind==='sus'?'Back to the scene':$('closeBtn').textContent;
   $('modal').hidden=false;if(kind==='league'&&LEAGUE)leagueLoad();const pn=document.querySelector('.panel');pn.scrollTop=0;try{$('closeBtn').focus({preventScroll:true})}catch(e){}
@@ -4714,4 +4718,5 @@ window.claude?.hot?.snapshot?.(()=>({st,stats,prof}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 setInterval(tick,1000);tick();
 }
+addEventListener('keydown',e=>{if(e.key==='Tab')document.documentElement.classList.add('kb')});addEventListener('pointerdown',()=>document.documentElement.classList.remove('kb'));
 </script>
