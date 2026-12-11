@@ -341,6 +341,7 @@ footer{color:var(--soft);font-size:13px;text-align:center;padding-block:24px}
 @media(max-height:640px){.sface svg{width:64px;margin-bottom:6px}}
 .arch button>small{flex:none;white-space:nowrap}.aplay{color:var(--berry);font-weight:800;font-size:14px}
 @media(max-width:400px){.stats{gap:4px}.stats b{font-size:24px}}@media(max-width:340px){.stats b{font-size:21px}.stats span{font-size:12px}}
+:root:has(#modal:not([hidden])) .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 10px)}
 /* v87 polish: tighter phone layout so the whole map fits on the first screen; two columns on wide screens */
 @media(max-width:480px){header{padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-bottom:8px}.sub{margin-top:6px}main{padding-top:12px}.case{padding:14px 16px}.story{margin-bottom:12px}.crime{font-size:14px;line-height:1.4;padding:8px 12px}.crime svg{width:18px;height:18px}.mapc{margin-top:10px;padding:8px 10px}.maptip{font-size:13px;padding:6px 10px;margin:0 0 4px}}
 @media(min-width:980px){header .col,.bar .col,main .col{max-width:1120px}main .col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:28px;align-items:start}main .col>*{grid-column:1}main .col>.mapc{grid-column:2;grid-row:1/span 12;position:sticky;top:16px;margin-top:0}main .col>h3:first-of-type{margin-top:22px}}
