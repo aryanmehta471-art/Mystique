@@ -30,7 +30,7 @@
    COLOUR cream ground, warm ink, berry for accusing, sage for solved, butter for new clues
    TYPE Fraunces titles + Nunito for everything else
    LAYOUT one centred column like a daily game: case, evidence, line-up, sticky accuse bar */
-:root{color-scheme:light dark;--bg:light-dark(#f7f1e6,#1d1a16);--card:light-dark(#fffaf2,#272320);--ink:light-dark(#2b2520,#f3ece2);--soft:light-dark(#7d7268,#a99e92);--line:light-dark(#e8dfd0,#3a342e);--berry:light-dark(#b23a48,#e0697a);--sage:light-dark(#4f8a63,#7cc492);--butter:light-dark(#f6df94,#5c4c1c);--mug:light-dark(#efe6d6,#2f2a25)}
+:root{color-scheme:light dark;--bg:light-dark(#f7f1e6,#1d1a16);--card:light-dark(#fffaf2,#272320);--ink:light-dark(#2b2520,#f3ece2);--soft:light-dark(#685e55,#a99e92);--line:light-dark(#e8dfd0,#3a342e);--berry:light-dark(#b23a48,#e0697a);--sage:light-dark(#4f8a63,#7cc492);--butter:light-dark(#f6df94,#5c4c1c);--mug:light-dark(#efe6d6,#2f2a25)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 [hidden]{display:none!important}
@@ -350,6 +350,7 @@ footer{color:var(--soft);font-size:13px;text-align:center;padding-block:24px}
 #title,#mTitle,.sus .nm{text-wrap:balance}
 .qlist button.qp{display:flex;align-items:center;gap:12px;padding:8px 12px}.qf{flex:none}.qf svg{display:block;width:52px;height:auto;aspect-ratio:5/4;border-radius:10px}.qf text{display:none}
 #shareCard .cs{text-wrap:balance}
+:root{--onberry:light-dark(#fff,#1d1a16)}.p-berry,.maptip,.badge,#menuBtn .badge{color:var(--onberry)}
 /* v87 polish: tighter phone layout so the whole map fits on the first screen; two columns on wide screens */
 @media(max-width:480px){header{padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-bottom:8px}.sub{margin-top:6px}main{padding-top:12px}.case{padding:14px 16px}.story{margin-bottom:12px}.crime{font-size:14px;line-height:1.4;padding:8px 12px}.crime svg{width:18px;height:18px}.mapc{margin-top:10px;padding:8px 10px}.maptip{font-size:13px;padding:6px 10px;margin:0 0 4px}}
 @media(min-width:980px){header .col,.bar .col,main .col{max-width:1120px}main .col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:28px;align-items:start}main .col>*{grid-column:1}main .col>.mapc{grid-column:2;grid-row:1/span 12;position:sticky;top:16px;margin-top:0}main .col>h3:first-of-type{margin-top:22px}}
@@ -4743,4 +4744,11 @@ setInterval(tick,1000);tick();
 }
 addEventListener('keydown',e=>{if(e.key==='Tab')document.documentElement.classList.add('kb');if(e.key==='Escape'){const m=document.getElementById('modal'),d=document.getElementById('drawer');if(m&&!m.hidden){document.getElementById('closeBtn').click()}else if(d&&!d.hidden){d.hidden=true}}});addEventListener('pointerdown',()=>document.documentElement.classList.remove('kb'));
 {const f=document.getElementById('fontCss');if(f&&f.media!=='all'){if(f.sheet)f.media='all';else f.addEventListener('load',()=>f.media='all')}}
+{const M=document.getElementById('modal');let lastOut=null;
+document.addEventListener('focusin',e=>{if(M&&!M.contains(e.target))lastOut=e.target});
+const vis=el=>el.offsetParent!==null||el.getClientRects().length>0;
+const back=()=>{let t=lastOut;if(!t)return;if(!t.isConnected){const mi=t.getAttribute&&t.getAttribute('data-mi'),di=t.getAttribute&&t.getAttribute('data-i');t=t.id?document.getElementById(t.id):mi!==null?document.querySelector('#mapBox [data-mi="'+mi+'"]'):di!==null?document.querySelector('#lineup [data-i="'+di+'"]'):null}if(t&&t.isConnected&&vis(t))t.focus({preventScroll:true})};
+if(M)new MutationObserver(()=>{if(M.hidden){const a=document.activeElement;if(!a||a===document.body||M.contains(a))back()}}).observe(M,{attributes:true,attributeFilter:['hidden']});
+document.addEventListener('keydown',e=>{if(e.key!=='Tab'||!M||M.hidden)return;const f=[...M.querySelectorAll('button,[href],input,textarea,select,summary,[tabindex]:not([tabindex="-1"])')].filter(x=>!x.disabled&&!x.closest('[hidden]')&&vis(x));if(!f.length)return;const a=document.activeElement,i=f.indexOf(a);
+if(i<0){e.preventDefault();(e.shiftKey?f[f.length-1]:f[0]).focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}else if(e.shiftKey&&i===0){e.preventDefault();f[f.length-1].focus()}})}
 </script>
