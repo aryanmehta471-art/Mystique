@@ -19,6 +19,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Mystique">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔎</text></svg>">
+<script>/* v122: set theme + season before first paint */(function(){var r=document.documentElement;try{var t=JSON.parse(localStorage.getItem('mystique-theme')||'"auto"');if(t==='light'||t==='dark')r.dataset.theme=t}catch(e){}var q=(location.search.match(/[?&]season=(\w+)/)||[])[1],d=new Date(),m=d.getMonth(),dd=d.getDate(),s=q?(q==='none'?'':q):(m===11&&dd>=18&&dd<=26)?'xmas':((m===11&&dd===31)||(m===0&&dd===1))?'ny':'';if(s)r.dataset.season=s})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link id="fontCss" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
