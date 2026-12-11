@@ -362,6 +362,7 @@ html{-webkit-tap-highlight-color:transparent}button,a,summary,label,#mapBox{touc
 .spin{color:var(--ink)}.spin svg{width:13px;height:13px;vertical-align:-1px;margin-right:2px;color:var(--berry)}
 .sus.row .av{background:var(--mug);display:flex;align-items:flex-end;align-self:stretch}
 .sus.row::after{top:6px;left:6px;right:auto;width:22px;height:22px;padding:0;display:grid;place-items:center;font-size:12px;line-height:1}.sus.row.out::after{content:"✕"}.sus.row.flag::after{content:"?"}
+.how{text-wrap:wrap}
 /* v87 polish: tighter phone layout so the whole map fits on the first screen; two columns on wide screens */
 @media(max-width:480px){header{padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-bottom:8px}.sub{margin-top:6px}main{padding-top:12px}.case{padding:14px 16px}.story{margin-bottom:12px}.crime{font-size:14px;line-height:1.4;padding:8px 12px}.crime svg{width:18px;height:18px}.mapc{margin-top:10px;padding:8px 10px}.maptip{font-size:13px;padding:6px 10px;margin:0 0 4px}}
 @media(min-width:980px){header .col,.bar .col,main .col{max-width:1120px}main .col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:28px;align-items:start}main .col>*{grid-column:1}main .col>.mapc{grid-column:2;grid-row:1/span 12;position:sticky;top:16px;margin-top:0}main .col>h3:first-of-type{margin-top:22px}}
@@ -4557,7 +4558,7 @@ function finish(){
   }
   if(endless&&st.won){if(extreme)stats.endlessX=(stats.endlessX||0)+1;else stats.endless=(stats.endless||0)+1}
   if(!endless&&!extreme&&play!==day&&st.won){stats.past=(stats.past||0)+1}
-  if(!st.badgeDone){st.badgeDone=1;st.newBadges=checkBadges().map(b=>b[0]);if(st.newBadges.length)setTimeout(()=>{toast(`New badge: ${BADGES.find(b=>b[0]===st.newBadges[0])[2]}!`);sfx('stamp')},1500)}
+  if(!st.badgeDone){st.badgeDone=1;st.newBadges=checkBadges().map(b=>b[0]);if(st.newBadges.length)setTimeout(()=>{if($('modal').hidden)toast(`New badge: ${BADGES.find(b=>b[0]===st.newBadges[0])[2]}!`);sfx('stamp')},1500)}
   if(st.won){confetti();sfx('win')}else sfx('lose');
   if(st.xpGiven==null){const n=starsOf(st),pastHalf=play!==day&&!endless;
     let g=endless?(extreme?(st.won?(n===5?30:15):0):(st.won?n*4:0)):extreme?(st.won?(n===5?70:40):10):(st.won?10+n*10:5);if(pastHalf)g=Math.round(g/2);
