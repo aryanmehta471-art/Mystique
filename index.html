@@ -351,6 +351,7 @@ footer{color:var(--soft);font-size:13px;text-align:center;padding-block:24px}
 .qlist button.qp{display:flex;align-items:center;gap:12px;padding:8px 12px}.qf{flex:none}.qf svg{display:block;width:52px;height:auto;aspect-ratio:5/4;border-radius:10px}.qf text{display:none}
 #shareCard .cs{text-wrap:balance}
 :root{--onberry:light-dark(#fff,#1d1a16)}.p-berry,.maptip,.badge,#menuBtn .badge{color:var(--onberry)}
+@media (display-mode:standalone){.ditem[data-go=app]{display:none}}:root.standalone .ditem[data-go=app]{display:none}
 /* v87 polish: tighter phone layout so the whole map fits on the first screen; two columns on wide screens */
 @media(max-width:480px){header{padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-bottom:8px}.sub{margin-top:6px}main{padding-top:12px}.case{padding:14px 16px}.story{margin-bottom:12px}.crime{font-size:14px;line-height:1.4;padding:8px 12px}.crime svg{width:18px;height:18px}.mapc{margin-top:10px;padding:8px 10px}.maptip{font-size:13px;padding:6px 10px;margin:0 0 4px}}
 @media(min-width:980px){header .col,.bar .col,main .col{max-width:1120px}main .col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:28px;align-items:start}main .col>*{grid-column:1}main .col>.mapc{grid-column:2;grid-row:1/span 12;position:sticky;top:16px;margin-top:0}main .col>h3:first-of-type{margin-top:22px}}
@@ -4605,7 +4606,7 @@ function openModal(kind){
   else if(kind==='league')h=leagueHTML();
   else if(kind==='app'){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);h=`<h2 id="mTitle">Put Mystique on your home screen</h2><p style="margin:0 0 12px">Open it like an app, one tap a day. It's free and takes ten seconds.</p>
     ${installEv?'<p style="margin:0 0 12px"><button class="pill p-berry" id="instBtn">Add to home screen</button></p>':''}
-    <ol class="steps"><li><b>iPhone or iPad:</b> open the site in Safari, tap the Share button (the square with an arrow), then <b>Add to Home Screen</b>.</li><li><b>Android:</b> open the site in Chrome, tap the ⋮ menu, then <b>Add to Home screen</b> or <b>Install app</b>.</li><li><b>Computer:</b> in Chrome or Edge, click the install icon at the right of the address bar.</li></ol>
+    ${(()=>{const and=/android/i.test(navigator.userAgent),st=[['iPhone or iPad','open the site in Safari, tap the Share button (the square with an arrow), then <b>Add to Home Screen</b>.'],['Android','open the site in Chrome, tap the ⋮ menu, then <b>Add to Home screen</b> or <b>Install app</b>.'],['Computer','in Chrome or Edge, click the install icon at the right of the address bar.']],k=ios?0:and?1:-1;const li=(k<0?st:[st[k]]).map(([a,b])=>`<li><b>${a}:</b> ${b}</li>`).join('');return k<0?`<ol class="steps">${li}</ol>`:`<ul class="steps" style="list-style:none;padding-left:0">${li}</ul>`})()}
     <p style="margin:0;color:var(--soft);font-weight:700">Address: mystique-daily.netlify.app</p>`}
   else if(kind==='profile')h=profHTML();
   else if(kind==='stats'&&(!done||extreme||endless)){h=`<h2 id="mTitle">Your record</h2>${statsHTML()}${calHTML()}${xStatsHTML()}<p style="margin:0;color:var(--soft);font-weight:700">${done?'':"Solve today's case to get a result you can share."}</p>`}
@@ -4626,6 +4627,7 @@ function openModal(kind){
   $('modal').hidden=false;if(kind==='league'&&LEAGUE)leagueLoad();const pn=document.querySelector('.panel');pn.scrollTop=0;try{$('closeBtn').focus({preventScroll:true})}catch(e){}
 }
 $('mBody').addEventListener('input',e=>{if(e.target.id==='profName'){prof.name=e.target.value.slice(0,20);save();render()}});
+if(navigator.standalone)document.documentElement.classList.add('standalone');
 let installEv=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e});
 $('mBody').addEventListener('click',async e=>{
   if(e.target.id==='shareTop'){navigator.share?$('shareBtn').click():$('copyBtn').click();return}
