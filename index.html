@@ -4299,7 +4299,7 @@ function furn(k,cx,cy,id){const F='style="fill:var(--card);stroke:var(--soft);st
   if(k==='water')return `<path d="M${cx-20} ${cy-6}q4-12 18-11t22 9q2 12-12 15t-24-1q-6-5-4-12z" style="fill:color-mix(in srgb,#5fa8d8 40%,var(--card));stroke:color-mix(in srgb,#3a7fb0 55%,var(--card));stroke-width:1.1"/><path d="M${cx-10} ${cy-2}q4-3 8 0t8 0" style="fill:none;stroke:var(--card);stroke-width:1.2"/>`;
   if(k==='away')return `<path d="M${cx-20} ${cy+14}q14-10 8-22t14-12" style="fill:none;stroke:var(--soft);stroke-width:5;stroke-linecap:round;opacity:.5"/><path d="M${cx-20} ${cy+14}q14-10 8-22t14-12" style="fill:none;stroke:var(--card);stroke-width:1.2;stroke-dasharray:3 3"/>`;
   return `<rect x="${cx-18}" y="${cy-12}" width="36" height="24" rx="5" style="fill:none;stroke:var(--soft);stroke-width:1;stroke-dasharray:3 2"/><rect x="${cx-12}" y="${cy-6}" width="24" height="12" rx="3" ${F}/>`}
-const pname=i=>{const bare=x=>x.replace(/^(Dr|Mr|Mrs|Ms|Miss|Lord|Lady|Aunt|Uncle|Mayor|Coach|Chef|Councillor|Captain|Professor|Sir|Dame|Father|Sister|PC|DJ) /,'');const f=bare(C.sus[i].n).split(' ')[0];return C.sus.filter((s,k)=>k!==i&&bare(s.n).split(' ')[0]===f).length?bare(C.sus[i].n):f};
+const pname=i=>{const bare=x=>x.replace(/^(Dr|Mr|Mrs|Ms|Miss|Lord|Lady|Aunt|Uncle|Mayor|Coach|Chef|Councillor|Captain|Professor|Sir|Dame|Father|Sister|PC|DJ) /,'');const f=bare(C.sus[i].n).split(' ')[0];return C.sus.filter((s,k)=>k!==i&&bare(s.n).split(' ')[0]===f).length?bare(C.sus[i].n):f};const cname=i=>{const n=C.sus[i].n,p=pname(i);return n.split(' ').length===2&&n.endsWith(' '+p)?n:p};
 let susI=-1;
 function mapSVG(){const M=mapOf();if(!M)return '';
   const bare=n=>n.replace(/^(Dr|Mr|Mrs|Ms|Miss|Lord|Lady|Aunt|Uncle|Mayor|Coach|Chef|Councillor) /,''),ini=C.sus.map(x=>bare(x.n)[0]),tag=i=>ini.filter(x=>x===ini[i]).length>1?bare(C.sus[i].n).slice(0,2):ini[i];
@@ -4458,7 +4458,7 @@ function susHTML(i){const s=C.sus[i],M=mapOf(),w=st.wrong.includes(i),live=!st.d
   <div class="say">"${esc(s.s)}"</div><div class="say fu">"${esc(s.f)}"</div>${st.qa&&st.qa.i===i?`<div class="qa"><b>Your question: ${esc(st.qa.q)}</b>"${esc(st.qa.a)}"</div>`:''}
   ${live?`${nu?'':`<div class="marks"><button class="mark${ru?' on':''}" data-srule="${i}" aria-pressed="${ru}"><b>✕</b>${ru?'Ruled out':'Rule out'}</button><button class="mark flg${fl?' on':''}" data-sflag="${i}" aria-pressed="${fl}"><b>?</b>${fl?'Suspicious':'<span class="mk1">Mark suspicious</span><span class="mk2">Suspicious?</span>'}</button></div>
   ${!st.x&&!st.qa?`<button class="pill p-ink stok" data-stok="${i}">Ask one extra question <small class="cost">free</small></button>`:''}
-  <button class="pill p-berry sacc" data-sacc="${i}">Accuse ${esc(pname(i))}</button>`}`:''}`}
+  <button class="pill p-berry sacc" data-sacc="${i}">Accuse ${esc(cname(i))}</button>`}`:''}`}
 $('lineup').addEventListener('keydown',e=>{const c=e.target.closest('.sus');if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(c.classList.contains('row'))openSus(+c.dataset.i);else pick(+c.dataset.i)}});
 function reveal(){if(st.revealed<C.clues.length){st.newClue=st.revealed;st.revealed++;return true}return false}
 $('moreBtn').onclick=()=>{if(reveal()){sfx('clue');st.log.push('c');save();render();toast('New clue added, −1★');document.querySelector('.clue.new')?.scrollIntoView({behavior:'smooth',block:'center'})}};
@@ -4630,8 +4630,8 @@ $('mBody').addEventListener('click',async e=>{
   if(e.target.id==='shareTop'){navigator.share?$('shareBtn').click():$('copyBtn').click();return}
   {const t=e.target.closest('[data-sask],[data-srule],[data-sflag],[data-stok],[data-sacc]');if(t&&susI>=0&&!st.done){const i=susI,d=t.dataset;
     if(d.sask!=null){if(!st.asked.includes(i))st.asked.push(i);sfx('clue')}
-    else if(d.srule!=null){const on=!st.ruled.includes(i);st.ruled=on?[...st.ruled,i]:st.ruled.filter(x=>x!==i);st.flag=(st.flag||[]).filter(x=>x!==i);if(on&&sel===i)sel=-1;sfx('tap');save();susI=-1;$('modal').hidden=true;render();toast(on?`${pname(i)} ruled out`:`${pname(i)} is back in`);return}
-    else if(d.sflag!=null){st.flag=st.flag||[];const on=!st.flag.includes(i);st.flag=on?[...st.flag,i]:st.flag.filter(x=>x!==i);st.ruled=st.ruled.filter(x=>x!==i);sfx('tap');save();susI=-1;$('modal').hidden=true;render();toast(on?`${pname(i)} marked suspicious`:`${pname(i)} unmarked`);return}
+    else if(d.srule!=null){const on=!st.ruled.includes(i);st.ruled=on?[...st.ruled,i]:st.ruled.filter(x=>x!==i);st.flag=(st.flag||[]).filter(x=>x!==i);if(on&&sel===i)sel=-1;sfx('tap');save();susI=-1;$('modal').hidden=true;render();toast(on?`${cname(i)} ruled out`:`${cname(i)} is back in`);return}
+    else if(d.sflag!=null){st.flag=st.flag||[];const on=!st.flag.includes(i);st.flag=on?[...st.flag,i]:st.flag.filter(x=>x!==i);st.ruled=st.ruled.filter(x=>x!==i);sfx('tap');save();susI=-1;$('modal').hidden=true;render();toast(on?`${cname(i)} marked suspicious`:`${cname(i)} unmarked`);return}
     else if(d.stok!=null){tokI=i;$('mBody').innerHTML=tokenHTML(i);$('modal').classList.remove('sheet');sfx('tap');return}
     else if(d.sacc!=null){sel=i;susI=-1;$('modal').hidden=true;render();$('accuseBtn').click();return}
     save();render();$('mBody').innerHTML=susHTML(i);return}}
