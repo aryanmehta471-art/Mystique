@@ -4303,7 +4303,7 @@ let susI=-1;
 function mapSVG(){const M=mapOf();if(!M)return '';
   const bare=n=>n.replace(/^(Dr|Mr|Mrs|Ms|Miss|Lord|Lady|Aunt|Uncle|Mayor|Coach|Chef|Councillor) /,''),ini=C.sus.map(x=>bare(x.n)[0]),tag=i=>ini.filter(x=>x===ini[i]).length>1?bare(C.sus[i].n).slice(0,2):ini[i];
   const n=M.rooms.length,c=M.cols,r=Math.ceil(n/c),W=320,G=8,T=22,cw=(W-2*G)/c,ch=124,H=T+r*ch+24;
-  const wrap=(t,max)=>{const w=t.split(' '),out=[];let cur='';w.forEach(x=>{const y=cur?cur+' '+x:x;if(y.length>max&&cur){out.push(cur);cur=x}else cur=y});out.push(cur);return out.slice(0,3)};
+  const wrap=(t,max)=>{const w=t.split(' '),out=[];let cur='';w.forEach(x=>{const y=cur?cur+' '+x:x;if(y.length>max&&cur){out.push(cur);cur=x}else cur=y});out.push(cur);if(out.length>4){out.length=4;out[3]+='…'}return out};
   const box=M.rooms.map((name,k)=>{const x=G+(k%c)*cw,y=T+Math.floor(k/c)*ch;return {name,k,x,y,w:k===n-1?W-G-x:cw,kind:kindOf(name),sc:k===M.scene}});
   const floor=b=>b.sc?'color-mix(in srgb,var(--berry) 10%,var(--card))':b.kind==='out'?'color-mix(in srgb,#7bbf6a 16%,var(--card))':b.kind==='water'?'color-mix(in srgb,#6fb3e0 12%,var(--card))':b.kind==='away'?'var(--card)':'var(--bg)';
   const pat=b=>b.kind==='out'?'url(#mGrass)':b.kind==='away'?'url(#mHatch)':b.kind==='water'||b.kind==='bed'||b.kind==='eat'?'url(#mTile)':'url(#mWood)';
@@ -4399,7 +4399,7 @@ function render(){
   if($('modal').hidden)susI=-1;
   $('caseNo').textContent=endless?(extreme?'Endless Extreme':'Endless case'):extreme?`Extreme #${play+1} · ${dateOf(play)}`:`Case #${play+1} · ${dateOf(play)}`;
   document.body.classList.toggle('xmode',extreme);$('practice').classList.toggle('xbar',extreme);$('helpTools').hidden=extreme||!!st.done;
-  $('practiceTx').textContent=endless?'Endless mode, just for fun.':extreme?`Extreme: ${C.sus.length} suspects, 2 guesses, no help.${play!==day?" It won't change your streak.":''}`:"Practice case, it won't change your streak.";
+  $('practiceTx').textContent=endless?'Endless: just for fun.':extreme?`Extreme: ${C.sus.length} suspects, 2 guesses, no help.${play!==day?" It won't change your streak.":''}`:"Practice case, it won't change your streak.";
   const lv=lvlOf(prof.xp);$('menuLvl').textContent=lv;
   {const xs=ls.get('mystique-x'+day,null);$('promo').hidden=!(!extreme&&!endless&&play===day&&st.done&&!(xs&&xs.done))}$('newBtn').hidden=!endless;$('endTop').classList.toggle('on',endless);
   const n=starsOf(st);if(lastStars!=null&&n<lastStars&&!st.done){const e=$('stars');e.classList.remove('drop');void e.offsetWidth;e.classList.add('drop')}lastStars=n;$('stars').innerHTML='★'.repeat(n)+`<span class="off">${'★'.repeat(5-n)}</span>`;
