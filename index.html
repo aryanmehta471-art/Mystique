@@ -270,7 +270,7 @@ pre.share{font:15px/1.5 "Nunito";background:var(--card);border-radius:14px;paddi
 .prof .lvl::before{inset:8px}
 .field{display:block;text-align:left;font-weight:800;font-size:14px;margin:12px 0}
 .field input,.field textarea{display:block;width:100%;margin-top:6px;font:600 16px "Nunito";padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
-.field textarea{font-size:13px;min-height:70px}
+.field textarea{font-size:16px;min-height:70px;word-break:break-all}
 .ladder{list-style:none;padding:0;margin:8px 0;display:grid;gap:4px;text-align:left;font-size:14px}
 .ladder li{display:flex;justify-content:space-between;padding:6px 10px;border-radius:10px;background:var(--card);font-weight:700}
 .ladder li.me{background:var(--butter)}
@@ -363,7 +363,7 @@ html{-webkit-tap-highlight-color:transparent}button,a,summary,label,#mapBox{touc
 .sus.row .av{background:var(--mug);display:flex;align-items:flex-end;align-self:stretch}
 .sus.row::after{top:6px;left:6px;right:auto;width:22px;height:22px;padding:0;display:grid;place-items:center;font-size:12px;line-height:1}.sus.row.out::after{content:"✕"}.sus.row.flag::after{content:"?"}
 .how{text-wrap:wrap}
-.sharetx{width:100%;box-sizing:border-box;margin:0 0 12px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:700 14px/1.45 Nunito,sans-serif;resize:none}
+.sharetx{width:100%;box-sizing:border-box;margin:0 0 12px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:700 16px/1.45 Nunito,sans-serif;resize:none}
 /* v87 polish: tighter phone layout so the whole map fits on the first screen; two columns on wide screens */
 @media(max-width:480px){header{padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-bottom:8px}.sub{margin-top:6px}main{padding-top:12px}.case{padding:14px 16px}.story{margin-bottom:12px}.crime{font-size:14px;line-height:1.4;padding:8px 12px}.crime svg{width:18px;height:18px}.mapc{margin-top:10px;padding:8px 10px}.maptip{font-size:13px;padding:6px 10px;margin:0 0 4px}}
 @media(min-width:980px){header .col,.bar .col,main .col{max-width:1120px}main .col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:28px;align-items:start}main .col>*{grid-column:1}main .col>.mapc{grid-column:2;grid-row:1/span 12;position:sticky;top:16px;margin-top:0}main .col>h3:first-of-type{margin-top:22px}}
