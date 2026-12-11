@@ -4683,13 +4683,13 @@ async function makeImage(){
   g.textAlign='center';g.fillStyle=acc;g.font='800 40px Nunito, Arial, sans-serif';
   g.fillText(endless?(extreme?'ENDLESS EXTREME':'ENDLESS CASE'):(extreme?`EXTREME #${play+1}`:`CASE #${play+1}`)+' · '+dateOf(play).toUpperCase(),W/2,340);
   g.fillStyle=dark;g.font='700 74px Fraunces, Georgia, serif';
-  const lines=[];let cur='';C.title.split(' ').forEach(w=>{const t=cur?cur+' '+w:w;if(g.measureText(t).width>920&&cur){lines.push(cur);cur=w}else cur=t});lines.push(cur);
+  const lines=[];let cur='';C.title.split(' ').forEach(w=>{const t=cur?cur+' '+w:w;if(g.measureText(t).width>920&&cur){lines.push(cur);cur=w}else cur=t});lines.push(cur);if(lines.length===2){const ws=C.title.split(' ');let best=null;for(let k=1;k<ws.length;k++){const a=ws.slice(0,k).join(' '),b=ws.slice(k).join(' '),m=Math.max(g.measureText(a).width,g.measureText(b).width);if(m<=920&&(!best||m<best[0]))best=[m,a,b]}if(best){lines[0]=best[1];lines[1]=best[2]}}
   const L=lines.slice(0,3);L.forEach((l,i)=>g.fillText(l,W/2,440+i*88));
   let y=440+L.length*88+90;
   const sz=110,gap=14,x0=W/2-(5*sz+4*gap)/2;
   for(let i=0;i<5;i++){const cx=x0+i*(sz+gap)+sz/2,cy=y;g.beginPath();for(let k=0;k<10;k++){const r=k%2?sz*.22:sz*.5,a=-Math.PI/2+k*Math.PI/5;g.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a))}g.closePath();g.fillStyle=i<n?acc:'#e3d9c8';g.fill()}
   y+=130;g.fillStyle=dark;g.font='800 62px Nunito, Arial, sans-serif';g.fillText(st.won?RANKS[n]:'Case gone cold',W/2,y);
-  y+=78;g.font='700 44px Nunito, Arial, sans-serif';g.fillStyle=soft;g.fillText(`${st.won?'Solved':'Played'} in ${fmt(elapsed())} · ${st.wrong.length} wrong guess${st.wrong.length===1?'':'es'}`,W/2,y);
+  y+=78;g.font='700 44px Nunito, Arial, sans-serif';g.fillStyle=soft;g.fillText(`${st.won?'Solved':'Played'} in ${fmt(elapsed())} · ${st.won&&!st.wrong.length?'first guess':st.wrong.length+' wrong guess'+(st.wrong.length===1?'':'es')}`,W/2,y);
   y+=100;g.font='64px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';g.fillText(journey()||'✅',W/2,y);
   g.fillStyle=dark;g.fillRect(0,H-170,W,170);g.fillStyle=cream;g.font='800 44px Nunito, Arial, sans-serif';
   g.fillText(`${prof.name?prof.name+' · ':''}Detective Lv ${lvlOf(prof.xp)} ${titleOf(lvlOf(prof.xp))}`,W/2,H-118);
