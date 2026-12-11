@@ -343,6 +343,7 @@ footer{color:var(--soft);font-size:13px;text-align:center;padding-block:24px}
 @media(max-width:400px){.stats{gap:4px}.stats b{font-size:24px}}@media(max-width:340px){.stats b{font-size:21px}.stats span{font-size:12px}}
 :root:has(#modal:not([hidden])) .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 10px)}
 .cal button{all:unset;box-sizing:border-box;cursor:pointer;aspect-ratio:1;border-radius:8px;background:var(--line);display:grid;place-items:center;font:800 12px "Nunito";color:var(--soft);transition:transform .15s}.cal button:hover{transform:translateY(-1px)}.cal button.w{background:var(--sage);color:#fff}.cal button.l{background:var(--berry);color:#fff}.cal button.t{outline:2px solid var(--ink);outline-offset:1px}.cal button:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+.practice>span:first-child{text-wrap:balance}.crime,.clue,.how{text-wrap:pretty}
 /* v87 polish: tighter phone layout so the whole map fits on the first screen; two columns on wide screens */
 @media(max-width:480px){header{padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-bottom:8px}.sub{margin-top:6px}main{padding-top:12px}.case{padding:14px 16px}.story{margin-bottom:12px}.crime{font-size:14px;line-height:1.4;padding:8px 12px}.crime svg{width:18px;height:18px}.mapc{margin-top:10px;padding:8px 10px}.maptip{font-size:13px;padding:6px 10px;margin:0 0 4px}}
 @media(min-width:980px){header .col,.bar .col,main .col{max-width:1120px}main .col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:28px;align-items:start}main .col>*{grid-column:1}main .col>.mapc{grid-column:2;grid-row:1/span 12;position:sticky;top:16px;margin-top:0}main .col>h3:first-of-type{margin-top:22px}}
@@ -4393,7 +4394,7 @@ function render(){
   if($('modal').hidden)susI=-1;
   $('caseNo').textContent=endless?(extreme?'Endless Extreme':'Endless case'):extreme?`Extreme #${play+1} · ${dateOf(play)}`:`Case #${play+1} · ${dateOf(play)}`;
   document.body.classList.toggle('xmode',extreme);$('practice').classList.toggle('xbar',extreme);$('helpTools').hidden=extreme||!!st.done;
-  $('practiceTx').textContent=endless?'Endless mode, just for fun.':extreme?`Extreme case: ${C.sus.length} suspects, ${C.clues.length} clues, only 2 guesses and no help.${play!==day?" It won't change your streak.":''}`:"Practice case, it won't change your streak.";
+  $('practiceTx').textContent=endless?'Endless mode, just for fun.':extreme?`Extreme: ${C.sus.length} suspects, 2 guesses, no help.${play!==day?" It won't change your streak.":''}`:"Practice case, it won't change your streak.";
   const lv=lvlOf(prof.xp);$('menuLvl').textContent=lv;
   {const xs=ls.get('mystique-x'+day,null);$('promo').hidden=!(!extreme&&!endless&&play===day&&st.done&&!(xs&&xs.done))}$('newBtn').hidden=!endless;$('endTop').classList.toggle('on',endless);
   const n=starsOf(st);if(lastStars!=null&&n<lastStars&&!st.done){const e=$('stars');e.classList.remove('drop');void e.offsetWidth;e.classList.add('drop')}lastStars=n;$('stars').innerHTML='★'.repeat(n)+`<span class="off">${'★'.repeat(5-n)}</span>`;
