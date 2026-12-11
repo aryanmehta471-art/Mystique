@@ -353,11 +353,13 @@ footer{color:var(--soft);font-size:13px;text-align:center;padding-block:24px}
 :root{--onberry:light-dark(#fff,#1d1a16)}.p-berry,.maptip,.badge,#menuBtn .badge{color:var(--onberry)}
 @media (display-mode:standalone){.ditem[data-go=app]{display:none}}:root.standalone .ditem[data-go=app]{display:none}
 html{-webkit-tap-highlight-color:transparent}button,a,summary,label,#mapBox{touch-action:manipulation}#mapBox,button,summary,.ditem,.pill{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.ditem:active,.ib:active{transform:scale(.97)}
+.srOnly{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 /* v87 polish: tighter phone layout so the whole map fits on the first screen; two columns on wide screens */
 @media(max-width:480px){header{padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-bottom:8px}.sub{margin-top:6px}main{padding-top:12px}.case{padding:14px 16px}.story{margin-bottom:12px}.crime{font-size:14px;line-height:1.4;padding:8px 12px}.crime svg{width:18px;height:18px}.mapc{margin-top:10px;padding:8px 10px}.maptip{font-size:13px;padding:6px 10px;margin:0 0 4px}}
 @media(min-width:980px){header .col,.bar .col,main .col{max-width:1120px}main .col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:28px;align-items:start}main .col>*{grid-column:1}main .col>.mapc{grid-column:2;grid-row:1/span 12;position:sticky;top:16px;margin-top:0}main .col>h3:first-of-type{margin-top:22px}}
 </style>
 
+<div id="srLive" class="srOnly" role="status" aria-live="polite"></div>
 <header class="gut"><div class="col">
   <div class="hrow">
     <div class="lg"><button class="ib" id="menuBtn" aria-label="Open menu"><svg viewBox="0 0 20 20" fill="currentColor"><rect x="3" y="4.5" width="14" height="2.2" rx="1.1"/><rect x="3" y="9" width="14" height="2.2" rx="1.1"/><rect x="3" y="13.5" width="14" height="2.2" rx="1.1"/></svg><span class="badge" id="menuLvl">1</span></button><h1 class="logo"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="14" cy="14" r="10" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M21.5 21.5l9 9" stroke="var(--berry)" stroke-width="4.5" stroke-linecap="round"/></svg>Mystique</h1></div>
@@ -413,7 +415,7 @@ html{-webkit-tap-highlight-color:transparent}button,a,summary,label,#mapBox{touc
   <button class="ditem" data-go="app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3" stroke-linecap="round"/></svg><span>Get the app<small>Add Mystique to your home screen</small></span><span></span></button>
   </details>
 </nav></div>
-<div class="modal" id="modal" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+<div class="modal" id="modal" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div id="srLiveM" class="srOnly" role="status" aria-live="polite"></div>
   <div id="mBody"></div>
   <div class="tools" id="mBtns"><button class="pill p-berry" id="shareBtn" hidden>Share</button><button class="pill p-ink" id="copyBtn">Copy result</button><button class="pill p-soft" id="imgBtn" hidden>Make image</button><button class="pill p-berry" id="lgBtn" hidden>See the world league</button><button class="pill p-ink" id="xBtn" hidden>Try today's Extreme case</button><button class="pill p-butter" id="endlessBtn">Play an endless case</button><button class="pill p-soft" id="closeBtn">Close</button></div>
   <p class="cd">Next case in <span id="cd2">--:--:--</span></p>
@@ -4367,7 +4369,7 @@ const fresh=()=>({day:play,revealed:START_CLUES,wrong:[],ruled:[],flag:[],asked:
 const loadDay=d=>{const g=ls.get('mystique-d'+d,null);if(g)return g;const old=ls.get('mystique-game',null);return old&&old.day===d?old:null};
 const save=()=>{ls.set(endless?(extreme?'mystique-endless-x':'mystique-endless'):extreme?'mystique-x'+play:'mystique-d'+play,st);ls.set('mystique-stats',stats);ls.set('mystique-profile',prof)};
 const isPractice=()=>endless||play!==day;
-function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
+function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.setAttribute('aria-hidden','true');d.textContent=t;document.body.appendChild(d);const L=document.getElementById($('modal').hidden?'srLive':'srLiveM');if(L){L.textContent='';setTimeout(()=>{L.textContent=t},60)}setTimeout(()=>d.remove(),Math.min(4500,Math.max(1800,t.length*55)))}
 const maxG=()=>st&&st.x?2:(st&&st.g)||1; // daily = 1 guess; st.g lets a game started under the old rules keep one last guess
 const left=()=>maxG()-st.wrong.length;
 const xFor=d=>d<5?genX(d*104729+7,d+5):genX2(d*104729+7,d+5,d+1);
