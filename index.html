@@ -4579,9 +4579,9 @@ function profHTML(){const n=lvlOf(prof.xp),next=50*n*(n+1);
   <p style="text-align:left;color:var(--soft);font-size:14px;margin:8px 0">Earn XP: daily case up to 60, Extreme case 70 (40 on your second guess), Endless up to 20. Past cases give half.</p>
   <p style="text-align:left;font-weight:800;margin:14px 0 0">Badges · ${(prof.badges||[]).length} of ${BADGES.length}</p><div class="badges">${BADGES.map(badgeHTML).join('')}</div>
   <details style="text-align:left"><summary style="font-weight:800;cursor:pointer">Move your profile to another device</summary>
-  <p style="font-size:14px;color:var(--soft)">Your profile is saved in this browser. Copy your backup code, then paste it on your other device.</p>
+  <p style="font-size:14px;color:var(--soft)">Your profile only lives in this browser. To move it, copy your backup code here, then paste it on your other device and tap Restore. Restoring replaces the profile on that device.</p>
   <div class="tools"><button class="pill p-soft" id="bkCopy">Copy backup code</button></div>
-  <label class="field" for="bkIn">Paste a backup code<textarea id="bkIn"></textarea></label><button class="pill p-ink" id="bkLoad">Restore</button></details></div>`}
+  <label class="field" for="bkIn">Paste a backup code<textarea id="bkIn" placeholder="Paste the code from your other device"></textarea></label><button class="pill p-ink" id="bkLoad">Restore</button></details></div>`}
 let archTab='daily';
 function archHTML(){
   const tabs=`<div class="tabs" role="tablist"><button role="tab" data-tab="daily" class="${archTab==='daily'?'on':''}" aria-selected="${archTab==='daily'}">Daily cases</button><button role="tab" data-tab="extreme" class="${archTab==='extreme'?'on':''}" aria-selected="${archTab==='extreme'}">Extreme cases</button></div>`;
