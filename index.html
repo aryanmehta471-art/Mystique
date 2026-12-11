@@ -9,7 +9,8 @@
 <meta property="og:title" content="Mystique – a free daily mystery game">
 <meta property="og:description" content="One new case every day. Read the clues, question the suspects, catch the culprit.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#f7f1e6">
+<meta name="theme-color" content="#f7f1e6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1a16" media="(prefers-color-scheme: dark)">
 <meta property="og:url" content="https://mystique-daily.netlify.app/">
 <meta property="og:image" content="https://mystique-daily.netlify.app/og.png">
 <meta property="og:image:width" content="1200">
@@ -19,7 +20,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Mystique">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔎</text></svg>">
-<script>/* v122: set theme + season before first paint */(function(){var r=document.documentElement;try{var t=JSON.parse(localStorage.getItem('mystique-theme')||'"auto"');if(t==='light'||t==='dark')r.dataset.theme=t}catch(e){}var q=(location.search.match(/[?&]season=(\w+)/)||[])[1],d=new Date(),m=d.getMonth(),dd=d.getDate(),s=q?(q==='none'?'':q):(m===11&&dd>=18&&dd<=26)?'xmas':((m===11&&dd===31)||(m===0&&dd===1))?'ny':'';if(s)r.dataset.season=s})();</script>
+<script>/* v122: set theme + season before first paint */(function(){var r=document.documentElement;try{var t=JSON.parse(localStorage.getItem('mystique-theme')||'"auto"');if(t==='light'||t==='dark')r.dataset.theme=t}catch(e){}window.syncTC=function(){var t=r.dataset.theme;document.querySelectorAll('meta[name=theme-color]').forEach(function(m){var dk=t?t==='dark':/dark/.test(m.media);m.content=dk?'#1d1a16':'#f7f1e6'})};syncTC();var q=(location.search.match(/[?&]season=(\w+)/)||[])[1],d=new Date(),m=d.getMonth(),dd=d.getDate(),s=q?(q==='none'?'':q):(m===11&&dd>=18&&dd<=26)?'xmas':((m===11&&dd===31)||(m===0&&dd===1))?'ny':'';if(s)r.dataset.season=s})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link id="fontCss" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -4659,7 +4660,7 @@ const lgTagSet=()=>{$('lgTag').textContent='';$('lgTag').hidden=true;document.qu
 const closeDrawer=()=>{$('drawer').hidden=true};
 $('menuBtn').onclick=()=>{lgTagSet();openDrawer()};
 const THEMES=['auto','light','dark'],TNAME={auto:'Auto',light:'Light',dark:'Dark'};
-function applyTheme(){const t=ls.get('mystique-theme','auto');if(t==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;$('themeTag').textContent=TNAME[t]||'Auto'}
+function applyTheme(){const t=ls.get('mystique-theme','auto');if(t==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;if(window.syncTC)syncTC();$('themeTag').textContent=TNAME[t]||'Auto'}
 $('drawer').addEventListener('click',e=>{if(e.target.id==='drawer'){closeDrawer();return}const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;if(g==='theme'){const t=ls.get('mystique-theme','auto');ls.set('mystique-theme',THEMES[(THEMES.indexOf(t)+1)%3]);applyTheme();sfx('tap');return}closeDrawer();
   if(g==='daily'){load(day);window.scrollTo({top:0,behavior:'smooth'})}else if(g==='extreme'){loadExtreme(day);window.scrollTo({top:0,behavior:'smooth'})}else if(g==='endless'){newEndless()}else if(g==='endlessx'){newEndlessX();toast('Endless Extreme. Good luck, detective!')}else openModal(g)});
 $('storyMore').onclick=()=>{storyOpen=true;$('story').classList.remove('clamp');$('storyMore').hidden=true;sfx('tap')};
