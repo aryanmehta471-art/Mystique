@@ -4767,6 +4767,12 @@ addEventListener('keydown',e=>{if(e.key==='Tab')document.documentElement.classLi
 document.addEventListener('focusin',e=>{if(M&&!M.contains(e.target))lastOut=e.target});
 const vis=el=>el.offsetParent!==null||el.getClientRects().length>0;
 const back=()=>{let t=lastOut;if(!t)return;if(!t.isConnected){const mi=t.getAttribute&&t.getAttribute('data-mi'),di=t.getAttribute&&t.getAttribute('data-i');t=t.id?document.getElementById(t.id):mi!==null?document.querySelector('#mapBox [data-mi="'+mi+'"]'):di!==null?document.querySelector('#lineup [data-i="'+di+'"]'):null}if(t&&t.isConnected&&vis(t))t.focus({preventScroll:true})};
+/* v138: phone back button/gesture closes an open sheet or menu instead of leaving the site */
+(()=>{const Mo=document.getElementById('modal'),Dr=document.getElementById('drawer');if(!Mo||!Dr||!history.pushState)return;const open=()=>!Mo.hidden||!Dr.hidden;let was=open(),popping=false;
+  if(was)try{history.pushState({mq:1},'')}catch(e){}
+  const sync=()=>{const now=open();if(now&&!was){try{if(!(history.state&&history.state.mq))history.pushState({mq:1},'')}catch(e){}}else if(!now&&was&&!popping){try{if(history.state&&history.state.mq)history.back()}catch(e){}}was=now;popping=false};
+  const ob=new MutationObserver(sync);ob.observe(Mo,{attributes:true,attributeFilter:['hidden']});ob.observe(Dr,{attributes:true,attributeFilter:['hidden']});
+  window.addEventListener('popstate',()=>{if(open()){popping=true;Mo.hidden=true;Dr.hidden=true}});})();
 if(M)new MutationObserver(()=>{if(M.hidden){const a=document.activeElement;if(!a||a===document.body||M.contains(a))back()}}).observe(M,{attributes:true,attributeFilter:['hidden']});
 document.addEventListener('keydown',e=>{if(e.key!=='Tab'||!M||M.hidden)return;const f=[...M.querySelectorAll('button,[href],input,textarea,select,summary,[tabindex]:not([tabindex="-1"])')].filter(x=>!x.disabled&&!x.closest('[hidden]')&&vis(x));if(!f.length)return;const a=document.activeElement,i=f.indexOf(a);
 if(i<0){e.preventDefault();(e.shiftKey?f[f.length-1]:f[0]).focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}else if(e.shiftKey&&i===0){e.preventDefault();f[f.length-1].focus()}})}
