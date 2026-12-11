@@ -348,6 +348,7 @@ footer{color:var(--soft);font-size:13px;text-align:center;padding-block:24px}
 .practice>span:first-child{text-wrap:balance}.crime,.clue,.how{text-wrap:pretty}
 .stats span{display:block;line-height:1.25;margin-top:2px}
 #title,#mTitle,.sus .nm{text-wrap:balance}
+.qlist button.qp{display:flex;align-items:center;gap:12px;padding:8px 12px}.qf{flex:none}.qf svg{display:block;width:52px;height:auto;aspect-ratio:5/4;border-radius:10px}.qf text{display:none}
 /* v87 polish: tighter phone layout so the whole map fits on the first screen; two columns on wide screens */
 @media(max-width:480px){header{padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-bottom:8px}.sub{margin-top:6px}main{padding-top:12px}.case{padding:14px 16px}.story{margin-bottom:12px}.crime{font-size:14px;line-height:1.4;padding:8px 12px}.crime svg{width:18px;height:18px}.mapc{margin-top:10px;padding:8px 10px}.maptip{font-size:13px;padding:6px 10px;margin:0 0 4px}}
 @media(min-width:980px){header .col,.bar .col,main .col{max-width:1120px}main .col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:28px;align-items:start}main .col>*{grid-column:1}main .col>.mapc{grid-column:2;grid-row:1/span 12;position:sticky;top:16px;margin-top:0}main .col>h3:first-of-type{margin-top:22px}}
@@ -4372,8 +4373,8 @@ function noticeAns(i){const w=C.sus[i].n.split(/\s+/).filter(x=>x.length>2&&!TIT
   const k=C.clues.map((c,j)=>j).find(j=>j>=st.revealed&&j!==C.key&&!me(C.clues[j]));
   return k==null?"I've told you everything I know. Look again at the evidence you've got.":`I'll tell you what I know. ${C.clues[k]}`}
 let tokI=-1;
-function tokenHTML(i){if(i<0)return `<h2 id="mTitle">Question token</h2><p style="margin:0">You get one free question for this case. Pick who to ask. Choose wisely: you can only ask one person.</p>
-    <div class="qlist">${C.sus.map((s,j)=>st.wrong.includes(j)?'':`<button data-tq="${j}">${esc(s.n)}<small>${esc(s.r)}</small></button>`).join('')}</div>`;
+function tokenHTML(i){if(i<0)return `<h2 id="mTitle">Extra question</h2><p style="margin:0">You get one free question for this case. Pick who to ask. Choose wisely: you can only ask one person.</p>
+    <div class="qlist">${C.sus.map((s,j)=>st.wrong.includes(j)?'':`<button data-tq="${j}" class="qp"><span class="qf">${face(s.l,j)}</span><span>${esc(s.n)}<small>${esc(s.r)}</small></span></button>`).join('')}</div>`;
   const s=C.sus[i],qs=[...(s.q?[s.q[0]]:[]),QN];
   return `<h2 id="mTitle">Ask ${esc(s.n)}</h2><p style="margin:0">Pick your one question. Suspects answer honestly, but nobody will confess.</p>
     <div class="qlist">${qs.map((q,k)=>`<button data-tk="${k}">${esc(q)}</button>`).join('')}<button data-tq="-1" style="background:transparent"><small>Ask someone else</small></button></div>`}
