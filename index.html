@@ -4747,9 +4747,11 @@ function start(data){
   if(data.st&&data.st.seed!=null)loadEndless(data.st.seed,data.st);else if(data.st&&data.st.x)loadExtreme(data.st.day,data.st);
   else if(ok&&hm[1]==='extreme')loadExtreme(hd);else if(ok)load(hd);else if(data.st)load(data.st.day,data.st);else{const md=ls.get('mystique-mode',null),es=ls.get('mystique-endless',null),ex=ls.get('mystique-endless-x',null);
     if(md&&md.day===day&&md.m==='x')loadExtreme(md.d);else if(md&&md.day===day&&md.m==='ex'&&ex&&ex.seed!=null)loadEndlessX(ex.seed,ex);else if(md&&md.day===day&&md.m==='e'&&es&&es.seed!=null)loadEndless(es.seed,es);else if(md&&md.day===day&&md.m==='d'&&md.d>=0&&md.d<=day)load(md.d);else load(day)}
+  if(hm&&hd>day)setTimeout(()=>toast(`${hm[1]==='extreme'?'Extreme':'Case'} #${hd+1} isn't out yet where you are. Here's today's case.`),700);
+  if(location.hash&&!ok)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
   if(!ls.get('mystique-seen-help',false)&&!data.st)openModal('help');
 }
-window.addEventListener('hashchange',()=>{const m=(location.hash||'').match(/^#(case|extreme)-(\d+)$/);if(m){const d=+m[2]-1;if(d>=0&&d<=day){$('modal').hidden=true;closeDrawer();m[1]==='extreme'?loadExtreme(d):load(d);window.scrollTo({top:0})}}});
+window.addEventListener('hashchange',()=>{const m=(location.hash||'').match(/^#(case|extreme)-(\d+)$/);if(m){const d=+m[2]-1;if(d>=0&&d<=day){$('modal').hidden=true;closeDrawer();m[1]==='extreme'?loadExtreme(d):load(d);window.scrollTo({top:0})}else if(d>day)toast(`${m[1]==='extreme'?'Extreme':'Case'} #${d+1} isn't out yet where you are.`)}});
 window.claude?.hot?.snapshot?.(()=>({st,stats,prof}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 setInterval(tick,1000);tick();
