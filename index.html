@@ -4409,7 +4409,7 @@ function render(){
   if($('modal').hidden)susI=-1;
   $('caseNo').textContent=endless?(extreme?'Endless Extreme':'Endless case'):extreme?`Extreme #${play+1} · ${dateOf(play)}`:`Case #${play+1} · ${dateOf(play)}`;
   document.body.classList.toggle('xmode',extreme);$('practice').classList.toggle('xbar',extreme);$('helpTools').hidden=extreme||!!st.done;
-  $('practiceTx').textContent=endless?'Endless: just for fun.':extreme?`Extreme: ${C.sus.length} suspects, 2 guesses, no help.${play!==day?" It won't change your streak.":''}`:"Past case: it won't change your streak.";
+  $('practiceTx').textContent=endless?(extreme?`Endless Extreme: ${C.sus.length} suspects, 2 guesses.`:'Endless: just for fun.'):extreme?`Extreme: ${C.sus.length} suspects, 2 guesses, no help.${play!==day?" It won't change your streak.":''}`:"Past case: it won't change your streak.";
   const lv=lvlOf(prof.xp);$('menuLvl').textContent=lv;
   {const xs=ls.get('mystique-x'+day,null);$('promo').hidden=!(!extreme&&!endless&&play===day&&st.done&&!(xs&&xs.done))}$('newBtn').hidden=!endless;$('endTop').classList.toggle('on',endless);
   const n=starsOf(st);if(lastStars!=null&&n<lastStars&&!st.done){const e=$('stars');e.classList.remove('drop');void e.offsetWidth;e.classList.add('drop')}lastStars=n;$('stars').innerHTML='★'.repeat(n)+`<span class="off">${'★'.repeat(5-n)}</span>`;
