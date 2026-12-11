@@ -4667,6 +4667,7 @@ function applyTheme(){const t=ls.get('mystique-theme','auto');if(t==='auto')dele
 $('drawer').addEventListener('click',e=>{if(e.target.id==='drawer'){closeDrawer();return}const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;if(g==='theme'){const t=ls.get('mystique-theme','auto');ls.set('mystique-theme',THEMES[(THEMES.indexOf(t)+1)%3]);applyTheme();sfx('tap');return}closeDrawer();
   if(g==='daily'){load(day);window.scrollTo({top:0,behavior:'smooth'})}else if(g==='extreme'){loadExtreme(day);window.scrollTo({top:0,behavior:'smooth'})}else if(g==='endless'){newEndless()}else if(g==='endlessx'){newEndlessX();toast('Endless Extreme. Good luck, detective!')}else openModal(g)});
 $('storyMore').onclick=()=>{storyOpen=true;$('story').classList.remove('clamp');$('storyMore').hidden=true;sfx('tap')};
+if(window.ResizeObserver)new ResizeObserver(()=>{const so=$('story');if(!storyOpen&&so.classList.contains('clamp'))$('storyMore').hidden=so.scrollHeight<=so.clientHeight+2}).observe($('story'));
 $('promoBtn').onclick=()=>{loadExtreme(day);window.scrollTo({top:0,behavior:'smooth'});toast('Extreme case. Good luck, detective!')};
 $('lgBtn').onclick=()=>{lgTab=extreme?'extreme':'daily';openModal('league')};
 $('xBtn').onclick=()=>{$('modal').hidden=true;loadExtreme(day);window.scrollTo({top:0,behavior:'smooth'});toast('Extreme case. Good luck, detective!')};
