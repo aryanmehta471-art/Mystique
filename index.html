@@ -339,6 +339,7 @@ footer{color:var(--soft);font-size:13px;text-align:center;padding-block:24px}
 .sface text{display:none}
 .mk2{display:none}@media(max-width:340px){.mk1{display:none}.mk2{display:inline}}
 @media(max-height:640px){.sface svg{width:64px;margin-bottom:6px}}
+.arch button>small{flex:none;white-space:nowrap}.aplay{color:var(--berry);font-weight:800;font-size:14px}
 /* v87 polish: tighter phone layout so the whole map fits on the first screen; two columns on wide screens */
 @media(max-width:480px){header{padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-bottom:8px}.sub{margin-top:6px}main{padding-top:12px}.case{padding:14px 16px}.story{margin-bottom:12px}.crime{font-size:14px;line-height:1.4;padding:8px 12px}.crime svg{width:18px;height:18px}.mapc{margin-top:10px;padding:8px 10px}.maptip{font-size:13px;padding:6px 10px;margin:0 0 4px}}
 @media(min-width:980px){header .col,.bar .col,main .col{max-width:1120px}main .col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:28px;align-items:start}main .col>*{grid-column:1}main .col>.mapc{grid-column:2;grid-row:1/span 12;position:sticky;top:16px;margin-top:0}main .col>h3:first-of-type{margin-top:22px}}
@@ -4578,10 +4579,10 @@ let archTab='daily';
 function archHTML(){
   const tabs=`<div class="tabs" role="tablist"><button role="tab" data-tab="daily" class="${archTab==='daily'?'on':''}" aria-selected="${archTab==='daily'}">Daily cases</button><button role="tab" data-tab="extreme" class="${archTab==='extreme'?'on':''}" aria-selected="${archTab==='extreme'}">Extreme cases</button></div>`;
   if(archTab==='extreme')return `<h2 id="mTitle">Past cases</h2>${tabs}<p style="margin:0">Every Extreme case so far. Old ones give half XP and don't change your Extreme streak.</p><ul class="arch">${Array.from({length:day+1},(_,k)=>day-k).map(d=>{const g=ls.get('mystique-x'+d,null),c=xFor(d);
-    const status=!g||!g.done?'Not played':g.won?`<span class="arst">${starStr(starsOf(g))}</span>`:'Unsolved';
+    const status=!g||!g.done?'<span class="aplay">Play ›</span>':g.won?`<span class="arst">${starStr(starsOf(g))}</span>`:'Unsolved';
     return `<li><button data-xday="${d}"><span>Extreme #${d+1} ${esc(c.title)}<br><small>${dateOf(d)}${d===day?' · today':''}</small></span><small style="text-align:right">${status}</small></button></li>`}).join('')}</ul>`;
   return `<h2 id="mTitle">Past cases</h2>${tabs}<p style="margin:0">Missed a day? Play it here. Past cases don't change your streak. Want more? Endless mode gives you a fresh case every time.</p><ul class="arch">${Array.from({length:day+1},(_,k)=>day-k).map(d=>{const g=loadDay(d),c=caseFor(d);
-    const status=!g||(!g.done&&!(g.log||[]).length&&!(g.asked||[]).length)?'Not played':!g.done?'In progress':g.won?`<span class="arst">${starStr(starsOf(g))}</span>`:'Unsolved';
+    const status=!g||(!g.done&&!(g.log||[]).length&&!(g.asked||[]).length)?'<span class="aplay">Play ›</span>':!g.done?'<span class="aplay">Continue ›</span>':g.won?`<span class="arst">${starStr(starsOf(g))}</span>`:'Unsolved';
     return `<li><button data-day="${d}"><span>#${d+1} ${esc(c.title)}<br><small>${dateOf(d)}${d===day?' · today':''}</small></span><small style="text-align:right">${status}</small></button></li>`}).join('')}</ul>`}
 function openModal(kind){
   let h='';const done=st.done;
